@@ -1,4 +1,3 @@
-# Standup Meeting Notes
+# Miscellaneous
 
-[24-08-2017](meeting-notes-24-08-2017)
-
+[Meeting notes](meeting-notes)
