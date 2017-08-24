@@ -1,3 +1,3 @@
-[Meeting Notes](meeting-notes)
+[Meeting Notes](Meeting-Notes)
 
 
