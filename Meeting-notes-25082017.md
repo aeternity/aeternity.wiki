@@ -1,0 +1,6 @@
+- Use Github for project management. 
+  - Label tasks as small, medium or large.
+  - Group tasks into sprints/milestones.
+- Create tickets/issues for known tasks.
+- Figure out the project timeline.
+- Investigate using LevelDB for data storage.
