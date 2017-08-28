@@ -1,3 +1,5 @@
+## Meeting notes
+
 |Item| Task Description |
 | :---: | --- |
 | 1 | Deliver on the vision in the original whitepaper, i.e. implement payment channels, oracles and smart contracts |
