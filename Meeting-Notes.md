@@ -1,7 +1,7 @@
 ## August
 
 [24-08-2017](Meeting-notes-24082017)  
-[25-08-2017](Meeting-notes-25082017)
+[25-08-2017](Meeting-notes-25082017)  
 [28-08-2017](Meeting-notes-28082017)
 
 
