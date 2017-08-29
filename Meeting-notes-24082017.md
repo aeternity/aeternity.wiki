@@ -1,6 +1,6 @@
 ## Meeting notes
 
-|Item| Task Description |
+|Item| Summary |
 | :---: | --- |
 | 1 | Deliver on the vision in the original whitepaper, i.e. implement payment channels, oracles and smart contracts |
 | 2 | Revise the original whitepaper to focus on the above. Remove non-essential stuff like betting markets implemented over channels |
