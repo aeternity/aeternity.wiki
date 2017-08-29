@@ -1,6 +1,6 @@
 ## Meeting notes
 
-|Item| Task Description |
+|Item| Summary |
 | :---: | --- |
 | 1 | Use the Monday standup for sprint planning and the Friday one for a recap of that week. |
 | 2 | Revisit the sprint throughout the week, adding or removing tasks |
