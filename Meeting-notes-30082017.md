@@ -3,7 +3,7 @@
 |Item| Summary |
 | :---: | --- |
 | 1 | Follow a PR checklist. Make sure commits are squashed, message is good, tests, docs, etc. are present. |
-| 2 | Reuse existing Cuckoo Cycle PoW code rather than write or own from scratch. |
+| 2 | Reuse existing Cuckoo Cycle PoW code rather than write our own from scratch. |
 | 3 | [Add RocksDB to the project skeleton](https://github.com/aeternity/epoch/issues/42) and start on [Merkle trees](https://github.com/aeternity/epoch/issues/29).  |
 | 4 | Collectively review and poke holes in the [peer and sync design](https://github.com/aeternity/epoch/issues/37). |  
 | 5 | Interview 2 more Erlang developers. |  
