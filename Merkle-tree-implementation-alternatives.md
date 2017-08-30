@@ -50,7 +50,7 @@ by "light nodes".
 #### Ethereum
 
 [How does block validation in Ethereum relate to Merkle
-trees?](https://web.archive.org/web/20170823005316/https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining)
+trees?](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining)
 Notice that (1) each block does not contain the full final state -
 only the hash of the root of such Merkle tree - and (2) each block
 does not contain the state at the end of the previous block.  These
@@ -60,7 +60,7 @@ verify a block.
 Why Merkle Patricia tree - as opposed to Merkle trie - for state trees
 in Ethereum?  Primarily, in order to allow ["for nodes to be inserted
 and deleted, and not just changed,
-efficiently"](https://web.archive.org/web/20170823005316/https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining);
+efficiently"](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining);
 secondarily, in order to achieve "bounded" "depth of the tree", and in
 order to make "the root of the tree" dependent "only on the data, not
 on the order in which updates are made".  See section "Patricia Trees"
