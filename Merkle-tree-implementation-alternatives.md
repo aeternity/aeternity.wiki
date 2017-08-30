@@ -1,3 +1,19 @@
+The following evaluates alternative Merkle tree implementations.
+
+## Table of Contents
+
+* [Context](#context)
+  * [Definitions](#definitions)
+  * [Merkle trees in blockchains](#merkle-trees-in-blockchains)
+    * [Bitcoin](#bitcoin)
+    * [Ethereum](#ethereum)
+* [Technical requirements for Merkle tree implementations in
+  Aeternity](#technical-requirements-for-merkle-tree-implementations-in-aeternity)
+* [Alternative Merkle tree
+  implementations](#alternative-merkle-tree-implementations)
+* [Ethereum's RLP encoding
+  implementations](#ethereums-rlp-encoding-implementations)
+
 ## Context
 
 ### Definitions
@@ -87,7 +103,7 @@ Ethereum's Merkle Patricia tree is "modified":
   acquire multiple nibbles from each of the other two node types,
   extension and leaf."
 
-## Technical requirements for Merkle tree implementations in Aeternity testnet
+## Technical requirements for Merkle tree implementations in Aeternity
 
 * Merkle Patricia tree;
 * Parametrized persistence;
@@ -189,7 +205,7 @@ Pros:
 Cons:
 * Merkle general balanced tree - not Merkle Patricia tree
 
-## RLP encoding implementations
+## Ethereum's RLP encoding implementations
 
 ### https://hex.pm/packages/ex_rlp (https://github.com/exthereum/ex_rlp)
 
