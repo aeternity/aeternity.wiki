@@ -92,16 +92,6 @@ related
 [tutorial](https://github.com/ethereum/wiki/wiki/%5BEnglish%5D-Patricia-Tree).
 It uses the [RLP](https://github.com/ethereum/wiki/wiki/RLP) encoding.
 
-Ethereum's yellow paper can be retrieved in several versions from
-several sources:
-* [Source](https://github.com/ethereum/yellowpaper);
-* Latest PDF generated from source, meant to be retrievable from two
-  alternative locations:
-  * [1 - apparently more up-to-date e.g. changed formula
-    numbers](https://ethereum.github.io/yellowpaper/paper.pdf);
-  * [2](http://yellowpaper.io/) - apparently the same as
-    [3](http://gavwood.com/paper.pdf).
-
 Ethereum's Merkle Patricia tree is "modified":
 
 * ["First, to make the tree cryptographically secure, each node is
@@ -121,6 +111,18 @@ Ethereum's Merkle Patricia tree is "modified":
   nodes are provided.  Thus while traversing, one may potentially
   acquire multiple nibbles from each of the other two node types,
   extension and leaf."
+
+##### Yellow paper
+
+Ethereum's yellow paper can be retrieved in several versions from
+several sources:
+* [Source](https://github.com/ethereum/yellowpaper);
+* Latest PDF generated from source, meant to be retrievable from two
+  alternative locations:
+  * [1 - apparently more up-to-date e.g. changed formula
+    numbers](https://ethereum.github.io/yellowpaper/paper.pdf);
+  * [2](http://yellowpaper.io/) - apparently the same as
+    [3](http://gavwood.com/paper.pdf).
 
 ## Technical requirements for Merkle tree implementations in Aeternity
 
