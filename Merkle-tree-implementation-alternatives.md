@@ -34,7 +34,7 @@ by "light nodes".
 #### Ethereum
 
 [How does block validation in Ethereum relate to Merkle
-trees?](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining)
+trees?](https://web.archive.org/web/20170823005316/https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining)
 Notice that (1) each block does not contain the full final state -
 only the hash of the root of such Merkle tree - and (2) each block
 does not contain the state at the end of the previous block.  These
