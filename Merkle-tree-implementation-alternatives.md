@@ -82,6 +82,14 @@ Merkle state tree - see [how block validation in Ethereum relates to
 Merkle
 trees](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining).
 
+The Merkle trees used in Ethereum are Merkle Patricia trees, with
+optimizations.  Ethereum's tree is defined in "Appendix D. Modified
+Merkle Patricia Tree" of the yellow paper, and in the
+[wiki](https://github.com/ethereum/wiki/wiki/Patricia-Tree).  See also
+related
+[tutorial](https://github.com/ethereum/wiki/wiki/%5BEnglish%5D-Patricia-Tree).
+It uses the [RLP](https://github.com/ethereum/wiki/wiki/RLP) encoding.
+
 Why Merkle Patricia tree - as opposed to Merkle trie - for state trees
 in Ethereum?  Primarily, in order to allow ["for nodes to be inserted
 and deleted, and not just changed,
@@ -90,13 +98,6 @@ secondarily, in order to achieve "bounded" "depth of the tree", and in
 order to make "the root of the tree" dependent "only on the data, not
 on the order in which updates are made".  See section "Patricia Trees"
 [here](https://blog.ethereum.org/2015/11/15/merkling-in-ethereum/).
-
-Ethereum Merkle Patricia Tree is defined in "Appendix D. Modified
-Merkle Patricia Tree" of the yellow paper, and in the
-[wiki](https://github.com/ethereum/wiki/wiki/Patricia-Tree).  See also
-related
-[tutorial](https://github.com/ethereum/wiki/wiki/%5BEnglish%5D-Patricia-Tree).
-It uses the [RLP](https://github.com/ethereum/wiki/wiki/RLP) encoding.
 
 Ethereum's Merkle Patricia tree is "modified":
 
