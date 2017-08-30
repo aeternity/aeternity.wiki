@@ -60,11 +60,11 @@ tree.  For references, see:
 * [Ethereum
   wiki](https://github.com/ethereum/wiki/wiki/White-Paper#merkle-trees).
 
-[Why Merkle trees in
-Bitcoin?](https://github.com/ethereum/wiki/wiki/White-Paper#merkle-trees)
-For the sake of sustainability and scalability by enabling
-["Simplified Payment Verification"](https://bitcoin.org/bitcoin.pdf)
-by "light nodes".
+Why Merkle trees in Bitcoin?  For the sake of sustainability and
+scalability by enabling ["Simplified Payment
+Verification"](https://bitcoin.org/bitcoin.pdf) by "light nodes".  See
+also the [Ethereum
+wiki](https://github.com/ethereum/wiki/wiki/White-Paper#merkle-trees).
 
 #### Ethereum
 
