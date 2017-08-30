@@ -44,10 +44,14 @@ reliable on this point, and from the paper is not immediately clear).
 
 #### Bitcoin
 
+##### Usage of Merkle trees
+
 Bitcoin uses Merkle trees for summarizing in the block header the
 transactions in the block - see the description of the block in
 section "Reclaiming Disk Space" of the
 [paper](https://bitcoin.org/bitcoin.pdf).
+
+##### Merkle tree definition
 
 The Merkle tree used by Bitcoin for transactions is a *binary* Merkle
 tree.  For references, see:
@@ -63,6 +67,8 @@ tree.  For references, see:
 * [Ethereum
   wiki](https://github.com/ethereum/wiki/wiki/White-Paper#merkle-trees).
 
+##### Considerations
+
 Why Merkle trees in Bitcoin?  For the sake of sustainability and
 scalability by enabling ["Simplified Payment
 Verification"](https://bitcoin.org/bitcoin.pdf) by "light nodes".  See
@@ -70,6 +76,8 @@ also the [Ethereum
 wiki](https://github.com/ethereum/wiki/wiki/White-Paper#merkle-trees).
 
 #### Ethereum
+
+##### Usage of Merkle trees
 
 Ethereum uses Merkle trees for summarizing in the block header the
 transactions, state and receipts in the block - see section "4.3. The
@@ -85,43 +93,73 @@ Merkle state tree - see [how block validation in Ethereum relates to
 Merkle
 trees](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining).
 
-The Merkle trees used in Ethereum are Merkle Patricia trees, with
-optimizations. Each point in a branch is a nibble of the key. Each key
-is of 32 bytes.  Ethereum's tree is defined in "Appendix D. Modified
-Merkle Patricia Tree" of the yellow paper, and in the
+##### Merkle tree definition
+
+Ethereum's Merkle tree is defined in "Appendix D. Modified Merkle
+Patricia Tree" of the yellow paper, and in the
 [wiki](https://github.com/ethereum/wiki/wiki/Patricia-Tree).  See also
 related
 [tutorial](https://github.com/ethereum/wiki/wiki/%5BEnglish%5D-Patricia-Tree).
 It uses the [RLP](https://github.com/ethereum/wiki/wiki/RLP) encoding.
 
-Why Merkle Patricia tree - as opposed to Merkle trie - for state trees
-in Ethereum?  Primarily, in order to allow ["for nodes to be inserted
-and deleted, and not just changed,
-efficiently"](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining);
-secondarily, in order to achieve "bounded" "depth of the tree", and in
-order to make "the root of the tree" dependent "only on the data, not
-on the order in which updates are made".  See section "Patricia Trees"
-[here](https://blog.ethereum.org/2015/11/15/merkling-in-ethereum/).
+Ethereum's "modified Merkle Patricia tree" is a Merkle compact prefix
+tree with internal nodes having up to (and including) 16 children -
+the key is considered nibble by nibble.  The key is 32 bytes long.
+The hashing algorithm is SHA-3 (Keccak).
 
-Ethereum's Merkle Patricia tree is "modified":
+Ethereum's "modified Merkle Patricia tree" optimizes space (as a
+compact prefix tree) "in the case of multiple keys sharing the same
+prefix or in the case of a single key having a unique suffix" by
+providing two dedicated node types in addition to "branch":
+"extension" and "leaf" (see "Appendix D. Modified Merkle Patricia
+Tree" of the yellow paper).  Each leaf node contains a value,
+too. Each branch node may contain a value.
 
-* ["First, to make the tree cryptographically secure, each node is
-  referenced by its hash, which in current implementations are used
-  for look-up in a leveldb database. With this scheme, the root node
-  becomes a cryptographic fingerprint of the entire data structure
-  (hence,
-  Merkle)"](https://github.com/ethereum/wiki/wiki/%5BEnglish%5D-Patricia-Tree);
+Ethereum's defines storing the nodes of the "modified Merkle Patricia
+tree" by hash, relying on SHA-3 collision resistance - see "Appendix
+D. Modified Merkle Patricia Tree" and "D1. Trie Database" of the
+yellow paper.
 
-* ["Second, a number of node ‘types’ are introduced to improve
-  efficiency."](https://github.com/ethereum/wiki/wiki/%5BEnglish%5D-Patricia-Tree).
-  See also page 18 of "Appendix D. Modified Merkle Patricia Tree" of
-  the [yellow
-  paper](https://ethereum.github.io/yellowpaper/paper.pdf): "Unlike a
-  radix tree, in the case of multiple keys sharing the same prefix or
-  in the case of a single key having a unique suffix, two optimising
-  nodes are provided.  Thus while traversing, one may potentially
-  acquire multiple nibbles from each of the other two node types,
-  extension and leaf."
+##### Considerations
+
+Ethereum's "modified Merkle Patricia tree" is a *compact* prefix tree,
+rather than a plain prefix tree, in order to optimize space of storage
+and time of operations for sparse trees - see
+https://github.com/ethereum/wiki/wiki/Patricia-Tree#main-specification-merkle-patricia-trie
+
+Ethereum uses its "modified Merkle Patricia tree", rather than a
+binary Merkle tree, in order to:
+
+* Quickly calculate the new tree root after inserting or deleting a
+  node - not just changing an existing node - efficiently (see
+  [wiki](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining),
+  and section "Patricia Trees"
+  [here](https://blog.ethereum.org/2015/11/15/merkling-in-ethereum/));
+  * This property comes from being a *prefix* tree, rather than a
+    plain tree.
+
+* Bound the depth of the tree (see section "Patricia Trees"
+  [here](https://blog.ethereum.org/2015/11/15/merkling-in-ethereum/));
+  * This property comes from being a *prefix* tree, rather than a
+    plain tree, and from having a key of bound size (32 bytes -
+    considered nibble by nibble).
+
+* Make "the root of the tree" dependent "only on the data, not on the
+  order in which updates are made" (see section "Patricia Trees"
+  [here](https://blog.ethereum.org/2015/11/15/merkling-in-ethereum/)).
+  * This property comes from being a *compact* prefix tree. This may
+    alternatively have been achieve by any prefix tree with a
+    well-defined deterministic internal structure.
+
+Ethereum stores the nodes by hash in order:
+* Not to require generating a pointer for each node to be stored
+  before including it in the parent node (TODO find a reference);
+* To reduce space used for pointing to other nodes (as the hash acts
+  as both hash and pointer to storage) (TODO find a reference);
+* Not to store the same subtree twice, even if e.g. rebuilding the
+  tree (TODO find a reference).
+
+Why is Ethereum's "modified Merkle Patricia tree" a compact prefix tree with internal nodes having up to *16* children, rather than 2? TO-BE-CLARIFIED (proposal: it reduces the height, hence the number of lookups, for non-sparse subtrees)
 
 ##### Yellow paper
 
