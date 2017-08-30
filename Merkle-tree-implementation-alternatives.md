@@ -31,11 +31,14 @@ which it is associated"](https://en.wikipedia.org/wiki/Trie).
 A radix tree ["(also radix trie or compact prefix tree) is a data
 structure that represents a space-optimized trie in which each node
 that is the only child is merged with its
-parent"](https://en.wikipedia.org/wiki/Radix_tree).  It was [first
-described](https://en.wikipedia.org/wiki/Radix_tree#PATRICIA) by
-calling it ["Patricia
-trees"](http://en.wikipedia.org/wiki/Patricia_tree) in its binary tree
-form.
+parent"](https://en.wikipedia.org/wiki/Radix_tree).
+
+A Patricia tree is a binary trie, described in the paper ["Practical
+Algorithm to Retrieve Information Coded in
+Alphanumeric"](https://www.mathcs.emory.edu/~cheung/papers/XML/PatriciaTrie-JACM1968.pdf).
+It is unclear whether it is a binary *radix* trie
+([Wikipedia](http://en.wikipedia.org/wiki/Patricia_tree) seems not
+reliable on this point, and from the paper is not immediately clear).
 
 ### Merkle trees in blockchains
 
