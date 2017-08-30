@@ -41,6 +41,25 @@ form.
 
 #### Bitcoin
 
+Bitcoin uses Merkle trees for summarizing in the block header the
+transactions in the block - see the description of the block in
+section "Reclaiming Disk Space" of the
+[paper](https://bitcoin.org/bitcoin.pdf).
+
+The Merkle tree used by Bitcoin for transactions is a *binary* Merkle
+tree.  For references, see:
+* Sections "Reclaiming Disk Space" and "Simplified Payment
+  Verification" of the [paper](https://bitcoin.org/bitcoin.pdf);
+* [Codebase](https://github.com/bitcoin/bitcoin/blob/v0.14.2/src/consensus/merkle.cpp#L20-L26);
+* [Documentation of transaction data in
+  block](https://bitcoin.org/en/developer-guide#transaction-data)
+  ("the merkle tree is constructed by pairing each txid with one other
+  txid and then hashing them together");
+* [Community
+  wiki](https://en.bitcoin.it/wiki/Protocol_documentation#Merkle_Trees);
+* [Ethereum
+  wiki](https://github.com/ethereum/wiki/wiki/White-Paper#merkle-trees).
+
 [Why Merkle trees in
 Bitcoin?](https://github.com/ethereum/wiki/wiki/White-Paper#merkle-trees)
 For the sake of sustainability and scalability by enabling
