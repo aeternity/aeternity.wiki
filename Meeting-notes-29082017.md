@@ -6,7 +6,7 @@
 | 2 | Avoid estimate labels for the first few sprints and until we settle into a steady rhythm. |
 | 3 | No over-engineering. We are short on time so we want to do things right but not strive to make them perfect.  |
 | 4 | PRs should come with unit and/or integration tests. Assign new tickets and add them to the current sprint as PRs are merged.   |  
-| 5 | Hold technical discussions in the Github tickets. |  
+| 5 | Hold technical discussions in Github tickets. |  
 
 ## Project planning
 
