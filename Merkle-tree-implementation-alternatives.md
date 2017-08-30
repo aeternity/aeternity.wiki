@@ -44,7 +44,7 @@ verify a block.
 Why Merkle Patricia tree - as opposed to Merkle trie - for state trees
 in Ethereum?  Primarily, in order to allow ["for nodes to be inserted
 and deleted, and not just changed,
-efficiently"](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining);
+efficiently"](https://web.archive.org/web/20170823005316/https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining);
 secondarily, in order to achieve "bounded" "depth of the tree", and in
 order to make "the root of the tree" dependent "only on the data, not
 on the order in which updates are made".  See section "Patricia Trees"
