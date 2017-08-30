@@ -1,0 +1,200 @@
+## Context
+
+### Definitions
+
+A Merkle tree is ["a tree in which every non-leaf node is labelled
+with the cryptographic hash of the labels or values (in case of
+leaves) of its child
+nodes"](https://en.wikipedia.org/wiki/Merkle_tree).
+
+A trie, "also called digital tree and sometimes radix tree or prefix
+tree", is a tree where ["no node ... stores the key associated with
+that node; instead, its position in the tree defines the key with
+which it is associated"](https://en.wikipedia.org/wiki/Trie).
+
+A radix tree ["(also radix trie or compact prefix tree) is a data
+structure that represents a space-optimized trie in which each node
+that is the only child is merged with its
+parent"](https://en.wikipedia.org/wiki/Radix_tree).  It was [first
+described](https://en.wikipedia.org/wiki/Radix_tree#PATRICIA) by
+calling it ["Patricia
+trees"](http://en.wikipedia.org/wiki/Patricia_tree) in its binary tree
+form.
+
+### Merkle trees in blockchains
+
+#### Bitcoin
+
+[Why Merkle trees in
+Bitcoin?](https://github.com/ethereum/wiki/wiki/White-Paper#merkle-trees)
+For the sake of sustainability and scalability by enabling
+["Simplified Payment Verification"](https://bitcoin.org/bitcoin.pdf)
+by "light nodes".
+
+#### Ethereum
+
+[How does block validation in Ethereum relate to Merkle
+trees?](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining)
+Notice that (1) each block does not contain the full final state -
+only the hash of the root of such Merkle tree - and (2) each block
+does not contain the state at the end of the previous block.  These
+factors make it not possible for a node with only the block headers to
+verify a block.
+
+Why Merkle Patricia tree - as opposed to Merkle trie - for state trees
+in Ethereum?  Primarily, in order to allow ["for nodes to be inserted
+and deleted, and not just changed,
+efficiently"](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining);
+secondarily, in order to achieve "bounded" "depth of the tree", and in
+order to make "the root of the tree" dependent "only on the data, not
+on the order in which updates are made".  See section "Patricia Trees"
+[here](https://blog.ethereum.org/2015/11/15/merkling-in-ethereum/).
+
+Ethereum Merkle Patricia Tree is defined in "Appendix D. Modified
+Merkle Patricia Tree" of the yellow paper, and in the
+[wiki](https://github.com/ethereum/wiki/wiki/Patricia-Tree).  See also
+related
+[tutorial](https://github.com/ethereum/wiki/wiki/%5BEnglish%5D-Patricia-Tree).
+It uses the [RLP](https://github.com/ethereum/wiki/wiki/RLP) encoding.
+
+Ethereum's yellow paper can be retrieved in several versions from
+several sources:
+* [Source](https://github.com/ethereum/yellowpaper);
+* Latest PDF generated from source, meant to be retrievable from two
+  alternative locations:
+  * [1 - apparently more up-to-date e.g. changed formula
+    numbers](https://ethereum.github.io/yellowpaper/paper.pdf);
+  * [2](http://yellowpaper.io/) - apparently the same as
+    [3](http://gavwood.com/paper.pdf).
+
+Ethereum's Merkle Patricia tree is "modified":
+
+* ["First, to make the tree cryptographically secure, each node is
+  referenced by its hash, which in current implementations are used
+  for look-up in a leveldb database. With this scheme, the root node
+  becomes a cryptographic fingerprint of the entire data structure
+  (hence,
+  Merkle)"](https://github.com/ethereum/wiki/wiki/%5BEnglish%5D-Patricia-Tree);
+
+* ["Second, a number of node ‘types’ are introduced to improve
+  efficiency."](https://github.com/ethereum/wiki/wiki/%5BEnglish%5D-Patricia-Tree).
+  See also page 18 of "Appendix D. Modified Merkle Patricia Tree" of
+  the [yellow
+  paper](https://ethereum.github.io/yellowpaper/paper.pdf): "Unlike a
+  radix tree, in the case of multiple keys sharing the same prefix or
+  in the case of a single key having a unique suffix, two optimising
+  nodes are provided.  Thus while traversing, one may potentially
+  acquire multiple nibbles from each of the other two node types,
+  extension and leaf."
+
+## Technical requirements for Merkle tree implementations in Aeternity testnet
+
+* Merkle Patricia tree;
+* Parametrized persistence;
+* Language: Erlang, or another language in the Erlang ecosystem
+  e.g. Elixir.
+
+## Alternative Merkle tree implementations
+
+### https://github.com/exthereum/merkle_patricia_tree
+
+Language: Elixir
+
+Pros:
+* Aims at Ethereum's tree - apparently as in http://yellowpaper.io/
+  ([equation 178 is expected to define `n(I,
+  i)`](https://github.com/exthereum/merkle_patricia_tree/blob/0a659a88308a85fd0d71a7e4b8b5626f05e2dab1/lib/trie/storage.ex#L15))
+* Nibble as prefix
+* Support for multiple roots
+* Support for persistency layer
+
+Cons:
+* Lack of support for proof
+
+### https://github.com/okeuday/trie
+
+Language: Erlang
+
+Michael Truog's implementation of PATRICIA trie.
+
+Pros:
+* OTP [`dict`](http://erlang.org/doc/man/dict.html) API
+* Load tested
+
+Cons:
+* Not Merkle
+* In-memory
+
+### https://github.com/ferd/merklet
+
+Language: Erlang
+
+Fred Hebert's reimplementation of a Riak Merkle tree module.
+
+It is meant at diffing trees.
+
+Pros:
+* Optimized sparse trees
+
+Cons:
+* Lack of support for read
+* Lack of support for proof
+* In-memory
+* Lack of support for storage of value (only its hash is stored)
+* Lack of support for storage of non-hashed portion of value
+* Hardcoded byte as prefix (as opposed to e.g. nibble)
+* It requires refreshing e.g. type of `#inner.children` is out-of-date
+
+### Riak Merkle tree implementations
+
+Language: Erlang
+
+https://github.com/basho/riak_core/blob/2.1.9/src/hashtree.erl
+https://github.com/basho/riak_core/blob/2.1.9/src/hashtree_tree.erl
+
+Please refer to Fred Hebert reimplementation https://github.com/ferd/merklet
+
+### https://github.com/stampery/elixir-merkle
+
+Language: Elixir
+
+Pros:
+* Proof
+
+Cons:
+* Storage of key only
+* Assumption of single Merkle root
+
+### https://github.com/yosriady/merkle_tree
+
+Language: Elixir
+
+Pros: -
+
+Cons:
+* Supports only tree creation
+
+### https://github.com/KrzysiekJ/gb_merkle_trees
+
+Language: Erlang
+
+See context in ["Writing a cryptocurrency in Erlang" (Jul
+2017)](http://erlang.org/pipermail/erlang-questions/2017-July/092980.html)
+(see [HTML
+version](https://datproject.org/dat://0284a58ef3a03bd6628720934e3628b3ea748384f98a8c76006a67264d3de00d/contents/erlang-currency.html)).
+
+Pros:
+* Proof
+
+Cons:
+* Merkle general balanced tree - not Merkle Patricia tree
+
+## RLP encoding implementations
+
+### https://hex.pm/packages/ex_rlp (https://github.com/exthereum/ex_rlp)
+
+Language: Elixir
+
+### https://hex.pm/packages/rlp (https://github.com/paulperegud/erlp)
+
+Language: Erlang
