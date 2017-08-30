@@ -1,3 +1,3 @@
 # Miscellaneous
 
-[Blockchain Development Meeting Notes](meeting-notes)
+[Meeting Notes (Blockchain Development)](meeting-notes)
