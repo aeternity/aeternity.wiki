@@ -68,13 +68,19 @@ wiki](https://github.com/ethereum/wiki/wiki/White-Paper#merkle-trees).
 
 #### Ethereum
 
-[How does block validation in Ethereum relate to Merkle
-trees?](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining)
-Notice that (1) each block does not contain the full final state -
-only the hash of the root of such Merkle tree - and (2) each block
-does not contain the state at the end of the previous block.  These
-factors make it not possible for a node with only the block headers to
-verify a block.
+Ethereum uses Merkle trees for summarizing in the block header the
+transactions, state and receipts in the block - see section "4.3. The
+Block" in the [yellowpaper](http://yellowpaper.io/), the
+[wiki](https://github.com/ethereum/wiki/wiki/Patricia-Tree#tries-in-ethereum)
+and section "Merkle proofs in Ethereum"
+[here](https://blog.ethereum.org/2015/11/15/merkling-in-ethereum/).
+
+The state tree in a block is meant to represent the state after
+application of the transactions in the block.  The consistency of the
+state tree with the transactions tree exploits the root hash of the
+Merkle state tree - see [how block validation in Ethereum relates to
+Merkle
+trees](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining).
 
 Why Merkle Patricia tree - as opposed to Merkle trie - for state trees
 in Ethereum?  Primarily, in order to allow ["for nodes to be inserted
