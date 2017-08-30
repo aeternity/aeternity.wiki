@@ -83,7 +83,8 @@ Merkle
 trees](https://github.com/ethereum/wiki/wiki/White-Paper#blockchain-and-mining).
 
 The Merkle trees used in Ethereum are Merkle Patricia trees, with
-optimizations.  Ethereum's tree is defined in "Appendix D. Modified
+optimizations. Each point in a branch is a nibble of the key. Each key
+is of 32 bytes.  Ethereum's tree is defined in "Appendix D. Modified
 Merkle Patricia Tree" of the yellow paper, and in the
 [wiki](https://github.com/ethereum/wiki/wiki/Patricia-Tree).  See also
 related
