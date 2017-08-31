@@ -187,7 +187,10 @@ several sources:
     the data - not on the order of the updates (this may enable future
     parallelizations).
 
-* (Nice to have) Parametrized persistence;
+* Space used only once for shared subtrees;
+
+* Persistence;
+  * (Nice to have) *Parametrized* persistence.
 
 * Language: Erlang, or another language in the Erlang ecosystem
   e.g. Elixir.  Other languages may be considered for the sake of
