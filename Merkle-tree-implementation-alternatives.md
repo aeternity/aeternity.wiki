@@ -143,6 +143,8 @@ All the requirements for production environment, plus the following.
 This is a summary of the [evaluated Merkle tree
 implementations](#merkle-tree-implementations).
 
+TODO integrate
+
 ### Best available alternative
 
 The best available Merkle tree implementation alternative is
