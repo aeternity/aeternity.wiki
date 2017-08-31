@@ -1,27 +1,94 @@
-The following evaluates alternative Merkle tree implementations.
-
-For the summary, please jump
-[here](#alternative-merkle-tree-implementations---summary).
+The following evaluates available Merkle tree implementations.
 
 ## Table of Contents
 
+* [Technical requirements for Merkle tree implementations in
+  Aeternity](#technical-requirements-for-merkle-tree-implementations-in-aeternity)
+* [Summary of the available Merkle tree
+  implementations](#summary-of-the-available-merkle-tree-implementations)
+* [Next steps](#next-steps)
 * [Context](#context)
-  * [Definitions](#definitions)
+  * [Definition of data structures related to Merkle
+    trees](#definition-of-data-structures-related-to-merkle-trees)
   * [Merkle trees in blockchains](#merkle-trees-in-blockchains)
     * [Bitcoin](#bitcoin)
     * [Ethereum](#ethereum)
-* [Technical requirements for Merkle tree implementations in
-  Aeternity](#technical-requirements-for-merkle-tree-implementations-in-aeternity)
-* [Alternative Merkle tree
-  implementations](#alternative-merkle-tree-implementations)
-* [Alternative Merkle tree implementations -
-  Summary](#alternative-merkle-tree-implementations---summary)
-* [Ethereum's RLP encoding
-  implementations](#ethereums-rlp-encoding-implementations)
+* [Evaluated libraries](#evaluated-libraries)
+  * [Merkle tree implementations](#merkle-tree-implementations)
+  * [Ethereum's RLP encoding
+    implementations](#ethereums-rlp-encoding-implementations)
+
+## Technical requirements for Merkle tree implementations in Aeternity
+
+* Merkle tree able to store, lookup, compute root hash predictably by
+  performing updates in a specific order, return proof in a verifiable
+  format;
+
+  * (Nice to have) Merkle tree with documented internal structure - so
+    that root hash can be reproduced by distinct implementation by
+    application of updates in same order;
+
+  * (Nice to have) Merkle tree whose root hash is dependent only on
+    the data - not on the order of the updates (this may enable future
+    parallelizations).
+
+* Space used only once for shared subtrees;
+
+* Persistence;
+  * (Nice to have) *Parametrized* persistence.
+
+* Language: Erlang, or another language in the Erlang ecosystem
+  e.g. Elixir.  Other languages may be considered for the sake of
+  performance;
+
+* Garbage collection.
+
+## Summary of the available Merkle tree implementations
+
+### Best available alternative
+
+The best available Merkle tree implementation alternative is
+https://github.com/KrzysiekJ/gb_merkle_trees . The points requiring
+attention are:
+
+* The internal structure documentation is not exhaustive, hence
+  reproducing the computation of the root hash would require some
+  reverse engineering;
+
+* The data structure resides fully in memory;
+
+* The root hash depends on the order of the updates.
+
+### Desirable alternative
+
+A desirable Merkle tree implementation alternative, not available yet,
+would:
+
+* Have a well-documented internal structure (so that root hash can be
+  reproduced by distinct implementation);
+
+* Have a root hash independent from the order of the updates;
+
+* Be persisted, while:
+  * Reusing space for shared subtrees;
+  * Support garbage collection.
+
+An opportunity is using Ethereum's "modified Merkle Patricia tree" (a
+Merkle compact prefix tree), that:
+* Is well documented, so not to have to rewrite documentation;
+* Is independent of the order of the updates;
+* Is persisted;
+* Reuses space for shared subtrees;
+* Does *not* support garbage collection though (at least it is not
+  documented), hence requires further logic implemented.
+
+## Next steps
+
+TODO
 
 ## Context
 
-### Definitions
+### Definition of data structures related to Merkle trees
 
 A Merkle tree is ["a tree in which every non-leaf node is labelled
 with the cryptographic hash of the labels or values (in case of
@@ -178,34 +245,11 @@ several sources:
   * [2](http://yellowpaper.io/) - apparently the same as
     [3](http://gavwood.com/paper.pdf).
 
-## Technical requirements for Merkle tree implementations in Aeternity
+## Evaluated libraries
 
-* Merkle tree able to store, lookup, compute root hash predictably by
-  performing updates in a specific order, return proof in a verifiable
-  format;
+### Merkle tree implementations
 
-  * (Nice to have) Merkle tree with documented internal structure - so
-    that root hash can be reproduced by distinct implementation by
-    application of updates in same order;
-
-  * (Nice to have) Merkle tree whose root hash is dependent only on
-    the data - not on the order of the updates (this may enable future
-    parallelizations).
-
-* Space used only once for shared subtrees;
-
-* Persistence;
-  * (Nice to have) *Parametrized* persistence.
-
-* Language: Erlang, or another language in the Erlang ecosystem
-  e.g. Elixir.  Other languages may be considered for the sake of
-  performance;
-
-* Garbage collection.
-
-## Alternative Merkle tree implementations
-
-### https://github.com/KrzysiekJ/gb_merkle_trees
+#### https://github.com/KrzysiekJ/gb_merkle_trees
 
 Language: Erlang
 
@@ -227,7 +271,7 @@ Cons:
   (general balanced) tree and not balanced on deletion
 * In-memory
 
-### https://github.com/exthereum/merkle_patricia_tree
+#### https://github.com/exthereum/merkle_patricia_tree
 
 Language: Elixir
 
@@ -242,7 +286,7 @@ Pros:
 Cons:
 * Lack of support for proof
 
-### https://github.com/okeuday/trie
+#### https://github.com/okeuday/trie
 
 Language: Erlang
 
@@ -256,7 +300,7 @@ Cons:
 * Not Merkle
 * In-memory
 
-### https://github.com/ferd/merklet
+#### https://github.com/ferd/merklet
 
 Language: Erlang
 
@@ -276,7 +320,7 @@ Cons:
 * Hardcoded byte as prefix (as opposed to e.g. nibble)
 * It requires refreshing e.g. type of `#inner.children` is out-of-date
 
-### Riak Merkle tree implementations
+#### Riak Merkle tree implementations
 
 Language: Erlang
 
@@ -285,7 +329,7 @@ https://github.com/basho/riak_core/blob/2.1.9/src/hashtree_tree.erl
 
 Please refer to Fred Hebert reimplementation https://github.com/ferd/merklet
 
-### https://github.com/stampery/elixir-merkle
+#### https://github.com/stampery/elixir-merkle
 
 Language: Elixir
 
@@ -296,7 +340,7 @@ Cons:
 * Storage of key only
 * Assumption of single Merkle root
 
-### https://github.com/yosriady/merkle_tree
+#### https://github.com/yosriady/merkle_tree
 
 Language: Elixir
 
@@ -305,51 +349,12 @@ Pros: -
 Cons:
 * Supports only tree creation
 
-## Alternative Merkle tree implementations - Summary
+### Ethereum's RLP encoding implementations
 
-### Best available alternative
-
-The best available Merkle tree implementation alternative is
-https://github.com/KrzysiekJ/gb_merkle_trees . The points requiring
-attention are:
-
-* The internal structure documentation is not exhaustive, hence
-  reproducing the computation of the root hash would require some
-  reverse engineering;
-
-* The data structure resides fully in memory;
-
-* The root hash depends on the order of the updates.
-
-### Desirable alternative
-
-A desirable Merkle tree implementation alternative, not available yet,
-would:
-
-* Have a well-documented internal structure (so that root hash can be
-  reproduced by distinct implementation);
-
-* Have a root hash independent from the order of the updates;
-
-* Be persisted, while:
-  * Reusing space for shared subtrees;
-  * Support garbage collection.
-
-An opportunity is using Ethereum's "modified Merkle Patricia tree" (a
-Merkle compact prefix tree), that:
-* Is well documented, so not to have to rewrite documentation;
-* Is independent of the order of the updates;
-* Is persisted;
-* Reuses space for shared subtrees;
-* Does *not* support garbage collection though (at least it is not
-  documented), hence requires further logic implemented.
-
-## Ethereum's RLP encoding implementations
-
-### https://hex.pm/packages/ex_rlp (https://github.com/exthereum/ex_rlp)
+#### https://hex.pm/packages/ex_rlp (https://github.com/exthereum/ex_rlp)
 
 Language: Elixir
 
-### https://hex.pm/packages/rlp (https://github.com/paulperegud/erlp)
+#### https://hex.pm/packages/rlp (https://github.com/paulperegud/erlp)
 
 Language: Erlang
