@@ -70,7 +70,7 @@ wiki](https://github.com/ethereum/wiki/wiki/White-Paper#merkle-trees).
 
 Ethereum uses Merkle trees for summarizing in the block header the
 transactions, state and receipts in the block - see section "4.3. The
-Block" in the [yellowpaper](http://yellowpaper.io/), the
+Block" in the [yellow paper](http://yellowpaper.io/), the
 [wiki](https://github.com/ethereum/wiki/wiki/Patricia-Tree#tries-in-ethereum)
 and section "Merkle proofs in Ethereum"
 [here](https://blog.ethereum.org/2015/11/15/merkling-in-ethereum/).
