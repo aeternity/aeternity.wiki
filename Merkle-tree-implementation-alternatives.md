@@ -185,6 +185,23 @@ several sources:
 
 ## Alternative Merkle tree implementations
 
+### https://github.com/KrzysiekJ/gb_merkle_trees
+
+Language: Erlang
+
+See context in ["Writing a cryptocurrency in Erlang" (Jul
+2017)](http://erlang.org/pipermail/erlang-questions/2017-July/092980.html)
+(see [HTML
+version](https://datproject.org/dat://0284a58ef3a03bd6628720934e3628b3ea748384f98a8c76006a67264d3de00d/contents/erlang-currency.html))
+and [new email (Aug
+2017)](http://erlang.org/pipermail/erlang-questions/2017-August/093004.html).
+
+Pros:
+* Proof
+
+Cons:
+* Merkle general balanced tree - not Merkle Patricia tree
+
 ### https://github.com/exthereum/merkle_patricia_tree
 
 Language: Elixir
@@ -262,23 +279,6 @@ Pros: -
 
 Cons:
 * Supports only tree creation
-
-### https://github.com/KrzysiekJ/gb_merkle_trees
-
-Language: Erlang
-
-See context in ["Writing a cryptocurrency in Erlang" (Jul
-2017)](http://erlang.org/pipermail/erlang-questions/2017-July/092980.html)
-(see [HTML
-version](https://datproject.org/dat://0284a58ef3a03bd6628720934e3628b3ea748384f98a8c76006a67264d3de00d/contents/erlang-currency.html))
-and [new email (Aug
-2017)](http://erlang.org/pipermail/erlang-questions/2017-August/093004.html).
-
-Pros:
-* Proof
-
-Cons:
-* Merkle general balanced tree - not Merkle Patricia tree
 
 ## Ethereum's RLP encoding implementations
 
