@@ -177,7 +177,7 @@ several sources:
 
 * Merkle Patricia tree;
 
-* Parametrized persistence;
+* (Nice to have) Parametrized persistence;
 
 * Language: Erlang, or another language in the Erlang ecosystem
   e.g. Elixir.  Other languages may be considered for the sake of
