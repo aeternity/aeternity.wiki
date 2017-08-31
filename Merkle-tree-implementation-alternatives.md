@@ -148,7 +148,7 @@ binary Merkle tree, in order to:
   order in which updates are made" (see section "Patricia Trees"
   [here](https://blog.ethereum.org/2015/11/15/merkling-in-ethereum/)).
   * This property comes from being a *compact* prefix tree. This may
-    alternatively have been achieve by any prefix tree with a
+    alternatively have been achieved by any prefix tree with a
     well-defined deterministic internal structure.
 
 Ethereum stores the nodes by hash in order:
