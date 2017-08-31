@@ -267,7 +267,9 @@ Language: Erlang
 See context in ["Writing a cryptocurrency in Erlang" (Jul
 2017)](http://erlang.org/pipermail/erlang-questions/2017-July/092980.html)
 (see [HTML
-version](https://datproject.org/dat://0284a58ef3a03bd6628720934e3628b3ea748384f98a8c76006a67264d3de00d/contents/erlang-currency.html)).
+version](https://datproject.org/dat://0284a58ef3a03bd6628720934e3628b3ea748384f98a8c76006a67264d3de00d/contents/erlang-currency.html))
+and [new email (Aug
+2017)](http://erlang.org/pipermail/erlang-questions/2017-August/093004.html).
 
 Pros:
 * Proof
