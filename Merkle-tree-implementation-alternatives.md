@@ -1,5 +1,8 @@
 The following evaluates alternative Merkle tree implementations.
 
+For the summary, please jump
+[here](#alternative-merkle-tree-implementations---summary).
+
 ## Table of Contents
 
 * [Context](#context)
@@ -11,6 +14,8 @@ The following evaluates alternative Merkle tree implementations.
   Aeternity](#technical-requirements-for-merkle-tree-implementations-in-aeternity)
 * [Alternative Merkle tree
   implementations](#alternative-merkle-tree-implementations)
+* [Alternative Merkle tree implementations -
+  Summary](#alternative-merkle-tree-implementations---summary)
 * [Ethereum's RLP encoding
   implementations](#ethereums-rlp-encoding-implementations)
 
@@ -299,6 +304,45 @@ Pros: -
 
 Cons:
 * Supports only tree creation
+
+## Alternative Merkle tree implementations - Summary
+
+### Best available alternative
+
+The best available Merkle tree implementation alternative is
+https://github.com/KrzysiekJ/gb_merkle_trees . The points requiring
+attention are:
+
+* The internal structure documentation is not exhaustive, hence
+  reproducing the computation of the root hash would require some
+  reverse engineering;
+
+* The data structure resides fully in memory;
+
+* The root hash depends on the order of the updates.
+
+### Desirable alternative
+
+A desirable Merkle tree implementation alternative - not available yet
+- would:
+
+* Have a well-documented internal structure (so that root hash can be
+  reproduced by distinct implementation);
+
+* Have a root hash independent from the order of the updates;
+
+* Be persisted, while:
+  * Reusing space for shared subtrees;
+  * Support garbage collection.
+
+An opportunity is using Ethereum's "modified Merkle Patricia tree" (a
+Merkle compact prefix tree), that:
+* Is well documented, so not to have to rewrite documentation;
+* Is independent of the order of the updates;
+* Is persisted;
+* Reuses space for shared subtrees;
+* Does *not* support garbage collection though (at least it is not
+  documented), hence requires further logic implemented.
 
 ## Ethereum's RLP encoding implementations
 
