@@ -175,13 +175,25 @@ several sources:
 
 ## Technical requirements for Merkle tree implementations in Aeternity
 
-* Merkle Patricia tree;
+* Merkle tree able to store, lookup, compute root hash predictably by
+  performing updates in a specific order, return proof in a verifiable
+  format;
+
+  * (Nice to have) Merkle tree with documented internal structure - so
+    that root hash can be reproduced by distinct implementation by
+    application of updates in same order;
+
+  * (Nice to have) Merkle tree whose root hash is dependent only on
+    the data - not on the order of the updates (this may enable future
+    parallelizations).
 
 * (Nice to have) Parametrized persistence;
 
 * Language: Erlang, or another language in the Erlang ecosystem
   e.g. Elixir.  Other languages may be considered for the sake of
-  performance.
+  performance;
+
+* Garbage collection.
 
 ## Alternative Merkle tree implementations
 
@@ -197,10 +209,15 @@ and [new email (Aug
 2017)](http://erlang.org/pipermail/erlang-questions/2017-August/093004.html).
 
 Pros:
+* Store and lookup
+* Root hash
 * Proof
 
 Cons:
-* Merkle general balanced tree - not Merkle Patricia tree
+* Documentation of internal structure is not exhaustive
+* Root hash apparently dependent on order of updates - because
+  (general balanced) tree and not balanced on deletion
+* In-memory
 
 ### https://github.com/exthereum/merkle_patricia_tree
 
