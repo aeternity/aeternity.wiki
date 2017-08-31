@@ -323,8 +323,8 @@ attention are:
 
 ### Desirable alternative
 
-A desirable Merkle tree implementation alternative - not available yet
-- would:
+A desirable Merkle tree implementation alternative, not available yet,
+would:
 
 * Have a well-documented internal structure (so that root hash can be
   reproduced by distinct implementation);
