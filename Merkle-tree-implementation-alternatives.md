@@ -176,9 +176,12 @@ several sources:
 ## Technical requirements for Merkle tree implementations in Aeternity
 
 * Merkle Patricia tree;
+
 * Parametrized persistence;
+
 * Language: Erlang, or another language in the Erlang ecosystem
-  e.g. Elixir.
+  e.g. Elixir.  Other languages may be considered for the sake of
+  performance.
 
 ## Alternative Merkle tree implementations
 
