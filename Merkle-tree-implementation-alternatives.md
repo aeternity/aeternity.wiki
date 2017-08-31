@@ -2,6 +2,7 @@ The following evaluates available Merkle tree implementations.
 
 ## Table of Contents
 
+* [Open questions](#open-questions)
 * [Technical requirements for Merkle tree implementations in
   Aeternity](#technical-requirements-for-merkle-tree-implementations-in-aeternity)
 * [Summary of the available Merkle tree
@@ -18,32 +19,129 @@ The following evaluates available Merkle tree implementations.
   * [Ethereum's RLP encoding
     implementations](#ethereums-rlp-encoding-implementations)
 
+## Open questions
+
+Confirm that the ability to produce proof of *absence* is a requirement for the Merkle tree in Aeternity.
+
+Confirm that the possibility to store in the Merkle tree for each key in the value a portion that does not affect the hash is beneficial - see 3rd argument of `trie:put/5` (`Meta`) in aeternity/testnet for trees accounts (for [bets and shares](https://github.com/aeternity/testnet/blob/b53f5e1788a3c18651aab7acaa309eebd8929279/apps/ae_core/src/consensus/trees/accounts.erl#L88-L90)), channels (for [shares](https://github.com/aeternity/testnet/blob/b53f5e1788a3c18651aab7acaa309eebd8929279/apps/ae_core/src/consensus/trees/channels.erl#L178-L179)), oracles (for [orders](https://github.com/aeternity/testnet/blob/b53f5e1788a3c18651aab7acaa309eebd8929279/apps/ae_core/src/consensus/trees/oracles.erl#L143-L144)).  If beneficial, it would be a nice-to-have requirement on the Merkle tree implementation - nice-to-have as Merkle tree library could be (1) integrated with auxiliary storage, or (2) amended.
+
 ## Technical requirements for Merkle tree implementations in Aeternity
 
-* Merkle tree able to store, lookup, compute root hash predictably by
-  performing updates in a specific order, return proof in a verifiable
+The following identifies the technical requirements on Merkle tree
+implementations, distinguishing them in those required for production
+and those nice to have in an optimal implementation.
+
+### Requirements for production environment
+
+* Merkle tree able to store, lookup;
+
+* Merkle tree able to compute root hash predictably by performing
+  updates in a *specific* order;
+  * This is useful for block header preparation and block header
+    verification.
+
+* Merkle tree with documented internal structure - so that root hash
+  can be reproduced by distinct implementation by application of
+  updates in same order;
+  * This is useful for block header verification.
+
+* Merkle tree able to return proof of existence in a verifiable
   format;
+  * TO-BE-CONFIRMED as required for production rather than optimal solution, depending on open question of proof of absence.
 
-  * (Nice to have) Merkle tree with documented internal structure - so
-    that root hash can be reproduced by distinct implementation by
-    application of updates in same order;
-
-  * (Nice to have) Merkle tree whose root hash is dependent only on
-    the data - not on the order of the updates (this may enable future
-    parallelizations).
-
-* Space used only once for shared subtrees;
+* Merkle tree able to produce "proof of absence" for a key, i.e. a
+  proof that no value exists in the tree for the key;
+  * Proof of absence would be useful for enabling (alongside proof of
+    existence) validation of block having only the headers (i.e. not
+    requiring the previous block) in case in the block there are
+    transactions that need to assert that the state at the previous
+    block was empty for a certain key e.g. [transaction
+    `oracle_new_tx` creating a new oracle, whose id cannot be
+    reused](https://github.com/aeternity/testnet/blob/b53f5e1788a3c18651aab7acaa309eebd8929279/apps/ae_core/src/consensus/txs/oracle_new_tx.erl#L130);
+  * Merkle trees in general are not able to produce proof of absence,
+    because the position of an element in the tree is not known - see
+    [here](https://www.deadalnix.me/2016/09/24/introducing-merklix-tree-as-an-unordered-merkle-tree-on-steroid/);
+  * Merkle trees with constraints on the position of an element in the
+    tree may be able to produce proof of absence - some details on the
+    internal structure of the tree are needed (TODO find a reference).
+    Merkle prefix trees are more constrained than general Merkle trees
+    on the position of elements; Merkle compact prefix trees are even
+    more constrained - deterministic;
+  * In order to prevent a proof of existence to be presented as proof
+    of absence (see comments
+    [here](https://www.deadalnix.me/2016/09/24/introducing-merklix-tree-as-an-unordered-merkle-tree-on-steroid/)),
+    any one of the following solutions shall be employed:
+    * A known detail in the structure of the Merkle tree that prevents
+      that;
+    * The combination of fixed length of the key and known structure
+      of the length of the path represented by the proof.
+  * TO-BE-CONFIRMED as required for production rather than optimal solution, depending on open question of proof of absence.
 
 * Persistence;
-  * (Nice to have) *Parametrized* persistence.
 
-* Language: Erlang, or another language in the Erlang ecosystem
-  e.g. Elixir.  Other languages may be considered for the sake of
-  performance;
+* Space used only once for shared subtrees;
+  * This is useful for not wasting large amount of space when storing
+    internally in the node the state trees, that are meant to be
+    almost the same from a block to the next.
 
-* Garbage collection.
+* Garbage collection;
+  * This is needed because when the node changes followed fork, the
+    state trees data stored for blocks in the old fork but not in
+    the new one can be collected;
+  * This is needed because temporary nodes are usually created during
+    application of transactions.
+    * Avoiding intermediate nodes would be possible, but would
+      increase code complexity both (1) in the application code
+      processing the transactions, and (2) in the tree code (that
+      would require parallel insertions/deletions/update in order to
+      avoid temporary nodes).
+
+* Erlang bindings.
+
+### Optimal solution
+
+All the requirements for production environment, plus the following.
+
+* Merkle tree whose root hash is dependent only on the data - not on
+  the order of the updates;
+  * This may enable parallelization of application of some
+    transactions in the block;
+  * This may ease block sharding.
+
+* Ability to persist nodes by direct key in the persistency layer,
+  i.e. without requiring the persistency layer to generate an
+  identifier at each insert;
+  * This is useful for reducing coupling on persistency layer;
+  * This may ease storing nodes only once - even in case of full
+    rebuild of tree from scratch;
+  * This may be achieved by using as key the hash of the node.
+
+* *Parametrized* persistence;
+  * This is useful for enabling changing persistence layer.
+
+* Merkle tree data structure that is already established;
+  * This would reduce implementation effort in various languages;
+  * This may reduce documentation effort;
+  * An opportunity is using Ethereum's "modified Merkle Patricia tree"
+    (a Merkle compact prefix tree), that:
+    * Is independent of the order of the updates;
+    * Is persisted;
+    * Reuses space for shared subtrees;
+    * Persists nodes by direct key;
+    * Does *not* support garbage collection though (at least it is not
+      documented), hence requires further logic implemented.
+
+* Performance.
+  * This may consider native (e.g. C) implementations;
+  * This may include in-memory caching;
+  * This may include parallel insertions and/or deletions;
+  * This may include the kind of tree e.g. max number of children (2
+    vs. 16), compact prefix tree vs. other.
 
 ## Summary of the available Merkle tree implementations
+
+This is a summary of the [evaluated Merkle tree
+implementations](#merkle-tree-implementations).
 
 ### Best available alternative
 
@@ -58,29 +156,6 @@ attention are:
 * The data structure resides fully in memory;
 
 * The root hash depends on the order of the updates.
-
-### Desirable alternative
-
-A desirable Merkle tree implementation alternative, not available yet,
-would:
-
-* Have a well-documented internal structure (so that root hash can be
-  reproduced by distinct implementation);
-
-* Have a root hash independent from the order of the updates;
-
-* Be persisted, while:
-  * Reusing space for shared subtrees;
-  * Support garbage collection.
-
-An opportunity is using Ethereum's "modified Merkle Patricia tree" (a
-Merkle compact prefix tree), that:
-* Is well documented, so not to have to rewrite documentation;
-* Is independent of the order of the updates;
-* Is persisted;
-* Reuses space for shared subtrees;
-* Does *not* support garbage collection though (at least it is not
-  documented), hence requires further logic implemented.
 
 ## Next steps
 
