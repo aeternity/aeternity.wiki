@@ -2,3 +2,4 @@
 * [Why is the full Merkle path (proof) needed to verify a transaction?](https://bitcoin.stackexchange.com/questions/50674/why-is-the-full-merkle-path-needed-to-verify-a-transaction)
 * [Merkle Proofs in Ethereum](https://blog.ethereum.org/2015/11/15/merkling-in-ethereum/).
 * [Understanding the Ethereum trie](https://easythereentropy.wordpress.com/2014/06/04/understanding-the-ethereum-trie/).
+* [Merkle Patricia trees in Ethereum](https://github.com/ethereum/wiki/wiki/Patricia-Tree).
