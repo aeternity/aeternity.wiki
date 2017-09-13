@@ -1,4 +1,4 @@
-# Header fields
+# Structure
 
 | Field | Type | Description |
 | :---: | --- | --- | 
