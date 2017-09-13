@@ -17,5 +17,9 @@ We will store in the header of the block the root of
 
 We will store proofs in the block itself.
 
-N.B. A proof is the hash path up to the root of the Merkle tree, together with the account balance.
+A proof is the hash path up to the root of the Merkle tree, together with the account balance.
 
+# Rolling back on a stronger chain
+
+Suppose we are 2 blocks down a chain and about to switch to a chain that's 3 blocks longer and stronger. We just discard our 
+2 blocks and switch to the stronger chain. We don't need to recalculate the account balances as they can be updated from the proofs in the 3 new blocks of the stronger chain.
