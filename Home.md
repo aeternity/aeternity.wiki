@@ -1,6 +1,7 @@
 # Design and other docs
 
-* [Merkle tree implementation alternatives](https://github.com/aeternity/epoch/wiki/Merkle-tree-implementation-alternatives)
+* [Merkle tree implementation alternatives](../Merkle-tree-implementation-alternatives)
+* [State and proofs](../State-and-proofs)
 
 # Miscellaneous
 
