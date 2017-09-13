@@ -1,7 +1,7 @@
 # Design and other docs
 
-* [Merkle tree implementation alternatives](../Merkle-tree-implementation-alternatives)
-* [State and proofs](../State-and-proofs)
+* [Merkle tree implementation alternatives](wiki/Merkle-tree-implementation-alternatives)
+* [State and proofs](wiki/State-and-proofs)
 
 # Miscellaneous
 
