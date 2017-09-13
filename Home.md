@@ -3,6 +3,7 @@
 * [Header](Block-Header)
 * [Block](Block)
 * [Transaction](Transaction)
+* [Proof](Proof)
 
 # Miscellaneous
 
