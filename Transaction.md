@@ -2,8 +2,6 @@
 
 * [Coinbase](Coinbase-Transaction)
 
-https://github.com/aeternity/epoch/wiki/Transaction
-
 ### Common transaction data
 
 | Field | Type | Description |
