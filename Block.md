@@ -2,6 +2,7 @@
 
 | Field | Type | Description |
 | :---: | --- | --- | 
-| `header` | [`header`](wiki/Block-Header) | Block header |
-| `transactions` | `[`[`transaction`](wiki/Transaction)`]` | Transactions in this block | 
+| `header` | [`header`](Block-Header) | Block header |
+| `balance_proofs` | `[`[`balance proof`](Balance-Proof)`]` | Account balance proofs for transactions in this block | 
+| `transactions` | `[`[`transaction`](Transaction)`]` | Transactions in this block | 
 
