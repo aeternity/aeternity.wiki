@@ -17,5 +17,5 @@ We will store in the header of the block the root of
 
 We will store proofs in the block itself.
 
-N.B. A proof is the hash path up to the root of the Merkle tree. 
+N.B. A proof is the hash path up to the root of the Merkle tree, together with the account balance.
 
