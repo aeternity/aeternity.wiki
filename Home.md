@@ -1,8 +1,9 @@
-# Design and other docs
+# Design
 
-* [Merkle tree implementation alternatives](wiki/Merkle-tree-implementation-alternatives)
-* [State and proofs](wiki/State-and-proofs)
+* [Header](Block-Header)
+* [Block](Block)
 
 # Miscellaneous
 
 [Meeting Notes (Blockchain Dev)](meeting-notes)
+
