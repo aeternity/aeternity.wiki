@@ -7,6 +7,7 @@
 | 3 | Raise the bar and pull up to it! Add multi-asset blockchain capabilities (tokens and ICOs!), as well as Ethereum smart contracts. |
 | 4 | Put Rust on the backburner, focus on delivering more with Erlang. |
 | 5 | Switch to weekly project updates on Friday with the first entry going out at the end of this week. |
+| 6 | Update the whitepaper next week. Call it _Aeternity Reimagined_. |
 
 ## Project planning
 
