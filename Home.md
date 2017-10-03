@@ -4,6 +4,7 @@
 * [Block](Block)
 * [Transaction](Transaction)
 * [Proof](Proof)
+* [Block Synch](Block-Synch)
 
 # Miscellaneous
 
