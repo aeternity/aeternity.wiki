@@ -1,6 +1,6 @@
 # Whitepapers
 
-* [Aeternity Reimagined](Whitepaper)
+* [Aeternity Reimagined](Aeternity-Reimagined)
 
 # Design
 
