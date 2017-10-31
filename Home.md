@@ -1,3 +1,7 @@
+# Whitepapers
+
+* [Aeternity Reimagined](Whitepaper)
+
 # Design
 
 * [Header](Block-Header)
@@ -9,4 +13,3 @@
 # Miscellaneous
 
 [Meeting Notes (Blockchain Dev)](meeting-notes)
-
