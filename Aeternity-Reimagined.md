@@ -1,4 +1,4 @@
-# Aeternity Reimagined (Draft v0.1)
+# Draft v0.1
 
 Author: Joel Reymont
 
