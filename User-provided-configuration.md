@@ -1,0 +1,18 @@
+## User-provided configuration
+
+The `epoch` system supports user-provided parameters via a JSON- or YAML-formatted config file.
+
+### File name and location
+The format of the file is determined from the file extension: `.json` for JSON, or `.yaml` for YAML.
+
+The location of the file can be specified in a few different ways, in order of priority:
+1. The OS environment variable `EPOCH_CONFIG` contains a filename
+2. The Erlang/OTP environment variable `-aecore config` contains a filename
+3. A file named `epoch.{yaml,json}` exists in `${HOME}/.epoch/${sname}/`
+4. A file named `epoch.{yaml,json}` exists in `${EPOCH_TOP}/`
+
+If all above checks fail, no user configuration is applied.
+
+`${sname}` represents the name part of the Erlang node name (the part before `'@'`).
+
+###
