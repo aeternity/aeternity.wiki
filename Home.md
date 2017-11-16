@@ -10,6 +10,10 @@
 * [Proof](Proof)
 * [Block Synch](Block-Synch)
 
+# Usage
+
+* [User-provided configuration](User-provided-configuration)
+
 # Miscellaneous
 
-[Meeting Notes (Blockchain Dev)](meeting-notes)
+* [Meeting Notes (Blockchain Dev)](meeting-notes)
