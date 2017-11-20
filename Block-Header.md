@@ -11,3 +11,5 @@
 | `pow` | `[u32; 42]` | Cuckoo Cycle PoW solution | 
 | `nonce` | `u64` | Used as proof of work |
 | `time` | `u64` | Block creation time, milliseconds since Epoch |
+
+Numbers used as big-endian.
