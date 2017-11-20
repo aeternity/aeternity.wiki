@@ -9,6 +9,7 @@
 * [Transaction](Transaction)
 * [Proof](Proof)
 * [Block Synch](Block-Synch)
+* [Proof of Work](Proof-of-Work)
 
 # Usage
 
