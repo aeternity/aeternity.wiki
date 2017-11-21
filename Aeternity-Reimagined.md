@@ -1,1 +1,1 @@
-The whitepaper [has moved](https://github.com/aeternity/aeternity-reimagined/blob/master/whitepaper.md).
+The whitepaper [has moved](https://github.com/aeternity/aeternity-reimagined/blob/master/README.md).
