@@ -6,9 +6,10 @@ In Erlang there is a philosophy to not program defensively if you are actually n
 
 ### Process tree
 
-Here we present the process tree and the restart logic. This logic determines partly how some errors are handled.
+Below we present the process tree and the restart logic. This logic determines partly how some errors are handled.
 
-TODO
+
+
 
 ### Events that result in exit
 
