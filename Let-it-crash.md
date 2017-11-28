@@ -13,7 +13,7 @@ TODO
 ### Events that result in exit
 
 Investigate the following:
-* aecore_app may crash on startup when lager not present:
+* Application top node: aecore_app may crash on startup when lager not present or lager:info/1 returning an error message. In other words, **if we cannot log, we cannot start the core application**.
 ```erlang
 start(_StartType, _StartArgs) ->
     ok = lager:info("Starting aecore node"),
