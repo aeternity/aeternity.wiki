@@ -2,12 +2,21 @@
 
 In Erlang there is a philosophy to not program defensively if you are actually not really knowing how to handle the error message. For example, your process needs a public key to work at all. You read your public key from disk, but the disk fails. The solution might be to restart the process on a different node with a working disk. But it is not the process itself to decide that, the logic for this will be elsewhere. In such a situation, you log the failure and exit the process.
 
-## Process tree
+## Aec core
+
+### Process tree
 
 Here we present the process tree and the restart logic. This logic determines partly how some errors are handled.
 
 TODO
 
-## Events that result in exit
+### Events that result in exit
 
-TODO
+Investigate the following:
+* aecore_app may crash on startup when lager not present:
+```erlang
+start(_StartType, _StartArgs) ->
+    ok = lager:info("Starting aecore node"),
+    aecore_sup:start_link().
+```
+
