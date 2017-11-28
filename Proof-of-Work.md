@@ -16,4 +16,4 @@ The SHA256 hash is 32 bytes (44 chars base64-encoded), the nonce is 8 bytes (12 
 (Base64 encoding: see [RFC 3548, Section 3](https://tools.ietf.org/html/rfc3548#page-4):
  converts every triplet of bytes to 4 characters: from N bytes to 4*ceil(N/3) bytes.)
 
-Like Cuckoo, (and unlike the way we hash the header) we use little-endian here.
+Like Cuckoo, (and unlike the way we hash the header) we use little-endian for the Nonce.
