@@ -10,6 +10,7 @@
 * [Proof](Proof)
 * [Block Synch](Block-Synch)
 * [Proof of Work](Proof-of-Work)
+* [Let it crash: function return guidelines](Let-it-crash)
 
 # Usage
 
