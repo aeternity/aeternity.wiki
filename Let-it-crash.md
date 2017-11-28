@@ -19,5 +19,5 @@ start(_StartType, _StartArgs) ->
     ok = lager:info("Starting aecore node"),
     aecore_sup:start_link().
 ```
-In fact, starting the application depends on a whole bunch of other applications that need to be started before. These dependencies are specified in [aecore.app.src](../apps/aecore/src/aecore.app.src) and tested by test/aecore_tests.erl
+In fact, starting the application depends on a whole bunch of other applications that need to be started before. These dependencies are specified in [aecore.app.src](../tree/master/apps/aecore/src/aecore.app.src) and tested by test/aecore_tests.erl
 
