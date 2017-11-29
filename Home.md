@@ -12,6 +12,15 @@
 * [Proof of Work](Proof-of-Work)
 * [Let it crash: function return guidelines](Let-it-crash)
 
+# Testing
+We distinghuish several levels of testing, among which unit testing, integration testing, and acceptance testing.
+The levels and test ideas are further explained in the following parts:
+
+* [Unit Testing](Testing-Unit)
+* [Integration Testing](Tetsing-Integration)
+* [System Testing](Testing-System)
+* [Acceptance Testing](Testing-acceptance)
+
 # Usage
 
 * [User-provided configuration](User-provided-configuration)
