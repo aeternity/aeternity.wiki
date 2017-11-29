@@ -16,10 +16,12 @@
 We distinghuish several levels of testing, among which unit testing, integration testing, and acceptance testing.
 The levels and test ideas are further explained in the following parts:
 
+* [General about testing](Testing-general)
 * [Unit Testing](Testing-Unit)
 * [Integration Testing](Tetsing-Integration)
 * [System Testing](Testing-System)
 * [Acceptance Testing](Testing-acceptance)
+* [Continuous integration](Testing-CI)
 
 # Usage
 
