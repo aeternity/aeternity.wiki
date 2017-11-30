@@ -23,6 +23,7 @@ Thus, tests do in general not run in debug mode! If you experience you really ne
 The [V-model](https://insights.sei.cmu.edu/sei_blog/2013/11/using-v-models-for-testing.html) development model is well known in software engineering. Do not confuse this with the waterfall model. The V-model is not a process model! The V-model describes the relation between design activities and validation activities. From this, the idea of **test levels** arises.
 
 [[images/Traditional-V-Model.jpg]]
+(Source: sei.cmu.edu)
 
 We verify our concept of operation by monitoring (exometer) the deployed system. We 
 
