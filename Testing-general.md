@@ -2,7 +2,7 @@
 
 There are good [standards for software testing](http://www.softwaretestingstandard.org/) in general. Here we apply this to testing Erlang programs. We try to focus on definitions and processes seperately.
 
-### Test
+## Test
 
 A test verifies or validates a certain requirement. There are functional requirements and non-functional requirements that can be tested. Functional requirements state something about the functionality of the software under test (SUT), for example: _A miner that receives a valid block that extends its chain should add this block to its chain._ A non-functional requirement states something about other properties of the system, such as memory usage, robustness, security, user friendlyness, etc. 
 
@@ -10,7 +10,7 @@ Tests in this part of the wiki refer to **verification of functional requirement
 
 All these tests should be automatically executed and should have an outcome **pass** or **fail** without any user intervention to check that outcome.
 
-### Debugging
+## Debugging
 
 Testing and debugging go together, but are different activities. In debugging, you have a failing test case and try to find out why the test case failed. This may allow changing the test case or adding log messages to test and/or code. All with the purpose of finding out why a test fails.
 
@@ -22,7 +22,7 @@ Thus, tests do in general not run in debug mode! If you experience you really ne
 
 The [V-model](https://insights.sei.cmu.edu/sei_blog/2013/11/using-v-models-for-testing.html) development model is well known in software engineering. Do not confuse this with the waterfall model. The V-model is not a process model! The V-model describes the relation between design activities and validation activities. From this, the idea of **test levels** arises.
 
-
+[[images/Traditional-V-model.jpg]]
 
 We verify our concept of operation by monitoring (exometer) the deployed system. We 
 
