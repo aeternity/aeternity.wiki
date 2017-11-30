@@ -16,11 +16,14 @@ Testing and debugging go together, but are different activities. In debugging, y
 
 After that debugging is finished, the code **and the test** should be _free of any debug outpus and log messages to the console_. This is important, because when you as an outsider run tests, you just want to see all tests that are run with **pass** behind it. If you see **fail** you know something is wrong. If you have 2000 lines of text inbetween, you will simply not be able to understand what is wrong with these tests, even if it says **pass** in the end.
 
-Thus, tests do in general not run in debug mode! If you experience you really need for example lager:debug/2 messages  enabled in your code during testing, then you are either debugging or running integration tests. In integration tests you have no clue what the environment is doing to your tests and when your test fails, the test outcome itself is insufficient to find the root cause. Having a log file in integration testing (common test does that for us), makes sense.
+Thus, in general **tests do not run in debug mode**! If you experience you really need for example lager:debug/2 messages  enabled in your code during testing, then you are either debugging or running integration tests. In integration tests you have no clue what the environment is doing to your tests and when your test fails, the test outcome itself is insufficient to find the root cause. Having a log file in integration testing (common test does that for us), makes sense.
 
 ## Quality management versus developer convenience
 
-As a quality manager you want to know that the software you deploy does not break your system. As a developer you want to be sure your code does not break things and then quickly continue with the next development task. This gives _some friction_ if adding code to the master repository needs to be assured at the highest quality level. 
+As a quality manager you want to know that the software you deploy does not break the system. As a developer you want to be sure your code does not break things and then quickly continue with the next development task. This gives _some friction_ if adding code to the master repository needs to be assured at the highest quality level. The sulution we envision is to run a test suite with every pull request (Continuous Integration). These tests are assumed to have already been run at the developer machine and should only in rare cases detect anomalies. 
+
+The test suite for a pull request should take at most some minutes. What should be tested is that the system can be started, that we can perform a few http requests and that the logs demonstrate that some good activity is going on and some bad activity (error reports) are not visible. If this test suite fails, it is of little help other than by its logs to determine what went wrong. Therefore, there is a suite of tests on lower level (not http requests, but smaller units in the system). These tests are run by the developer before a pull request is issued.
+
 
 ## Test levels
 
