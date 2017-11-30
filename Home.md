@@ -18,7 +18,7 @@ The levels and test ideas are further explained in the following parts:
 
 * [General about testing](Testing-general)
 * [Unit Testing](Testing-Unit)
-* [Integration Testing](Tetsing-Integration)
+* [Integration Testing](Testing-Integration)
 * [System Testing](Testing-System)
 * [Acceptance Testing](Testing-acceptance)
 * [Continuous integration](Testing-CI)
