@@ -25,5 +25,12 @@ The [V-model](https://insights.sei.cmu.edu/sei_blog/2013/11/using-v-models-for-t
 [[images/Traditional-V-Model.jpg]]
 (Source: sei.cmu.edu)
 
-We verify our concept of operation by monitoring (exometer) the deployed system. We 
+We validate the user requirements by running a **Test Net** in which we have real users use our system. This is more validation than verification, since there is no specification of what it precisely should do. Our validation outcome is based upon monitoring the system (exometer) as well as feedback from the user community. We typically look at scalability issues and easy-of-use.
+
+We validate the system requirements by running a **User Acceptance Test** against a set of Aeternity nodes configured for this purpose. The tests mimic user behaviour via the external HTTP API.
+
+We validate the architecture as well as the design in the same way, by running **integration tests** on a small set of nodes. (Typically this is what Travis CI is running for us.)
+
+We validate basic code blocks by **unit testing**. In Erlang one can consider a software unit as a piece of software than runs in separation: without links to external software parts nor communicating to other processes or disk. In other words, a piece of software in which all side-effects are contained. Controlling side-effects may be done by mocking the behaviour of these external interactions. Think of it like this: When a unit test fails, it is absolutely sure that it need to be fixed within the unit. If the fix requires some change in a different part of the code, then you did not run a unit test.
+
 
