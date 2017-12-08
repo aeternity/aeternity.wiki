@@ -20,7 +20,7 @@ The levels and test ideas are further explained in the following parts:
 * [Unit Testing](Testing-Unit)
 * [Integration Testing](Testing-Integration)
 * [System Testing](Testing-System)
-* [Acceptance Testing](Testing-acceptance)
+* [Acceptance Testing](User-Acceptance-Testing)
 * [Continuous integration](Testing-CI)
 
 # Usage
