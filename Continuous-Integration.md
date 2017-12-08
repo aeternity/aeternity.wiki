@@ -2,7 +2,7 @@ Whenever the code changes, it needs to be tested that the changes do integrate w
 
 The following is tested when pushing new code:
 * Succesfully building on Ubuntu and Mac OS
-* Succesfully passing static analysis tests (dializer)
+* Succesfully passing static analysis tests (dialyzer)
 * Successfully passing unit and integration tests (`make test`)
 
 
