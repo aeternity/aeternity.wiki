@@ -1,4 +1,3 @@
-# Testing
 
 There are good [standards for software testing](http://www.softwaretestingstandard.org/) in general. Here we apply this to testing Erlang programs. We try to focus on definitions and process seperately.
 
