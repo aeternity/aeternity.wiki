@@ -1,4 +1,3 @@
-# User acceptance testing
 
 Although the terminology might be a bit confusing, we test system requirements in the user acceptance testing phase.
 For this we need an infrastructure with quite some miners, but few enough to make sure we can contribute with a mined block in, say, an hour. We refer to this as the test-net. If we can connect our updated miner software to a test-net in a user acceptable way, then we assume it will also work for the main net. It is important that the test-net has miners that run the same release software as miners on the main net as well as some other versions (which is also possible on the main net).
