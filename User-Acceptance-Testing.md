@@ -12,13 +12,13 @@ Typical requirements we should test:
 1. A user clone or pull of the master branch of the repository should build using `make` without errors.
 2. A user clone or pull of the master branch of the repository should run `make test` without errors.
 
-3. A user downloaded or created production package (`make prod-package`) that is correctly configured against a test net:
-   1. Should be able to connect to the test net and show the correct top block of the test net.
-   2. Should be able to mine a block and add it to the chain of the test net (within an hour).
-   3. If disconnected from the test net, a fork is created, that is discarded when re-connecting to the test net (we assume the test-net to have more mining power than a single miner).
+3. A user downloaded or created production package (`make prod-package`) that is correctly configured against the uat-net:
+   1. Should be able to connect to the uat-net and show the correct top block of the uat-net.
+   2. Should be able to mine a block and add it to the chain of the uat-net (within an hour).
+   3. If disconnected from the uat-net, a fork is created, that is discarded when re-connecting to the uat-net (we assume the uat-net to have more mining power than a single miner).
 
 4. A user downloaded or created production package is, by running for one hour, able to:
-   1. Post a spend transaction that is occurring in the test-net chain.
+   1. Post a spend transaction that is occurring in the uat-net chain.
    2. Pay a fee for a spend transaction.
    3. Collect a transaction fee by mining.
 
