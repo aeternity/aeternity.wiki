@@ -1,0 +1,1 @@
+The purpose of integration testing is to ensure that newly added code does not break the system.
