@@ -23,7 +23,7 @@ Typical requirements we should test:
 5. A user can access all endpoints specified in the swagger.yaml file with expected results.
    (This needs further refinement)
 
-6. A user should be able to stop the miner and restart it after 15 minutes with the effect that 3.1, 3.2 and 5 above hold.
+6. A user should be able to stop the miner and restart it after 15 minutes with the effect that 3.i, 3.ii and 5 above hold.
    
 
  
