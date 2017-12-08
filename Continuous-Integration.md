@@ -1,0 +1,2 @@
+Whenever the code changes, it needs to be tested that the changes do integrate well with the already existing code base. This is done in [integration testing](Integration-Testing) and these tests are run automatically whenever the new code is added to the system. In fact, only when all tests pass, the new code is added. 
+
