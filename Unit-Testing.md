@@ -11,3 +11,8 @@ Best practice is when unit tests are side effect free. That is, when you run the
 
 We place our unit tests in a directory called `test`, for example, unit tests for modules in the  `aecore` application are in [`apps/aecore/test`](../tree/master/apps/aecore/test/).
 
+Unit tests can be run per tests file, for example
+```
+make eunit TEST=aecore_tests
+```
+will run the eunit tests defined in the file [`aecore_tests.erl`](../tree/master/apps/aecore/test/aecore_tests.erl).
