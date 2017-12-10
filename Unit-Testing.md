@@ -6,3 +6,8 @@ We aim for having a unit test suite for each module, because very often our func
 
 Best practice is when unit tests are side effect free. That is, when you run the test, you always get the same result. That means that one may need to mock the parts that can influence the outcome of a test. For side-effect free, or pure, functions, this is no issue. For processes however, or functions that interact with the operating system or other parts of the system, this is highly relevant.
 
+
+## Running unit tests
+
+We place our unit tests in a directory called `test`, for example, unit tests for modules in the  `aecore` application are in [`apps/aecore/test`](../tree/master/apps/aecore/test/).
+
