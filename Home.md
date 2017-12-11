@@ -29,4 +29,5 @@ The levels and test ideas are further explained in the following parts:
 
 # Miscellaneous
 
+* [Release Process](Release-process)
 * [Meeting Notes (Blockchain Dev)](meeting-notes)
