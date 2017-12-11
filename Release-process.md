@@ -37,6 +37,12 @@ When producing a release:
   * Bump in the deployment script the folder used by the core set of nodes ([example](https://github.com/aeternity/epoch/commit/6d0837dc287ffd2ec2d583fb4389d6052e2b38b7#diff-2ad1947fe9b869ffd23a6a86872e65e0R14));
   * Keep track that the release notes have to mention not to reuse persisted chain produced by previous release ([example](https://github.com/aeternity/epoch/commit/4de3bbe0ad87c299e89720ef115e82667ea9eeb5#diff-89f3cba2993eebd391f32c27f3772d7bR110)).
 * Bump the dynamic release package version in file `VERSION` ([example](https://github.com/aeternity/epoch/blob/v0.3.5-big-spenders/VERSION));
+* Verify on at least one of the core testnet nodes that the version of the software running is the expected one;
+* (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
+* Perform basic health check on core testnet nodes (pre-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner;
 * Tag (e.g. `git tag v0.3.5-big-spenders` then `git push origin v0.3.5-big-spenders` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
+* Verify that Travis CI build for tag is triggered;
+* Verify that Ubuntu binary package is uploaded;
+* Perform basic health check on core testnet nodes (post-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner;
 * Notify DevOps to build the macOS binary package;
 * Announce to developers lift of code freeze from `master` branch.
