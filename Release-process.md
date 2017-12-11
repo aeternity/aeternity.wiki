@@ -17,3 +17,20 @@ If a non-sequential release is needed, e.g. the last release had a bug requiring
 The release activity is also mapped on Pivotal Tracker for planning and management.
 As Pivotal’s workflow is sequential, releases need to be sequential in order for each release to be mapped meaningfully on Pivotal.
 
+At the beginning of the iteration that is meant to produce the release:
+* Create a Pivotal story of type “release” in the “current iteration”;
+* Create a Pivotal story “Build and upload macOS package” in the current iteration before the release story, label it as “devops” and assign it to DevOps personnel.
+
+On the day of the release:
+* Announce to developers code freeze on `master` branch, i.e. no change allowed in the `master` branch unless needed by the release;
+* Double check whether any of the changes since the last release require the version in the block to be bumped ([example](https://github.com/aeternity/epoch/commit/6d0837dc287ffd2ec2d583fb4389d6052e2b38b7#diff-c2626fad3e65f822c89baa4d59b36888R4));
+  * If required but not bumped, do so (it may be not trivial, this is better planned as part of the iteration).
+* Double check whether any of the changes since the last release require the version in the genesis block to be bumped ([example](https://github.com/aeternity/epoch/commit/6d0837dc287ffd2ec2d583fb4389d6052e2b38b7#diff-c2626fad3e65f822c89baa4d59b36888R6));
+  * If required but not bumped, do so (it may be not trivial, this is better planned as part of the iteration).
+* Double check whether any of the changes since the last release require the persisted chain to be discarded (e.g. for any changes in the genesis block). If required:
+  * Bump in the deployment script the folder used by the core set of nodes ([example](https://github.com/aeternity/epoch/commit/6d0837dc287ffd2ec2d583fb4389d6052e2b38b7#diff-2ad1947fe9b869ffd23a6a86872e65e0R14));
+  * Keep track that the release notes have to mention not to reuse persisted chain produced by previous release ([example](https://github.com/aeternity/epoch/commit/4de3bbe0ad87c299e89720ef115e82667ea9eeb5#diff-89f3cba2993eebd391f32c27f3772d7bR110)).
+* Bump the dynamic release package version in file `VERSION` ([example](https://github.com/aeternity/epoch/blob/v0.3.5-big-spenders/VERSION));
+* Tag (e.g. `git tag v0.3.5-big-spenders` then `git push origin v0.3.5-big-spenders` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
+* Notify DevOps to build the macOS binary package;
+* Announce to developers lift of code freeze from `master` branch.
