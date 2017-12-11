@@ -58,5 +58,6 @@ After having tagged a release:
   * Add or remove note on reuse of persisted chain produced by previous release ([example](https://github.com/aeternity/epoch/commit/4de3bbe0ad87c299e89720ef115e82667ea9eeb5#diff-89f3cba2993eebd391f32c27f3772d7bR110));
   * Adapt sample logs.
 * Ensure release notes are merged;
-* Amend GitHub release description to link release notes;
+* Amend GitHub release description to point to the release notes;
+* Wait for a couple of hours before lifting code freeze on `master` branch, in order to ease tagging a new bug-fix release if needed;
 * Announce to developers lift of code freeze from `master` branch.
