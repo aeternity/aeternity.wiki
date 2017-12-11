@@ -6,5 +6,6 @@ As of tag 0.3.5 (early Dec 2017), a release consists of:
   * Ubuntu binary package - [automatically built and uploaded to GitHub by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.3.5-big-spenders/.travis.yml#L25-L27);
   * macOS binary package - manually built by devops;
   * Description pointing to the release notes document. The release notes document is not included in the released binary package in order to enable amendment of the release notes after production of the binary.
+* A core set of nodes, accessible from the Internet, running the released software - [automatically deployed by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.3.5-big-spenders/.travis.yml#L42-L44).
 
 The release activity is also mapped on Pivotal Tracker for planning and management.
