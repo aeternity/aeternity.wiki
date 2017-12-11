@@ -48,6 +48,7 @@ The following describes the steps of the release process in the normal case that
 
 * Perform basic health check on core testnet nodes (pre-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner;
 * Tag (e.g. `git tag v0.3.5-big-spenders` then `git push origin v0.3.5-big-spenders` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
+* Mark the [GitHub release](https://github.com/aeternity/epoch/releases) as pre-release (or draft);
 * Verify that Travis CI build for tag is triggered;
 * Notify DevOps to build the macOS binary package;
 * Verify that CI uploads Ubuntu binary package;
