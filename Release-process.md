@@ -62,7 +62,7 @@ Shortly after tagging the release:
   * Add or remove note on changes in chain format, and backward compatibility ([example](https://github.com/aeternity/epoch/commit/4de3bbe0ad87c299e89720ef115e82667ea9eeb5#diff-89f3cba2993eebd391f32c27f3772d7bR4));
   * Add or remove note on reuse of persisted chain produced by previous release ([example](https://github.com/aeternity/epoch/commit/4de3bbe0ad87c299e89720ef115e82667ea9eeb5#diff-89f3cba2993eebd391f32c27f3772d7bR110));
   * Adapt sample logs.
-* Ensure release notes are merged;
+* Ensure release notes are (reviewed and) merged;
 * Amend GitHub release description to point to the release notes.
 
 Finally:
