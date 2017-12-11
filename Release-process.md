@@ -47,14 +47,16 @@ When tagging  a release:
 * Verify that CI uploads Ubuntu binary package;
 * Verify that CI deploys just released software on core testnet nodes;
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (post-tag);
-* Perform basic health check on core testnet nodes (post-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner;
-* Verify that DevOps uploads macOS binary package.
+* Perform basic health check on core testnet nodes (post-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner.
 
 After having tagged a release:
+* Verify that DevOps uploads macOS binary package.
 * Propose pull request with any release notes updates e.g.:
   * Adapt hardcoded package version number;
   * Adapt focus, outline and content;
   * Add or remove note on changes in chain format, and backward compatibility ([example](https://github.com/aeternity/epoch/commit/4de3bbe0ad87c299e89720ef115e82667ea9eeb5#diff-89f3cba2993eebd391f32c27f3772d7bR4));
   * Add or remove note on reuse of persisted chain produced by previous release ([example](https://github.com/aeternity/epoch/commit/4de3bbe0ad87c299e89720ef115e82667ea9eeb5#diff-89f3cba2993eebd391f32c27f3772d7bR110));
   * Adapt sample logs.
+* Ensure release notes are merged;
+* Amend GitHub release description to link release notes;
 * Announce to developers lift of code freeze from `master` branch.
