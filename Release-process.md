@@ -12,7 +12,7 @@ A release consists of:
   * Description pointing to the release notes document. The release notes document is not included in the released binary package in order to enable amendment of the release notes after production of the binary.
 * A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.3.5-big-spenders/.travis.yml#L42-L44).
 
-Releases are sequentials.
+Releases are sequential.
 The tag is preferably taken from the `master` branch - the same where the ordinary development happens.
 If a non-sequential release is needed, e.g. the last release had a bug requiring an urgent fix but unrelated changes already entered master, a branch from the tag can be created and a new tag can be taken from there.
 
