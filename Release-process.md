@@ -28,7 +28,7 @@ At the beginning of the iteration that is meant to produce the release:
 
 When producing a release:
 
-* Announce to developers code freeze on `master` branch, i.e. no change allowed in the `master` branch unless needed by the release;
+* Announce to developers code freeze on `master` branch, i.e. no changes allowed in the `master` branch unless needed by the release;
 * Double check whether any of the changes since the last release require the version in the block to be bumped ([example](https://github.com/aeternity/epoch/commit/6d0837dc287ffd2ec2d583fb4389d6052e2b38b7#diff-c2626fad3e65f822c89baa4d59b36888R4));
   * If required but not bumped, do so (it may be not trivial, this is better planned as part of the iteration).
 * Double check whether any of the changes since the last release require the version in the genesis block to be bumped ([example](https://github.com/aeternity/epoch/commit/6d0837dc287ffd2ec2d583fb4389d6052e2b38b7#diff-c2626fad3e65f822c89baa4d59b36888R6));
