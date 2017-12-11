@@ -40,11 +40,13 @@ When producing a release:
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
 * Perform basic health check on core testnet nodes (pre-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner;
+* (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged;
 * Tag (e.g. `git tag v0.3.5-big-spenders` then `git push origin v0.3.5-big-spenders` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
 * Verify that Travis CI build for tag is triggered;
 * Notify DevOps to build the macOS binary package;
-* Verify that Ubuntu binary package is uploaded;
+* Verify that CI uploads Ubuntu binary package;
 * Verify that CI deploys just released software on core testnet nodes;
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (post-tag);
 * Perform basic health check on core testnet nodes (post-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner;
+* Verify that DevOps uploads macOS binary package;
 * Announce to developers lift of code freeze from `master` branch.
