@@ -2,6 +2,8 @@
 
 The following describes the release process as of tag 0.3.5 (early Dec 2017).
 
+## Concepts
+
 A release consists of:
 * A tag of the git repository ([example](https://github.com/aeternity/epoch/tree/v0.3.5-big-spenders));
 * A GitHub release associated to the tag ([example](https://github.com/aeternity/epoch/releases/tag/v0.3.5-big-spenders)), consisting of:
@@ -17,11 +19,15 @@ If a non-sequential release is needed, e.g. the last release had a bug requiring
 The release activity is also mapped on Pivotal Tracker for planning and management.
 As Pivotal’s workflow is sequential, releases need to be sequential in order for each release to be mapped meaningfully on Pivotal.
 
+## Steps
+
 At the beginning of the iteration that is meant to produce the release:
+
 * Create a Pivotal story of type “release” in the “current iteration”;
 * Create a Pivotal story “Build and upload macOS package” in the current iteration before the release story, label it as “devops” and assign it to DevOps personnel.
 
-On the day of the release:
+When producing a release:
+
 * Announce to developers code freeze on `master` branch, i.e. no change allowed in the `master` branch unless needed by the release;
 * Double check whether any of the changes since the last release require the version in the block to be bumped ([example](https://github.com/aeternity/epoch/commit/6d0837dc287ffd2ec2d583fb4389d6052e2b38b7#diff-c2626fad3e65f822c89baa4d59b36888R4));
   * If required but not bumped, do so (it may be not trivial, this is better planned as part of the iteration).
