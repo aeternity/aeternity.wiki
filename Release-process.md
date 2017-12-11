@@ -21,12 +21,14 @@ As Pivotal’s workflow is sequential, releases need to be sequential in order f
 
 ## Steps
 
-At the beginning of the iteration that is meant to produce the release:
+The following describes the steps of the release process in the normal case that a release is the product of a planned iteration hence the tag is taken from the `master` branch.
+
+### At the beginning of the iteration that is meant to produce the release
 
 * Create a Pivotal story of type “release” in the “current iteration”;
 * Create a Pivotal story “Build and upload macOS package” in the current iteration before the release story, label it as “devops” and assign it to DevOps personnel.
 
-Shortly before tagging the release (preferably during standup in the morning):
+### Shortly before tagging the release (preferably during standup in the morning)
 
 * Announce to developers code freeze on `master` branch, i.e. no changes allowed in the `master` branch unless needed by the release;
 * Ensure needed pull requests are (reviewed and) merged;
@@ -42,7 +44,7 @@ Shortly before tagging the release (preferably during standup in the morning):
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
 * (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged.
 
-When actually tagging the release:
+### When actually tagging the release
 
 * Perform basic health check on core testnet nodes (pre-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner;
 * Tag (e.g. `git tag v0.3.5-big-spenders` then `git push origin v0.3.5-big-spenders` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
@@ -53,7 +55,7 @@ When actually tagging the release:
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (post-tag);
 * Perform basic health check on core testnet nodes (post-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner.
 
-Shortly after tagging the release:
+### Shortly after tagging the release
 
 * Verify that DevOps uploads macOS binary package.
 * Propose pull request with any release notes updates e.g.:
@@ -65,7 +67,7 @@ Shortly after tagging the release:
 * Ensure release notes are (reviewed and) merged;
 * Amend GitHub release description to point to the release notes.
 
-Finally:
+### Finally
 
 * Wait for a couple of hours before lifting code freeze on `master` branch, in order to ease tagging a new bug-fix release if needed;
 * Announce to developers lift of code freeze from `master` branch.
