@@ -12,5 +12,8 @@ A release consists of:
 
 Releases are sequentials.
 The tag is preferably taken from the `master` branch - the same where the ordinary development happens.
+If a non-sequential release is needed, e.g. the last release had a bug requiring an urgent fix but unrelated changes already entered master, a branch from the tag can be created and a new tag can be taken from there.
 
 The release activity is also mapped on Pivotal Tracker for planning and management.
+As Pivotal’s workflow is sequential, releases need to be sequential in order for each release to be mapped meaningfully on Pivotal.
+
