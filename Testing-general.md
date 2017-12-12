@@ -33,7 +33,7 @@ The [V-model](https://insights.sei.cmu.edu/sei_blog/2013/11/using-v-models-for-t
 [[images/Traditional-V-Model.jpg]]
 (Source: sei.cmu.edu)
 
-We validate the user requirements by running a **Test Net** in which we have real users use our system. This is more validation than verification, since there is no specification of what it precisely should do. Our validation outcome is based upon monitoring the system (exometer) as well as feedback from the user community. We typically look at scalability issues and easy-of-use.
+We validate the user requirements by running a **Test Net** in which we have real users use our system. This is more validation than verification, since there is no specification of what it precisely should do. Our validation outcome is based upon monitoring the system (exometer) as well as feedback from the user community. We typically look at scalability issues and ease-of-use.
 
 We validate the system requirements by running a [**User Acceptance Test**](User-Acceptance-testing) against a set of Aeternity nodes configured for this purpose. The tests mimic user behaviour via the external HTTP API. In addition we introduce [**System Tests**](System-Testing) that run each four hours to see if a cleanly build system behaves correctly.
 
