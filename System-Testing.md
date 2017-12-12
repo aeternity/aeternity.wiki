@@ -23,6 +23,6 @@ Typical requirements we should test:
 
 6. A node that is stopped for 5 minutes (enough to create additional blocks on the chain) should be able to restart and satisfy 1, 2 and 5 above.
 
-7. A node that sends invalid data to other nodes is blacklisted.
+7. A node that sends invalid data to other nodes is black-listed.
 
    
