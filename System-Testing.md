@@ -4,7 +4,8 @@ The API used in these tests (apart from building and starting) is purely the web
 
 Typical requirements we should test:
 
-1. The nodes in the system should be able to connect.
+1. The nodes in the system should be able to connect to its peers.
+   1. If the node has been back-listed by the peers before, then we are able to re-connect after X
 
 2. Each node should be able to mine a block and add it to the chain of the system.
 
@@ -21,5 +22,7 @@ Typical requirements we should test:
    (This needs further refinement)
 
 6. A node that is stopped for 5 minutes (enough to create additional blocks on the chain) should be able to restart and satisfy 1, 2 and 5 above.
+
+7. A node that sends invalid data to other nodes is blacklisted.
 
    
