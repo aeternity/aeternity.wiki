@@ -22,6 +22,7 @@ The levels and test ideas are further explained in the following parts:
 * [System Testing](System-Testing)
 * [Acceptance Testing](User-Acceptance-Testing)
 * [Continuous integration](Continuous-Integration)
+* [Test Tips](Test-tips)
 
 # Usage
 
