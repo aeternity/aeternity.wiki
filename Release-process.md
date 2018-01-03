@@ -67,7 +67,8 @@ The following describes the steps of the release process in the normal case that
   * Adapt sample logs.
 * Ensure release notes are (reviewed and) merged;
   * The release notes may optionally be proposed and merged shortly before tagging.
-* Amend GitHub release description to point to the release notes.
+* Amend GitHub release description to point to the release notes;
+* Publish GitHub release as latest release.
 
 ### Finally
 
