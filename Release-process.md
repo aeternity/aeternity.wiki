@@ -7,7 +7,7 @@ The following describes the release process as of tag 0.3.5 (early Dec 2017).
 A release consists of:
 * A tag of the git repository ([example](https://github.com/aeternity/epoch/tree/v0.3.5-big-spenders));
 * A GitHub release associated to the tag ([example](https://github.com/aeternity/epoch/releases/tag/v0.3.5-big-spenders)), consisting of:
-  * Ubuntu binary package - [automatically built and uploaded to GitHub by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.3.5-big-spenders/.travis.yml#L25-L27);
+  * Ubuntu binary package - [automatically built and uploaded to GitHub by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.3.5-big-spenders/.travis.yml#L25-L27) using [credentials token in Travis CI config file](https://github.com/aeternity/epoch/pull/171/commits/7ff4152547699cc3df95e3a4186c38071969efbe);
   * macOS binary package - manually built by DevOps;
   * Description pointing to the release notes document. The release notes document is not included in the released binary package in order to enable amendment of the release notes after production of the binaries.
 * A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.3.5-big-spenders/.travis.yml#L42-L44).
