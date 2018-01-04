@@ -9,7 +9,7 @@ A release consists of:
 * A GitHub release associated to the tag ([example](https://github.com/aeternity/epoch/releases/tag/v0.4.1)), consisting of:
   * Ubuntu binary package - [automatically built and uploaded to GitHub by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L25-L27) using [credentials token in Travis CI config file](https://github.com/aeternity/epoch/pull/171/commits/7ff4152547699cc3df95e3a4186c38071969efbe);
   * macOS binary package - automatically built and uploaded to GitHub by Travis CI on tag as well;
-  * Description pointing to the release notes document. The release notes document is not included in the released binary package in order to enable amendment of the release notes after production of the binaries.
+  * Description pointing to the release notes document. The release notes document is also included in the released binary package.
 * A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L42-L44).
 
 Releases are sequential.
@@ -38,10 +38,15 @@ The following describes the steps of the release process in the normal case that
 * Double check whether any of the changes since the last release require the persisted chain to be discarded (e.g. for any changes in the genesis block). If required:
   * Bump in the deployment script the folder used by the core set of nodes ([example](https://github.com/aeternity/epoch/commit/6d0837dc287ffd2ec2d583fb4389d6052e2b38b7#diff-2ad1947fe9b869ffd23a6a86872e65e0R14));
   * Keep track that the release notes have to mention not to reuse persisted chain produced by previous release.
-* Bump the dynamic release package version in file `VERSION` ([example](https://github.com/aeternity/epoch/blob/v0.4.1/VERSION));
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
 * (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged.
+* (Optional) Ensure `RELEASE-NOTES.md` is up-to-date. It MUST be kept in sync during the development.
+* Propose **release pull request** e.g.:
+  * Bump the dynamic release package version in file `VERSION` ([example](https://github.com/aeternity/epoch/blob/v0.4.1/VERSION));
+  * Adapt hardcoded package version number in `RELEASE-NOTES.md`;
+* Ensure release pull request is reviewed and merged;
+
 
 ### When actually tagging the release
 
@@ -57,14 +62,6 @@ The following describes the steps of the release process in the normal case that
 
 ### Shortly after tagging the release
 
-* Propose pull request with any release notes updates e.g.:
-  * Adapt hardcoded package version number;
-  * Adapt focus, outline and content;
-  * Add or remove note on changes in chain format, and backward compatibility ([example](https://github.com/aeternity/epoch/commit/4de3bbe0ad87c299e89720ef115e82667ea9eeb5#diff-89f3cba2993eebd391f32c27f3772d7bR4));
-  * Add or remove note on reuse of persisted chain produced by previous release ([example](https://github.com/aeternity/epoch/commit/4de3bbe0ad87c299e89720ef115e82667ea9eeb5#diff-89f3cba2993eebd391f32c27f3772d7bR110));
-  * Adapt sample logs.
-* Ensure release notes are (reviewed and) merged;
-  * The release notes may optionally be proposed and merged shortly before tagging.
 * Amend GitHub release description to point to the release notes;
 * Publish GitHub release as latest release.
 
