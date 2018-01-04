@@ -8,7 +8,7 @@ A release consists of:
 * A tag of the git repository ([example](https://github.com/aeternity/epoch/tree/v0.4.1));
 * A GitHub release associated to the tag ([example](https://github.com/aeternity/epoch/releases/tag/v0.4.1)), consisting of:
   * Ubuntu binary package - [automatically built and uploaded to GitHub by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L25-L27) using [credentials token in Travis CI config file](https://github.com/aeternity/epoch/pull/171/commits/7ff4152547699cc3df95e3a4186c38071969efbe);
-  * macOS binary package - manually built by DevOps;
+  * macOS binary package - automatically built and uploaded to GitHub by Travis CI on tag as well;
   * Description pointing to the release notes document. The release notes document is not included in the released binary package in order to enable amendment of the release notes after production of the binaries.
 * A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L42-L44).
 
@@ -26,7 +26,6 @@ The following describes the steps of the release process in the normal case that
 ### At the beginning of the iteration that is meant to produce the release
 
 * Create a Pivotal story of type “release” in the “current iteration”;
-* Create a Pivotal story “Build and upload macOS package” in the current iteration before the release story, label it as “devops” and assign it to DevOps personnel.
 
 ### Shortly before tagging the release (preferably during standup in the morning)
 
@@ -50,15 +49,14 @@ The following describes the steps of the release process in the normal case that
 * Tag (e.g. `git tag v0.4.1` then `git push origin v0.4.1` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
 * Mark the [GitHub release](https://github.com/aeternity/epoch/releases) as pre-release (or draft);
 * Verify that Travis CI build for tag is triggered;
-* Notify DevOps to build the macOS binary package;
 * Verify that CI uploads Ubuntu binary package;
+* Verify that CI uploads macOS binary package;
 * Verify that CI deploys just released software on core testnet nodes;
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (post-tag);
 * Perform basic health check on core testnet nodes (post-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner.
 
 ### Shortly after tagging the release
 
-* Verify that DevOps uploads macOS binary package.
 * Propose pull request with any release notes updates e.g.:
   * Adapt hardcoded package version number;
   * Adapt focus, outline and content;
