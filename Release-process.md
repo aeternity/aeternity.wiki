@@ -1,16 +1,16 @@
 # Release process
 
-The following describes the release process as of tag 0.3.5 (early Dec 2017).
+The following describes the release process as of tag 0.4.1 (early Jan 2018).
 
 ## Concepts
 
 A release consists of:
-* A tag of the git repository ([example](https://github.com/aeternity/epoch/tree/v0.3.5-big-spenders));
-* A GitHub release associated to the tag ([example](https://github.com/aeternity/epoch/releases/tag/v0.3.5-big-spenders)), consisting of:
-  * Ubuntu binary package - [automatically built and uploaded to GitHub by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.3.5-big-spenders/.travis.yml#L25-L27) using [credentials token in Travis CI config file](https://github.com/aeternity/epoch/pull/171/commits/7ff4152547699cc3df95e3a4186c38071969efbe);
+* A tag of the git repository ([example](https://github.com/aeternity/epoch/tree/v0.4.1));
+* A GitHub release associated to the tag ([example](https://github.com/aeternity/epoch/releases/tag/v0.4.1)), consisting of:
+  * Ubuntu binary package - [automatically built and uploaded to GitHub by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L25-L27) using [credentials token in Travis CI config file](https://github.com/aeternity/epoch/pull/171/commits/7ff4152547699cc3df95e3a4186c38071969efbe);
   * macOS binary package - manually built by DevOps;
   * Description pointing to the release notes document. The release notes document is not included in the released binary package in order to enable amendment of the release notes after production of the binaries.
-* A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.3.5-big-spenders/.travis.yml#L42-L44).
+* A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L42-L44).
 
 Releases are sequential.
 The tag is preferably taken from the `master` branch - the same where the ordinary development happens.
@@ -39,7 +39,7 @@ The following describes the steps of the release process in the normal case that
 * Double check whether any of the changes since the last release require the persisted chain to be discarded (e.g. for any changes in the genesis block). If required:
   * Bump in the deployment script the folder used by the core set of nodes ([example](https://github.com/aeternity/epoch/commit/6d0837dc287ffd2ec2d583fb4389d6052e2b38b7#diff-2ad1947fe9b869ffd23a6a86872e65e0R14));
   * Keep track that the release notes have to mention not to reuse persisted chain produced by previous release.
-* Bump the dynamic release package version in file `VERSION` ([example](https://github.com/aeternity/epoch/blob/v0.3.5-big-spenders/VERSION));
+* Bump the dynamic release package version in file `VERSION` ([example](https://github.com/aeternity/epoch/blob/v0.4.1/VERSION));
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
 * (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged.
@@ -47,7 +47,7 @@ The following describes the steps of the release process in the normal case that
 ### When actually tagging the release
 
 * Perform basic health check on core testnet nodes (pre-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner;
-* Tag (e.g. `git tag v0.3.5-big-spenders` then `git push origin v0.3.5-big-spenders` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
+* Tag (e.g. `git tag v0.4.1` then `git push origin v0.4.1` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
 * Mark the [GitHub release](https://github.com/aeternity/epoch/releases) as pre-release (or draft);
 * Verify that Travis CI build for tag is triggered;
 * Notify DevOps to build the macOS binary package;
