@@ -19,6 +19,9 @@ If a non-sequential release is needed, e.g. the last release had a bug requiring
 The release activity is also mapped on Pivotal Tracker for planning and management.
 As Pivotal’s workflow is sequential, releases need to be sequential in order for each release to be mapped meaningfully on Pivotal.
 
+Rolling deploys.
+Nodes are deployed 25% at a time and with 25% fail tolerance. This ensures that 75% of the network nodes are online during the deploys.
+
 ## Steps
 
 The following describes the steps of the release process in the normal case that a release is the product of a planned iteration hence the tag is taken from the `master` branch.
