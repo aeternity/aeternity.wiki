@@ -73,7 +73,9 @@ The following describes the steps of the release process in the normal case that
 ### Shortly after tagging the release
 
 * Amend GitHub release description to point to the release notes;
-* Publish GitHub release as latest release.
+* Publish GitHub release as latest release;
+* Update Pivotal;
+* Notify management of completion of technical release.
 
 ### Finally
 
