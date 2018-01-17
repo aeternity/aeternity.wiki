@@ -1,12 +1,14 @@
 # Release process
 
 The following describes the release process as of tag 0.4.1 (early Jan 2018).
+It is being updated according to the release process as of tag 0.5.0 (mid Jan 2018).
 
 ## Concepts
 
 A release consists of:
-* A tag of the git repository ([example](https://github.com/aeternity/epoch/tree/v0.4.1));
-* A GitHub release associated to the tag ([example](https://github.com/aeternity/epoch/releases/tag/v0.4.1)), consisting of:
+* A tag of the `aeternity/epoch` git repository ([example](https://github.com/aeternity/epoch/tree/v0.5.0));
+* A tag of the `aeternity/protocol` git repository ([example](https://github.com/aeternity/protocol/tree/epoch-v0.5.0));
+* A GitHub release associated to the `aeternity/epoch` tag ([example](https://github.com/aeternity/epoch/releases/tag/v0.4.1)), consisting of:
   * Ubuntu binary package - [automatically built and uploaded to GitHub by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L25-L27) using [credentials token in Travis CI config file](https://github.com/aeternity/epoch/pull/171/commits/7ff4152547699cc3df95e3a4186c38071969efbe);
   * macOS binary package - automatically built and uploaded to GitHub by Travis CI on tag as well;
   * Description pointing to the release notes document. The release notes document is also included in the released binary package.
