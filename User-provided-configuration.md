@@ -19,4 +19,5 @@ If all above checks fail, no user configuration is applied.
 The contents of the config file will be validated against a [JSON-Schema](https://github.com/aeternity/epoch/blob/master/apps/aeutils/priv/epoch_config_schema.json). If any parameters violate the schema, the node will fail to start.
 
 ### Configuration Examples
-- [Full configuration example](https://github.com/aeternity/epoch/blob/master/apps/aeutils/doc/examples/epoch.yaml)
+- [Full reference](https://github.com/aeternity/epoch/blob/master/apps/aeutils/doc/examples/epoch_full.yaml)
+- [Minimal testnet config](https://github.com/aeternity/epoch/blob/master/apps/aeutils/doc/examples/epoch_testnet.yaml)
