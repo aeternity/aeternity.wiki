@@ -12,7 +12,8 @@ A release consists of:
   * Ubuntu binary package - [automatically built and uploaded to GitHub by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L25-L27) using [credentials token in Travis CI config file](https://github.com/aeternity/epoch/pull/171/commits/7ff4152547699cc3df95e3a4186c38071969efbe);
   * macOS binary package - automatically built and uploaded to GitHub by Travis CI on tag as well;
   * Description pointing to the release notes document. The release notes document is also included in the released binary package.
-* A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L42-L44).
+* A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L42-L44);
+* (TO-BE-CONFIRMED) Docker image.
 
 Releases are sequential.
 The tag is preferably taken from the `master` branch - the same where the ordinary development happens.
