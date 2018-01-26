@@ -11,8 +11,16 @@ Best practice is when unit tests are side effect free. That is, when you run the
 
 We place our unit tests in a directory called `test`, for example, unit tests for modules in the  `aecore` application are in [`apps/aecore/test`](../tree/master/apps/aecore/test/).
 
+Running all unit tests in the project can be done by
+```
+make eunit
+```
+It will automatically search in all `apps/*/test` directories after files named `*_tests.erl` which are considered containing Eunit tests.
+
 Unit tests can be run per tests file, for example
 ```
 make eunit TEST=aecore_tests
 ```
+
+Note that we also have a directory [`test`](../tree/master/test/) on the top level. One should NOT put Eunit tests in there, but only test suites run with common test that test interaction between the different applications in `apps`. In short, this directory is meant for application integration tests.
 will run the eunit tests defined in the file [`aecore_tests.erl`](../tree/master/apps/aecore/test/aecore_tests.erl).
