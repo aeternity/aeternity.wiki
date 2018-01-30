@@ -27,6 +27,7 @@ The levels and test ideas are further explained in the following parts:
 # Usage
 
 * [User-provided configuration](User-provided-configuration)
+* [Ape Unit Notes](Ape Unit notes)
 
 # Miscellaneous
 
