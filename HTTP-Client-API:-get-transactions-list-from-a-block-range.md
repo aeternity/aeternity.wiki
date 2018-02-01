@@ -198,4 +198,156 @@ $ curl -G 'http://127.0.0.1:3113/v2/block/txs/list/height' --data-urlencode 'fro
       }
    ]
 }
-``
+```
+
+#### Show just `coinbase` transactions
+We need just to pass the optional param `tx_types=coinbase`
+```
+$ curl -G 'http://127.0.0.1:3113/v2/block/txs/list/height' --data-urlencode 'from=8' --data-urlencode 'to=11' --data-urlencode 'tx_encoding=json' --data-urlencode 'tx_types=coinbase'
+{  
+   "data_schema":"JSONTxs",
+   "transactions":[  
+      {  
+         "block_hash":"bh$2WV8VgBWJAF7Y4irLwDYyXhXdMq9ZQo9rkiWhB6axeuAGfA52v",
+         "block_height":11,
+         "signatures":[  
+            "sg$EsykzGM58zPv9sFxLBpivMSBLKCYSkyKLN1xx5sHmASGKQ8WTRmedifbRrkZy43ygBZMikN5QujdEY58MCTKuoqN2x9mkQG9hU8dp"
+         ],
+         "tx":{  
+            "account":"ak$3du5GfVu6VbDaK2VPH99pcVXaf5rUudNjuDKay44D3MaVCmNhf6oARkdmS2jnmuzkf69BUDTLzdeqNjMo3KgNmDB9Ssxwg",
+            "data_schema":"CoinbaseTxJSON",
+            "type":"coinbase",
+            "vsn":1
+         }
+      },
+      {  
+         "block_hash":"bh$Z8hcpPtrYQkPzhuYnC3eiakWyHm5v5FuKs5Ziievy9SPt3Br",
+         "block_height":10,
+         "signatures":[  
+            "sg$24GJCUo7FMcFzgFT7Z8gp28j4zTaqebKbd7WzWvrvjXE8KqYmpMPjBLEm7boYG4j5yRmDJZFipw5K34rZNtwXRTDR4rse49ekmCLojt"
+         ],
+         "tx":{  
+            "account":"ak$3du5GfVu6VbDaK2VPH99pcVXaf5rUudNjuDKay44D3MaVCmNhf6oARkdmS2jnmuzkf69BUDTLzdeqNjMo3KgNmDB9Ssxwg",
+            "data_schema":"CoinbaseTxJSON",
+            "type":"coinbase",
+            "vsn":1
+         }
+      },
+      {  
+         "block_hash":"bh$43TA3PEJAzSTTxVoL4FgXpKKxeVJJuMY1KymsT5V5QPx9YsFR",
+         "block_height":9,
+         "signatures":[  
+            "sg$EsykzE3b6dSBt8QskXmpWV89Nxd6gFmU4munD3axV4Q1viH6DpfvHmDHzywxWYmJhe9aFTNhp76E9thRfQd7Ube278inWKyvv5A2v"
+         ],
+         "tx":{  
+            "account":"ak$3du5GfVu6VbDaK2VPH99pcVXaf5rUudNjuDKay44D3MaVCmNhf6oARkdmS2jnmuzkf69BUDTLzdeqNjMo3KgNmDB9Ssxwg",
+            "data_schema":"CoinbaseTxJSON",
+            "type":"coinbase",
+            "vsn":1
+         }
+      },
+      {  
+         "block_hash":"bh$2TkTmJ3EixNH6E3ojqMAEifF4KSVuwA1GuDbPzqYDc9PvngrN5",
+         "block_height":8,
+         "signatures":[  
+            "sg$5fRnXJULv74LZpusMLTgXRVXgKDuUNqKrD3aWhTKLL4qB9cXWUTUPKgxzSGhxAsK3tba38Wg3Z5mCq3HQn8F2bUdqDG1RWESeehaUVmw"
+         ],
+         "tx":{  
+            "account":"ak$3du5GfVu6VbDaK2VPH99pcVXaf5rUudNjuDKay44D3MaVCmNhf6oARkdmS2jnmuzkf69BUDTLzdeqNjMo3KgNmDB9Ssxwg",
+            "data_schema":"CoinbaseTxJSON",
+            "type":"coinbase",
+            "vsn":1
+         }
+      }
+   ]
+}
+```
+
+#### Show only `spend` and `oracle_query` transactions
+We need to pass `tx_types=spend,oracle_query` as an query param. No oracle_queries in this example, though
+```
+$ curl -G 'http://127.0.0.1:3113/v2/block/txs/list/height' --data-urlencode 'from=8' --data-urlencode 'to=11' --data-urlencode 'tx_encoding=json' --data-urlencode 'tx_types=spend,oracle_query'
+{  
+   "data_schema":"JSONTxs",
+   "transactions":[  
+      {  
+         "block_hash":"bh$43TA3PEJAzSTTxVoL4FgXpKKxeVJJuMY1KymsT5V5QPx9YsFR",
+         "block_height":9,
+         "signatures":[  
+            "sg$24GJCUbFtKg3zLgZGmwtj1SM4JBeHdcuudJnVRLWoaae5MkVnWkqxcAfhfqqDEH4LMNnYQxcwsY33QqcoxZTHsBqnxC6x9ucPPhQdmm"
+         ],
+         "tx":{  
+            "amount":42,
+            "data_schema":"SpendTxJSON",
+            "fee":2,
+            "nonce":2,
+            "recipient":"ak$3kj9ijauBtf2SZQdJm1f1",
+            "sender":"ak$3du5GfVu6VbDaK2VPH99pcVXaf5rUudNjuDKay44D3MaVCmNhf6oARkdmS2jnmuzkf69BUDTLzdeqNjMo3KgNmDB9Ssxwg",
+            "type":"spend",
+            "vsn":1
+         }
+      },
+      {  
+         "block_hash":"bh$2TkTmJ3EixNH6E3ojqMAEifF4KSVuwA1GuDbPzqYDc9PvngrN5",
+         "block_height":8,
+         "signatures":[  
+            "sg$24GJCVPdq8iFMWMrpogYzMU2wmzdYh2e8mwupzUqkhba1BfEYhcioya25muiRgF85RLipBuxcfzLJ6MujASe9NoVWdw9fBCRC11iswV"
+         ],
+         "tx":{  
+            "amount":42,
+            "data_schema":"SpendTxJSON",
+            "fee":2,
+            "nonce":1,
+            "recipient":"ak$3kj9ijauBtf2SZQdJm1f1",
+            "sender":"ak$3du5GfVu6VbDaK2VPH99pcVXaf5rUudNjuDKay44D3MaVCmNhf6oARkdmS2jnmuzkf69BUDTLzdeqNjMo3KgNmDB9Ssxwg",
+            "type":"spend",
+            "vsn":1
+         }
+      }
+   ]
+}
+```
+
+#### Exclude `coinbase` transactions
+We need to pass `exclude_tx_types=coinbase` a query parameter.
+```
+$ curl -G 'http://127.0.0.1:3113/v2/block/txs/list/height' --data-urlencode 'from=8' --data-urlencode 'to=11' --data-urlencode 'tx_encoding=json' --data-urlencode 'exclude_tx_types=coinbase'
+{  
+   "data_schema":"JSONTxs",
+   "transactions":[  
+      {  
+         "block_hash":"bh$43TA3PEJAzSTTxVoL4FgXpKKxeVJJuMY1KymsT5V5QPx9YsFR",
+         "block_height":9,
+         "signatures":[  
+            "sg$24GJCUbFtKg3zLgZGmwtj1SM4JBeHdcuudJnVRLWoaae5MkVnWkqxcAfhfqqDEH4LMNnYQxcwsY33QqcoxZTHsBqnxC6x9ucPPhQdmm"
+         ],
+         "tx":{  
+            "amount":42,
+            "data_schema":"SpendTxJSON",
+            "fee":2,
+            "nonce":2,
+            "recipient":"ak$3kj9ijauBtf2SZQdJm1f1",
+            "sender":"ak$3du5GfVu6VbDaK2VPH99pcVXaf5rUudNjuDKay44D3MaVCmNhf6oARkdmS2jnmuzkf69BUDTLzdeqNjMo3KgNmDB9Ssxwg",
+            "type":"spend",
+            "vsn":1
+         }
+      },
+      {  
+         "block_hash":"bh$2TkTmJ3EixNH6E3ojqMAEifF4KSVuwA1GuDbPzqYDc9PvngrN5",
+         "block_height":8,
+         "signatures":[  
+            "sg$24GJCVPdq8iFMWMrpogYzMU2wmzdYh2e8mwupzUqkhba1BfEYhcioya25muiRgF85RLipBuxcfzLJ6MujASe9NoVWdw9fBCRC11iswV"
+         ],
+         "tx":{  
+            "amount":42,
+            "data_schema":"SpendTxJSON",
+            "fee":2,
+            "nonce":1,
+            "recipient":"ak$3kj9ijauBtf2SZQdJm1f1",
+            "sender":"ak$3du5GfVu6VbDaK2VPH99pcVXaf5rUudNjuDKay44D3MaVCmNhf6oARkdmS2jnmuzkf69BUDTLzdeqNjMo3KgNmDB9Ssxwg",
+            "type":"spend",
+            "vsn":1
+         }
+      }
+   ]
+}```
