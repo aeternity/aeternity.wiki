@@ -264,7 +264,7 @@ $ curl -G 'http://127.0.0.1:3113/v2/block/txs/list/height' --data-urlencode 'fro
 ```
 
 #### Show only `spend` and `oracle_query` transactions
-We need to pass `tx_types=spend,oracle_query` as an query param. No oracle_queries in this example, though
+We need to pass `tx_types=spend,oracle_query` as a query param. No oracle_queries in this example, though
 ```
 $ curl -G 'http://127.0.0.1:3113/v2/block/txs/list/height' --data-urlencode 'from=8' --data-urlencode 'to=11' --data-urlencode 'tx_encoding=json' --data-urlencode 'tx_types=spend,oracle_query'
 {  
@@ -350,4 +350,5 @@ $ curl -G 'http://127.0.0.1:3113/v2/block/txs/list/height' --data-urlencode 'fro
          }
       }
    ]
-}```
+}
+```
