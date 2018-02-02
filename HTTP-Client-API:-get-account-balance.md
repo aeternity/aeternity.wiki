@@ -18,7 +18,8 @@ The endpoint supports the following optional query parametes:
 ```
 {"balance":14340}
 ```
-* Code **400** - bad input
+#### Code 400
+Bad input
 If the hash provided as an account public key is not actually a valid public key hash:
 ```
 {"reason":"Invalid account hash"}
