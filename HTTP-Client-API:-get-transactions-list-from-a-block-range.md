@@ -34,7 +34,7 @@ Both endpoints provide the following optional query parametes:
    ]
 }
 ```
-* Code **400** - bad imput: either erronous hashes or heights or too big range requested. Usually there is a reson provided in the response body. Example response bodies:
+* Code **400** - bad input: either erronous hashes or heights or too big range requested. Usually there is a reson provided in the response body. Example response bodies:
 
 If the `to` points to a block that is mined before the one pointed by `from`
 ```
