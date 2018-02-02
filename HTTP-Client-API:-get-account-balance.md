@@ -18,3 +18,27 @@ The endpoint supports the following optional query parametes:
 ```
 {"balance":14340}
 ```
+* Code **400** - bad input
+If the hash provided as an account public key is not actually a valid public key hash:
+```
+{"reason":"Invalid account hash"}
+```
+If the hash provided as a block's hash is not actually a valid block hash:
+```
+{"reason":"Invalid block hash"}
+```
+If both hash and height are provided but the hash of the block with that height is different than the hash provided:
+```
+{"reason":"Invalid height and hash combination"}
+```
+
+* Code **400** - not found-s. Either the block requested or the account was not found.
+If the block requested was not found
+```
+{"reason":"Block not found"}
+```
+If the account was not found (note accound could have not been created yet):
+```
+{"reason":"Account not found"}
+```
+### Examples
