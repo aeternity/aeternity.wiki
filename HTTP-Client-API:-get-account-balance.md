@@ -41,4 +41,34 @@ If the account was not found (note accound could have not been created yet):
 ```
 {"reason":"Account not found"}
 ```
-### Examples
+## Examples
+Examples below are run on a node with a client API served on port `3113`.
+
+#### Get account balance at top
+```
+$ curl -G 'http://127.0.0.1:3113/v2/account/balance/ak$3du5GfVu6VbDaK2VPH99pcVXaf5rUudNjuDKay44D3MaVCmNhf6oARkdmS2jnmuzkf69BUDTLzdeqNjMo3KgNmDB9Ssxwg'
+{"balance":14340}
+```
+
+
+#### Get at height 30
+```
+$ curl -G 'http://127.0.0.1:3113/v2/account/balance/ak$3du5GfVu6VbDaK2VPH99pcVXaf5rUudNjuDKay44D3MaVCmNhf6oARkdmS2jnmuzkf69BUDTLzdeqNjMo3KgNmDB9Ssxwg' --data-urlencode 'height=30'
+{"balance":300}
+```
+
+
+#### Get at height 30 by hash
+Hash of block with height 30 is `bh$2Yrk91ysDS8X4FgULJi3z8RKCaVPV1KUX73iBLXkGooXugY3L1`
+```
+$ curl -G 'http://127.0.0.1:3113/v2/account/balance/ak$3du5GfVu6VbDaK2VPH99pcVXaf5rUudNjuDKay44D3MaVCmNhf6oARkdmS2jnmuzkf69BUDTLzdeqNjMo3KgNmDB9Ssxwg' --data-urlencode 'hash=bh$2Yrk91ysDS8X4FgULJi3z8RKCaVPV1KUX73iBLXkGooXugY3L1'
+{"balance":300}
+```
+
+
+#### Get at height 30 by hash and height
+Hash of block with height 30 is `bh$2Yrk91ysDS8X4FgULJi3z8RKCaVPV1KUX73iBLXkGooXugY3L1`
+```
+$ curl -G 'http://127.0.0.1:3113/v2/account/balance/ak$3du5GfVu6VbDaK2VPH99pcVXaf5rUudNjuDKay44D3MaVCmNhf6oARkdmS2jnmuzkf69BUDTLzdeqNjMo3KgNmDB9Ssxwg' --data-urlencode 'hash=bh$2Yrk91ysDS8X4FgULJi3z8RKCaVPV1KUX73iBLXkGooXugY3L1'  --data-urlencode 'height=30'
+{"balance":300}
+```
