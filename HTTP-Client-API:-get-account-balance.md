@@ -14,7 +14,8 @@ The endpoint supports the following optional query parametes:
 * **hash** (*string*) - a block's hash to get balance at.
 
 ### Return values
-* Code **200** - successfull request, response body looks like:
+#### Code 200
+successfull request, response body looks like:
 ```
 {"balance":14340}
 ```
@@ -33,7 +34,8 @@ If both hash and height are provided but the hash of the block with that height 
 {"reason":"Invalid height and hash combination"}
 ```
 
-* Code **400** - not found-s. Either the block requested or the account was not found.
+#### Code 400 
+Not found-s. Either the block requested or the account was not found.
 If the block requested was not found
 ```
 {"reason":"Block not found"}
