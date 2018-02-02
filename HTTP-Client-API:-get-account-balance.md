@@ -15,12 +15,12 @@ The endpoint supports the following optional query parametes:
 
 ### Return values
 #### Code 200
-successfull request, response body looks like:
+A successfull request, response body looks like:
 ```
 {"balance":14340}
 ```
 #### Code 400
-Bad input
+Bad input.
 If the hash provided as an account public key is not actually a valid public key hash:
 ```
 {"reason":"Invalid account hash"}
