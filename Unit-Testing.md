@@ -15,7 +15,7 @@ Running all unit tests in the project can be done by
 ```
 make eunit
 ```
-It will automatically search in all `apps/*/test` directories after files named `*_tests.erl` which are considered containing Eunit tests.
+It will automatically search in all `apps/*/test` directories after files named `*_tests.erl` which are considered containing Eunit tests. Note that it is important to name the unit tests with the same name as the Erlang module in order to have the tool chain recognize them. Thus an Erlang module called M.erl in `apps/*/src/` shall have a module called M_tests.erl in `apps/*/test/`.
 
 Unit tests can be run per tests file, for example
 ```
