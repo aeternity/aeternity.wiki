@@ -1,6 +1,7 @@
 # Release process
 
 The following describes the release process as of tag 0.5.0 (mid Jan 2018).
+It is being updated to the release process as of tag 0.7.1 (mid Feb 2018).
 
 ## Concepts
 
