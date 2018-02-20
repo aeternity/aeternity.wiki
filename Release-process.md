@@ -1,7 +1,6 @@
 # Release process
 
-The following describes the release process as of tag 0.5.0 (mid Jan 2018).
-It is being updated to the release process as of tag 0.7.1 (mid Feb 2018).
+The following describes the release process as of tag 0.7.1 (mid Feb 2018).
 
 ## Concepts
 
@@ -77,6 +76,7 @@ The following describes the steps of the release process in the normal case that
 * Amend GitHub release description to point to the release notes;
 * Publish GitHub release as latest release;
 * Verify that Docker Hub published Docker image;
+* Verify that the swagger.json was uploaded to https://github.com/aeternity/epoch-api-docs ;
 * Update Pivotal;
 * Notify management of completion of technical release.
 
