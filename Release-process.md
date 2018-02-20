@@ -13,7 +13,7 @@ A release consists of:
   * macOS binary package - automatically built and uploaded to GitHub by Travis CI on tag as well;
   * Description pointing to the release notes document. The release notes document is also included in the released binary package.
 * A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L42-L44);
-* (TO-BE-CONFIRMED) Docker image.
+* Docker image - automatically build and uploaded by Docker Hub.
 
 Releases are sequential.
 The tag is preferably taken from the `master` branch - the same where the ordinary development happens.
@@ -75,6 +75,7 @@ The following describes the steps of the release process in the normal case that
 
 * Amend GitHub release description to point to the release notes;
 * Publish GitHub release as latest release;
+* Verify that Docker Hub published Docker image;
 * Update Pivotal;
 * Notify management of completion of technical release.
 
