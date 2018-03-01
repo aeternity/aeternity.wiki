@@ -74,8 +74,9 @@ The following describes the steps of the release process in the normal case that
 
 ### Shortly after tagging the release
 
-* Amend GitHub release description to point to the release notes;
-* Publish GitHub release as latest release;
+* Publish GitHub release `aeternity/protocol` as latest release;
+* Amend GitHub release `aeternity/epoch` description to point to the release notes;
+* Publish GitHub release `aeternity/epoch` as latest release;
 * Verify that Docker Hub published Docker image;
 * Verify that the swagger.json was uploaded to https://github.com/aeternity/epoch-api-docs ;
 * Update Pivotal;
