@@ -8,10 +8,10 @@ A release consists of:
 * A tag of the `aeternity/epoch` git repository ([example](https://github.com/aeternity/epoch/tree/v0.5.0));
 * A tag of the `aeternity/protocol` git repository ([example](https://github.com/aeternity/protocol/tree/epoch-v0.5.0));
 * A GitHub release associated to the `aeternity/epoch` tag ([example](https://github.com/aeternity/epoch/releases/tag/v0.4.1)), consisting of:
-  * Ubuntu binary package - [automatically built and uploaded to GitHub by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L25-L27) using [credentials token in Travis CI config file](https://github.com/aeternity/epoch/pull/171/commits/7ff4152547699cc3df95e3a4186c38071969efbe);
-  * macOS binary package - automatically built and uploaded to GitHub by Travis CI on tag as well;
+  * Ubuntu binary package - [automatically built and uploaded to GitHub by CircleCI on tag](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L404-L412) using `GITHUB_API_TOKEN` configured in CircleCI environment variables;
+  * macOS binary package - automatically built and [uploaded to GitHub by CircleCI on tag](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L414-L422) as well;
   * Description pointing to the release notes document. The release notes document is also included in the released binary package.
-* A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by Travis CI on tag](https://github.com/aeternity/epoch/blob/v0.4.1/.travis.yml#L42-L44);
+* A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by CircleCI on tag](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L394-L402) [(needs manual approval)](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L397);
 * Docker image - automatically build and uploaded by Docker Hub.
 
 Releases are sequential.
