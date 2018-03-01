@@ -27,7 +27,7 @@ The levels and test ideas are further explained in the following parts:
 # Usage
 
 * [User-provided configuration](User-provided-configuration)
-
+* [Troubleshooting](Troubleshooting)
 
 # Miscellaneous
 
