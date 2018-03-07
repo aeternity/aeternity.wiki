@@ -105,7 +105,18 @@ uid=0(root) gid=0(root) groups=0(root)
 
 ### Resolution
 
-You must run your node with non-privileged user for security reasons. Just [create a new user](http://manpages.ubuntu.com/manpages/xenial/man8/adduser.8.html) or use already existing one.
+You must run your node with non-privileged user for security reasons. Just [create a new user](http://manpages.ubuntu.com/manpages/xenial/en/man8/useradd.8.html) (or use already existing one) and make sure the node files are owner by it.
+
+For example:
+```bash
+useradd -m epoch
+chown -R epoch:epoch /tmp/node
+```
+
+Change your current user to the newly created one either by relogin with it or using `su` command if you're still logged in with privileged user:
+```bash
+su epoch
+```
 
 Verify that the user is non-privileged with the `id` command:
 
