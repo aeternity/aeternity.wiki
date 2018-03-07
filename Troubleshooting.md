@@ -72,3 +72,47 @@ mining:
             node_bits: 28
 ```
 ... then stop and start the node (`( cd /tmp/node; bin/epoch stop; bin/epoch start; )`).
+
+
+## Node won't start with privileged user
+
+This section is applicable to [all versions](https://github.com/aeternity/epoch/releases).
+
+The following assumes that the node is deployed in directory `/tmp/node`.
+
+### Diagnosis
+
+If the node won't start check the log entries in `/tmp/node/log/epoch.log` for similar errors:
+
+```
+2018-03-05 10:15:16.973 [error] <0.950.0>@gen_server:init_it:357 CRASH REPORT Process exec with 0 neighbours exited with reason: bad return value: "Port program /tmp/node/lib/erlexec-1.7.1/priv/x86_64-unknown-linux-gnu/exec-port with SUID bit set is not allowed to run without setting effective user!" in gen_server:init_it/6 line 357
+2018-03-05 10:15:16.974 [error] <0.949.0> Supervisor exec_app had child exec started with exec:start_link([]) at undefined exit with reason bad return value: "Port program /tmp/node/lib/erlexec-1.7.1/priv/x86_64-unknown-linux-gnu/exec-port with SUID bit set is not allowed to run without setting effective user!" in context start_error
+2018-03-05 10:15:16.974 [error] <0.947.0> CRASH REPORT Process <0.947.0> with 0 neighbours exited with reason: {{shutdown,{failed_to_start_child,exec,{bad_return_value,"Port program /tmp/node/lib/erlexec-1.7.1/priv/x86_64-unknown-linux-gnu/exec-port with SUID bit set is not allowed to run without setting effective user!"}}},{exec_app,start,[normal,[]]}} in application_master:init/4 line 134
+2018-03-05 10:15:16.975 [info] <0.855.0> Application erlexec exited with reason: {{shutdown,{failed_to_start_child,exec,{bad_return_value,"Port program /tmp/node/lib/erlexec-1.7.1/priv/x86_64-unknown-linux-gnu/exec-port with SUID bit set is not allowed to run without setting effective user!"}}},{exec_app,start,[normal,[]]}}
+```
+- notice "SUID bit set is not allowed to run without setting effective user!"
+
+These are symptoms of running the node with privileged user.
+This can be confirmed by running the `id` command:
+
+```bash
+root@localhost:~# id
+uid=0(root) gid=0(root) groups=0(root)
+```
+
+- Notice the `uid=0`
+- Notice the `#` at the command prompt
+
+### Resolution
+
+You must run your node with non-privileged user for security reasons. Just [create a new user](http://manpages.ubuntu.com/manpages/xenial/man8/adduser.8.html) or use already existing one.
+
+Verify that the user is non-privileged with the `id` command:
+
+```bash
+epoch@localhost:~$ id
+uid=1001(epoch) gid=1001(epoch) groups=1001(epoch)
+```
+
+- Notice the `uid=1001` (should not be 0)
+- Notice the `$` at the command prompt
