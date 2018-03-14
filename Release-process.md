@@ -48,7 +48,8 @@ The following describes the steps of the release process in the normal case that
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
 * (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged.
-* (Optional) Ensure `RELEASE-NOTES.md` is up-to-date. It MUST be kept in sync during the development e.g. sample logs, content, outline, focus;
+* Ensure release notes document e.g. `RELEASE-NOTES-0.9.0.md` is up-to-date. It MUST be kept in sync during the development e.g. outline, focus, content;
+* (Optional) Ensure documents relating to the release notes are up-to-date e.g. [where file names are mentioned](https://github.com/aeternity/epoch/blob/a23db25d934491779ca5d1cf5a878c5aada2dd92/docs/installation.md#deploy-node);
 * Propose **release pull request** e.g.:
   * Bump the dynamic release package version in file `VERSION` ([example](https://github.com/aeternity/epoch/blob/v0.4.1/VERSION));
   * Bump the API version in `swagger.yaml` to match the epoch version and run `make swagger` ([example](https://github.com/aeternity/epoch/commit/18bbde8be8bf014a719cbc1cabb8f83e32c8b64f));
