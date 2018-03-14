@@ -1,7 +1,11 @@
 The purpose of system testing is to make sure the system as a whole works. That means that we want at least 3 nodes running, preferably on different platforms (OS and architecture). These nodes should be able to perform the basic operations, such as mining blocks, synchronizing blocks, handling transactions, etc.
 
-We estanblish this using docker. First read the information on [how to work with our docker images](../docs/docker.md).
+We establish this using docker. First read the information on [how to work with our docker images](../blob/v0.8.0/docs/docker.md).
 
+```shell
+$ docker pull aetrnty/epoch:v0.8.0
+$ docker build . -t aetrnty/epoch:local
+```
 
 The API used in these tests (apart from building and starting) is purely the web interface. We use a mining algorithm that can mine very fast, such as lean16 or so. In the [User Acceptance Test](User-Acceptance-testing) the real miner will be tested.
 
