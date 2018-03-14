@@ -48,14 +48,14 @@ The following describes the steps of the release process in the normal case that
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
 * (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged.
-* Ensure release notes document e.g. `RELEASE-NOTES-0.9.0.md` is up-to-date. It MUST be kept in sync during the development e.g. outline, focus, content;
+* Ensure release notes document e.g. `RELEASE-NOTES-0.9.0.md` is up-to-date. It MUST be kept in sync during the development e.g. outline, focus, [backwards incompatibilities](https://github.com/aeternity/epoch/commit/ff53d73634a37c1efaf915ddd6714b16c0fc317c#diff-76a394b47b8315f130bd150f6b8ad309R9), content;
 * (Optional) Ensure documents relating to the release notes are up-to-date e.g. [where file names are mentioned](https://github.com/aeternity/epoch/blob/a23db25d934491779ca5d1cf5a878c5aada2dd92/docs/installation.md#deploy-node);
 * Propose **release pull request** e.g.:
   * Bump the dynamic release package version in file `VERSION` ([example](https://github.com/aeternity/epoch/blob/v0.4.1/VERSION));
   * Bump the API version in `swagger.yaml` to match the epoch version and run `make swagger` ([example](https://github.com/aeternity/epoch/commit/18bbde8be8bf014a719cbc1cabb8f83e32c8b64f));
   * Adapt hardcoded package version number in release notes document `RELEASE-NOTES-*.md` e.g. `RELEASE-NOTES-0.9.0.md`;
-  * Add or remove note on changes in chain format, and backward compatibility ([example](https://github.com/aeternity/epoch/commit/4de3bbe0ad87c299e89720ef115e82667ea9eeb5#diff-89f3cba2993eebd391f32c27f3772d7bR4));
-  * Add or remove note on reuse of persisted chain produced by previous release ([example](https://github.com/aeternity/epoch/commit/4de3bbe0ad87c299e89720ef115e82667ea9eeb5#diff-89f3cba2993eebd391f32c27f3772d7bR110)).
+  * Review note on changes in chain format, and backward compatibility ([example](https://github.com/aeternity/epoch/commit/ff53d73634a37c1efaf915ddd6714b16c0fc317c#diff-76a394b47b8315f130bd150f6b8ad309R9));
+  * Review note on reuse of persisted chain produced by previous release ([example](https://github.com/aeternity/epoch/commit/ff53d73634a37c1efaf915ddd6714b16c0fc317c#diff-76a394b47b8315f130bd150f6b8ad309R9)).
 * Ensure release pull request is reviewed and merged;
 
 
