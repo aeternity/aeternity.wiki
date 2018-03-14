@@ -12,7 +12,7 @@ A release consists of:
   * macOS binary package - automatically built and [uploaded to GitHub by CircleCI on tag](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L414-L422) ([but needs manual approval](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L417)) as well;
   * Description pointing to the release notes document. The release notes document [and the documents linked by it regarding the binary packages](https://github.com/aeternity/epoch/blob/master/rebar.config#L62-L65) are also included in the released binary package.
 * A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by CircleCI on tag](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L394-L402) [(needs manual approval)](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L397);
-* Docker image - automatically build and uploaded by Docker Hub.
+* Docker image - [automatically built and uploaded to Docker Hub by CircleCI](https://github.com/aeternity/epoch/blob/2c33db1e2f061cae41f0658c59e72ae00949f82c/.circleci/config.yml#L559).
 
 Releases are sequential.
 The tag is preferably taken from the `master` branch - the same where the ordinary development happens.
@@ -66,9 +66,9 @@ The following describes the steps of the release process in the normal case that
 * Tag `aeternity/epoch` repo (e.g. `git tag v0.9.0` then `git push origin v0.9.0` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
 * Mark the [GitHub release](https://github.com/aeternity/epoch/releases) as pre-release (draft won't work);
 * Verify that Circle CI workflow for tag is triggered;
-* Verify that the Docker image build is [triggered](https://hub.docker.com/r/aetrnty/epoch/builds/);
 * Verify that CI uploads Ubuntu binary package;
 * Verify that CI uploads macOS binary package;
+* Verify that Docker image with corresponding tag is [published](https://hub.docker.com/r/aetrnty/epoch/tags/);
 * Verify that CI deploys just released software on core testnet nodes;
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (post-tag);
 * Perform basic health check on core testnet nodes (post-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner.
@@ -78,7 +78,6 @@ The following describes the steps of the release process in the normal case that
 * Publish GitHub release `aeternity/protocol` as latest release;
 * Amend GitHub release `aeternity/epoch` description to point to the release notes;
 * Publish GitHub release `aeternity/epoch` as latest release;
-* Verify that Docker image with corresponding tag is [published](https://hub.docker.com/r/aetrnty/epoch/tags/);
 * Verify that the swagger.json was uploaded to https://github.com/aeternity/epoch-api-docs ;
 * Update Pivotal;
 * Notify management of completion of technical release.
