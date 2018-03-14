@@ -44,7 +44,7 @@ The following describes the steps of the release process in the normal case that
 * Double check whether any of the changes since the last release require the persisted chain to be discarded (e.g. for any changes in the genesis block). If required:
   * Bump in the deployment script the folder used by the core set of nodes ([example](https://github.com/aeternity/epoch/commit/6d0837dc287ffd2ec2d583fb4389d6052e2b38b7#diff-2ad1947fe9b869ffd23a6a86872e65e0R14));
   * Keep track that the release notes have to mention not to reuse persisted chain produced by previous release.
-* (Optional) Verify rebar.lock;
+* (Optional) Verify rebar.lock. The correspondence between rebar.config and rebar.lock is [checked by CI](https://github.com/aeternity/epoch/blob/a23db25d934491779ca5d1cf5a878c5aada2dd92/.circleci/config.yml#L213);
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
 * (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged.
