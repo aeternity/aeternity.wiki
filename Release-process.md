@@ -1,6 +1,6 @@
 # Release process
 
-The following describes the release process as of to-be tagged tag 0.9.0 (expected mid Mar 2018).
+The following describes the release process as of tag 0.9.0 (mid Mar 2018).
 
 ## Concepts
 
