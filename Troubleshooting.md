@@ -127,3 +127,29 @@ uid=1001(epoch) gid=1001(epoch) groups=1001(epoch)
 
 - Notice the `uid=1001` (should not be 0)
 - Notice the `$` at the command prompt
+
+## Node won't start after release update
+
+This section is applicable to [v 0.10 or later](https://github.com/aeternity/epoch/releases).
+
+The following assumes that the node is deployed in directory `/tmp/node`.
+
+### Diagnosis
+
+If the node won't start check the log entries in `/tmp/node/log/epoch.log` for similar errors:
+
+```
+18:32:06.799 [warning] Expected genesis block hash <<25,77,27,140,45,8,239,74,202,109,47,84,197,77,26,105,247,45,34,75,2,251,250,254,2,212,58,196,52,160,198,153>>, persisted genesis block hash <<173,144,161,143,82,71,247,64,21,169,150,78,58,247,121,152,208,163,240,137,125,185,215,180,252,4,43,172,40,52,188,92>>
+18:32:06.799 [error] Persisted chain has a different genesis block than the one being expected. Aborting
+{"Kernel pid terminated",application_controller,"{application_start_failure,aecore,{inconsistent_database,{aecore_app,start,[normal,[]]}}}"}
+Kernel pid terminated (application_controller) ({application_start_failure,aecore,{inconsistent_database,{aecore_app,start,[normal,[]]}}})
+```
+
+This is a symptom of running the node with an old persisted DB while there had been a non-backwards compatible change in the protocol.
+
+### Resolution
+
+You must start the node with a clean DB directory. This can be achieved by:
+* Deleting the contents of your current DB directory
+
+* Setting a new directory in your [epoch.yaml](https://github.com/aeternity/epoch/wiki/User-provided-configuration) file
