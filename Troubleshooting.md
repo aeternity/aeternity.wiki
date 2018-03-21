@@ -153,3 +153,17 @@ You must start the node with a clean DB directory. This can be achieved by:
 * Deleting the contents of your current DB directory
 
 * Setting a new directory in your [epoch.yaml](https://github.com/aeternity/epoch/wiki/User-provided-configuration) file
+
+## Node does not sync with other nodes
+
+This section is applicable to [v 0.8](https://github.com/aeternity/epoch/releases).
+
+### Diagnosis
+
+The node sticks at a different top height than the rest of the net and seems not to synchronize again.
+
+This is a symptom of bug: when synchronizing workers crash during sync, they are not removed from the "ongoing sync list". Due to introduced optimisation, we do not restart a sync when we already have one in progress. Hence, the node is stuck.
+
+### Resolution
+
+You must restart the node. 
