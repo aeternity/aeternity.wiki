@@ -145,7 +145,7 @@ If the node won't start check the log entries in `/tmp/node/log/epoch.log` for s
 Kernel pid terminated (application_controller) ({application_start_failure,aecore,{inconsistent_database,{aecore_app,start,[normal,[]]}}})
 ```
 
-This is a symptom of running the node with an old persisted DB while there had been a non-backwards compatible change in the protocol.
+This is a symptom of running the node with an old persisted DB while there had been a non-backwards compatible change in the protocol including the genesis block.
 
 ### Resolution
 
