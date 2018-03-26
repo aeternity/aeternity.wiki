@@ -9,6 +9,18 @@ $ docker build . -t aetrnty/epoch:local
 
 The API used in these tests (apart from building and starting) is purely the web interface. We use a mining algorithm that can mine very fast, such as lean16 or so. In the [User Acceptance Test](User-Acceptance-testing) the real miner will be tested.
 
+How to run the system tests:
+
+```shell
+$ make system-test
+```
+
+How to keep the docker containers and networks created during the tests:
+
+```shell
+$ EPOCH_DISABLE_NODE_CLEANUP=1 make system-test
+```
+
 Typical requirements we should test:
 
 1. The nodes in the system should be able to connect to its peers.
