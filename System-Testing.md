@@ -3,7 +3,6 @@ The purpose of system testing is to make sure the system as a whole works. That 
 We establish this using docker. First read the information on [how to work with our docker images](../blob/v0.8.0/docs/docker.md).
 
 ```shell
-$ docker pull aeternity/epoch:v0.8.0
 $ docker build . -t aeternity/epoch:local
 ```
 
