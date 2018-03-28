@@ -1,6 +1,6 @@
 The purpose of system testing is to make sure the system as a whole works. That means that we want at least 3 nodes running, preferably on different platforms (OS and architecture). These nodes should be able to perform the basic operations, such as mining blocks, synchronizing blocks, handling transactions, etc.
 
-We establish this using docker. First read the information on [how to work with our docker images](../blob/v0.8.0/docs/docker.md).
+We establish this using docker. First read the information on [how to work with our docker images](https://github.com/aeternity/epoch/blob/master/docs/docker.md).
 
 ```shell
 $ docker build . -t aeternity/epoch:local
