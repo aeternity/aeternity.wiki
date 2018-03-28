@@ -52,7 +52,7 @@ The following describes the steps of the release process in the normal case that
 * Propose **release pull request** e.g.:
   * Bump the dynamic release package version in file `VERSION` ([example](https://github.com/aeternity/epoch/blob/v0.4.1/VERSION));
   * Bump the API version in `swagger.yaml` to match the epoch version and run `make swagger` ([example](https://github.com/aeternity/epoch/commit/18bbde8be8bf014a719cbc1cabb8f83e32c8b64f));
-  * Adapt hardcoded package version number in release notes document `RELEASE-NOTES-*.md` e.g. `RELEASE-NOTES-0.9.0.md`;
+  * Adapt any hardcoded package version numbers in release notes document `RELEASE-NOTES-*.md` - both version to-be-released and previous versions;
   * Review note on changes in chain format, and backward compatibility ([example](https://github.com/aeternity/epoch/commit/ff53d73634a37c1efaf915ddd6714b16c0fc317c#diff-76a394b47b8315f130bd150f6b8ad309R9));
   * Review note on reuse of persisted chain produced by previous release ([example](https://github.com/aeternity/epoch/commit/ff53d73634a37c1efaf915ddd6714b16c0fc317c#diff-76a394b47b8315f130bd150f6b8ad309R9)).
 * Ensure release pull request is reviewed and merged;
