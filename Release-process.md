@@ -73,7 +73,7 @@ The following describes the steps of the release process in the normal case that
 * Verify that Circle CI workflow for tag is [triggered](https://circleci.com/gh/aeternity/workflows/epoch);
 * Verify that CI uploads Ubuntu binary package;
 * Verify that CI uploads macOS binary package;
-* Verify that Docker image with corresponding tag is [published](https://hub.docker.com/r/aetrnty/epoch/tags/);
+* Verify that Docker image with corresponding tag is [published](https://hub.docker.com/r/aeternity/epoch/tags/);
 * Verify that CI deploys just released software on core testnet nodes;
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (post-tag);
 * Perform basic health check on core testnet nodes (post-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner.
