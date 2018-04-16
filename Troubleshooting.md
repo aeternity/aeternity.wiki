@@ -156,7 +156,7 @@ You must start the node with a clean DB directory. This can be achieved by:
 
 ## Node does not sync with other nodes
 
-This section is applicable to [v 0.9](https://github.com/aeternity/epoch/releases).
+This section is applicable to [v 0.11](https://github.com/aeternity/epoch/releases).
 
 ### Diagnosis
 
