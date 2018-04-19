@@ -5,6 +5,10 @@ Rebar lets you open an Erlang shell in a certain environment, in this case test.
 ```unix
 rebar3 as test shell --apps ""
 ```
+or for system testing
+```unix
+rebar3 as system-test shell --apps ""
+```
 
 Starting 
 ```erlang
