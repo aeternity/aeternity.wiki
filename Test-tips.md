@@ -7,7 +7,7 @@ rebar3 as test shell --apps ""
 ```
 or for system testing
 ```unix
-rebar3 as system-test shell --apps ""
+rebar3 as system_test shell --apps ""
 ```
 
 Starting 
