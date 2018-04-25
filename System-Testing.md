@@ -32,10 +32,10 @@ To run a specific suite, group or test case, you can use the environment variabl
 ```shell
 $ make system-test SUITE=aest_sync 
 $ make system-test SUITE=aest_hard_fork GROUP=hard_fork_all_with_tx
-$ make system-test TEST=new_node_joins_network
+$ make system-test SUITE=aest_sync TEST=new_node_joins_network
 ```
 
-The environment variables can be combined to narrow the scope of which tests to run. The prefix `_SUITE` is automatically added to the specified suite name.
+The environment variables can be combined to narrow the scope of which tests to run, however `SUITE` must always be used when `GROUP` and/or `TEST` is used. The prefix `_SUITE` is automatically added to the specified suite name.
 
 # Typical Requirements to Test
 
