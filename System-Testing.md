@@ -35,9 +35,9 @@ $ make system-test SUITE=aest_hard_fork GROUP=hard_fork_all_with_tx
 $ make system-test TEST=new_node_joins_network
 ```
 
-The environment variables can be combined to narrow the scope of which tests to run.
+The environment variables can be combined to narrow the scope of which tests to run. The prefix `_SUITE` is automatically added to the specified suite name.
 
-# Testing Ideas
+# Typical Requirements to Test
 
 1. The nodes in the system should be able to connect to its peers.
    1. If the node has been back-listed by the peers before, then we are able to re-connect after X
