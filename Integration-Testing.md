@@ -18,11 +18,11 @@ To run a specific suite, group or test case, you can use the environment variabl
 
 ```shell
 $ make test SUITE=apps/aecore/test/aecore_sync
-$ make test SUITE=apps/aecore/test/aecore_sync GROUP=two_nodes
-$ make test TEST=the_test_name
+$ make test SUITE=apps/aehttp/test/aehttp_integration GROUP=external_endpoints
+$ make test SUITE=apps/aehttp/test/aehttp_integration GROUP=external_endpoints TEST=get_transaction
 ```
 
-The environment variables can be combined to narrow the scope of which tests to run. The prefix `_SUITE` is automatically added to the specified suite name. Note that we need to specify the full path to the suite, as the code is divided into apps in subfolders.
+The environment variables can be combined to narrow the scope of which tests to run, however `SUITE` must always be used when `GROUP` and/or `TEST` is used. The prefix `_SUITE` is automatically added to the specified suite name. Note that we need to specify the full path to the suite, as the code is divided into apps in subfolders.
 
 # Typical Requirements to Test
 
