@@ -25,7 +25,21 @@ How to keep the docker containers and networks created during the tests:
 $ EPOCH_DISABLE_NODE_CLEANUP=1 make system-test
 ```
 
-Typical requirements we should test:
+# Running Specific Tests
+
+To run a specific suite, use the `SUITE` variable with make. The variable automatically adds `_SUITE` to the given argument so no need to add it yourself:
+
+```shell
+$ SUITE=aest_sync make system-test
+```
+
+To run a single test, use the `TEST` variable with make. This can be used with or without the `SUITE` variable (but might match several cases with the same name in multiple suites in that case):
+
+```shell
+$ SUITE=aest_sync TEST=new_node_joins_network make system-test
+```
+
+# Testing Ideas
 
 1. The nodes in the system should be able to connect to its peers.
    1. If the node has been back-listed by the peers before, then we are able to re-connect after X
