@@ -27,17 +27,15 @@ $ EPOCH_DISABLE_NODE_CLEANUP=1 make system-test
 
 # Running Specific Tests
 
-To run a specific suite, use the `SUITE` variable with make. The variable automatically adds `_SUITE` to the given argument so no need to add it yourself:
+To run a specific suite, group or test case, you can use the environment variables `SUITE`, `GROUP` and `TEST`. Examples:
 
 ```shell
-$ SUITE=aest_sync make system-test
+$ make system-test SUITE=aest_sync 
+$ make system-test SUITE=aest_hard_fork GROUP=hard_fork_all_with_tx
+$ make system-test TEST=new_node_joins_network
 ```
 
-To run a single test, use the `TEST` variable with make. This can be used with or without the `SUITE` variable (but might match several cases with the same name in multiple suites in that case):
-
-```shell
-$ SUITE=aest_sync TEST=new_node_joins_network make system-test
-```
+The environment variables can be combined to narrow the scope of which tests to run.
 
 # Testing Ideas
 
