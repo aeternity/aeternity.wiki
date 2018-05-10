@@ -70,7 +70,7 @@ The following describes the steps of the release process in the normal case that
 * Check links in release notes pointing to `aeternity/protocol` repo;
 * Perform basic health check on core testnet nodes (pre-tag) e.g.:
   * Check that a couple of testnet nodes respond to the public API in a meaningful manner;
-  * Check that the testnet nodes with static IP (also linked in release notes) respond to the public API in a meaningful manner.
+  * Check that the testnet seed nodes (also linked in release notes) respond to the public API in a meaningful manner.
 * Tag `aeternity/epoch` repo (e.g. `git tag v0.9.0` then `git push origin v0.9.0` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
 * Mark the [GitHub release](https://github.com/aeternity/epoch/releases) as pre-release (draft won't work);
 * Verify that Circle CI workflow for tag is [triggered](https://circleci.com/gh/aeternity/workflows/epoch);
