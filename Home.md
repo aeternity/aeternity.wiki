@@ -4,11 +4,9 @@
 
 # Design
 
-* [Header](Block-Header)
-* [Block](Block)
-* [Transaction](Transaction)
+Specifications are available at https://github.com/aeternity/protocol
+
 * [Proof](Proof)
-* [Block Synch](Block-Synch)
 * [Proof of Work](Proof-of-Work)
 * [Let it crash: function return guidelines](Let-it-crash)
 
