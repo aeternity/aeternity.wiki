@@ -25,7 +25,7 @@ Both endpoints provide the following optional query parametes:
 * **exclude_tx_types** (`coinbase`, `spend`, `oracle_query`, etc.) - filter on transaction's type. Use this to get **all but** these specified transaction types. If more than one type is specified - the types are comma separated. By default none transaction types are filtered out.
 
 ### Return values
-* Code **200** - successfull request, response body looks like:
+* Code **200** - successful request, response body looks like:
 ```
 {  
    "data_schema":"MsgPackTxs",
@@ -34,7 +34,7 @@ Both endpoints provide the following optional query parametes:
    ]
 }
 ```
-* Code **400** - bad input: either erronous hashes or heights or too big range requested. Usually there is a reson provided in the response body. Example response bodies:
+* Code **400** - bad input: either erronous hashes or heights or too big range requested. Usually there is a reason provided in the response body. Example response bodies:
 
 If the `to` points to a block that is mined before the one pointed by `from`
 ```
