@@ -31,7 +31,7 @@ To run a specific suite, group or test case, you can use the environment variabl
 
 ```shell
 $ make system-test SUITE=aest_sync 
-$ make system-test SUITE=aest_hard_fork GROUP=hard_fork_all_with_tx
+$ make system-test SUITE=aest_perf GROUP=long_chain
 $ make system-test SUITE=aest_sync TEST=new_node_joins_network
 ```
 
