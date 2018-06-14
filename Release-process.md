@@ -24,6 +24,9 @@ As Pivotal’s workflow is sequential, releases need to be sequential in order f
 Rolling deploys.
 Nodes are deployed 25% at a time and with 25% fail tolerance. This ensures that 75% of the network nodes are online during the deploys.
 
+Blue/Green deployments.
+Node deploys are split in two phases - Blue and Green, both are protected by manual approves. The blue set of nodes is deployed first after manual approve, once the deployment completes the second (green) set of nodes could be approved for deploy. In case of failed deployments if it looks temporary (e.g. connectivity issues) the jobs could be restarted to retry, otherwise the issue must be fixed before a retry.
+
 ## Steps
 
 The following describes the steps of the release process in the normal case that a release is the product of a planned iteration hence the tag is taken from the `master` branch.
