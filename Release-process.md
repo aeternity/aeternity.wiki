@@ -2,6 +2,8 @@
 
 The following describes the release process as of tag 0.11.0 (mid Apr 2018).
 
+This page is in the process of being updated to process as of to-be-taken tag v0.16.0 (mid Jun 2018).
+
 ## Concepts
 
 A release consists of:
