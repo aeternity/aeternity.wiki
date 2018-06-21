@@ -17,8 +17,8 @@ A release consists of:
 * Docker image - [automatically built and uploaded to Docker Hub by CircleCI](https://github.com/aeternity/epoch/blob/2c33db1e2f061cae41f0658c59e72ae00949f82c/.circleci/config.yml#L559).
 
 Releases are sequential.
-The tag is preferably taken from the `master` branch - the same where the ordinary development happens.
-If a non-sequential release is needed, e.g. the last release had a bug requiring an urgent fix but unrelated changes already entered master, a branch from the tag can be created and a new tag can be taken from there.
+The tag (e.g. "v0.11.0") is preferably taken from the `master` branch - the same where the ordinary development happens.
+If a non-sequential release is needed, e.g. the last release had a bug requiring an urgent fix but unrelated changes already entered master, a branch from the tag can be created (e.g. "0.11.1") and a new tag (e.g. "v0.11.1") can be taken from there.
 
 The release activity is also mapped on Pivotal Tracker for planning and management.
 As Pivotal’s workflow is sequential, releases need to be sequential in order for each release to be mapped meaningfully on Pivotal.
