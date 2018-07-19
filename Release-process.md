@@ -70,7 +70,7 @@ The following describes the steps of the release process in the normal case that
     * [Configure your node](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#setup-your-node);
     * [Start your node and verify it works as expected](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#setup-your-node) - consider that testnet would still be running the old release so in case of hard fork it may not sync.
 * Ensure release pull request is reviewed and merged;
-* Ensure Swagger UI for master Swagger schema](https://aeternity.github.io/epoch-api-docs/?config=https://raw.githubusercontent.com/aeternity/epoch/master/apps/aehttp/priv/swagger.json) displays no errors.
+* Ensure Swagger UI for [master Swagger schema](https://aeternity.github.io/epoch-api-docs/?config=https://raw.githubusercontent.com/aeternity/epoch/master/apps/aehttp/priv/swagger.json) displays no errors.
 
 
 ### When actually tagging the release
