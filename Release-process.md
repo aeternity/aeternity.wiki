@@ -88,7 +88,9 @@ The following describes the steps of the release process in the normal case that
 * Verify that Docker image with corresponding tag is [published](https://hub.docker.com/r/aeternity/epoch/tags/);
 * Verify that CI deploys just released software on core testnet nodes;
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (post-tag);
-* Perform basic health check on core testnet nodes (post-tag) e.g. check that a couple of testnet nodes respond to the public API in a meaningful manner.
+* Perform basic health check on core testnet nodes (post-tag) e.g.:
+  * Check that a couple of testnet nodes respond to the public API in a meaningful manner;
+  * Check that the testnet seed nodes (also linked in release notes) respond to the public API in a meaningful manner.
 
 ### Shortly after tagging the release
 
