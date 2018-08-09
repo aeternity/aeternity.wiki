@@ -166,4 +166,43 @@ This is a symptom of bug: when synchronizing longer chains worker processes some
 
 ### Resolution
 
-You must restart the node. 
+You must restart the node.
+
+## Testing
+
+### The test suite "aecore_sync_suite" fails
+When running 
+ make test
+The test fails in the Sync Suite, caused by different IP for localhost and HOSTNMAME.
+This problem has been seen on Ubuntu 18.04.
+
+### Diagnosis
+The test fails with
+```
+ %%% aecore_sync_SUITE ==> all_nodes.two_nodes.start_second_node: FAILED
+ %%% aecore_sync_SUITE ==> {test_case_failed,
+     {retry_exhausted1,
+```
+The file /etc/hosts contains two lines like
+```
+ 127.0.0.1 localhost
+ 127.0.1.1 myhostname
+```
+
+### Resolution
+Make sure you use the same IP for localhost and the HOSTNAME by editing /etc/hosts to:
+```
+ 127.0.0.1 localhost, myhostname
+```
+
+Note that this might not be what you want if your machine has a public IP address and hostname.
+In that case edit the files ...epoch/config/dev*/sys.config
+So that the peers entries points to your machine's host name instead of localhost:
+```
+     {peers, [<<"aenode://pp$23YdvfRPQ1b1AMWmkKZUGk2cQLqygQp55FzDWZSEUicPjhxtp5@myhostname:3025">>,
+              <<"aenode://pp$2M9oPohzsWgJrBBCFeYi3PVT4YF7F2botBtq6J1EGcVkiutx3R@myhostname:3035">>]},
+```
+
+
+
+
