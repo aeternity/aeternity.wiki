@@ -21,8 +21,8 @@ If a non-sequential release is needed, e.g. the last release had a bug requiring
 The release activity is also mapped on Pivotal Tracker for planning and management.
 As Pivotal’s workflow is sequential, releases need to be sequential in order for each release to be mapped meaningfully on Pivotal.
 
-Rolling deploys.
-Nodes are deployed 25% at a time and with 25% fail tolerance. This ensures that 75% of the network nodes are online during the deploys.
+Fail fast.
+Nodes are deployed with 25% fail tolerance and the deploy stops if the threshold is reached.
 
 Blue/Green deployments.
 Node deploys are split in two phases - Blue and Green, both are protected by manual approves. The blue set of nodes is deployed first after manual approve, once the deployment completes the second (green) set of nodes could be approved for deploy. In case of failed deployments if it looks temporary (e.g. connectivity issues) the jobs could be restarted to retry, otherwise the issue must be fixed before a retry.
