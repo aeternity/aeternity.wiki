@@ -192,7 +192,7 @@ The file /etc/hosts contains two lines like
 ### Resolution
 Make sure you use the same IP for localhost and the HOSTNAME by editing /etc/hosts to:
 ```
- 127.0.0.1 localhost, myhostname
+ 127.0.0.1 localhost myhostname
 ```
 
 Note that this might not be what you want if your machine has a public IP address and hostname.
