@@ -24,4 +24,3 @@ make eunit TEST=aec_peers
 will run the unit tests in [`apps/aecore/test/aec_peers_tests.erl`](../tree/master/apps/aecore/test/aec_peers_tests.erl).
 
 Note that we also have a directory [`test`](../tree/master/test/) on the top level. One should NOT put Eunit tests in there, but only test suites run with common test that test interaction between the different applications in `apps`. In short, this directory is meant for application integration tests.
-will run the eunit tests defined in the file [`aecore_tests.erl`](../tree/master/apps/aecore/test/aecore_tests.erl).
