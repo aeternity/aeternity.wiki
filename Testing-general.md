@@ -37,7 +37,7 @@ We validate the user requirements by running a **Test Net** in which we have rea
 
 We validate the system requirements by running a [**User Acceptance Test**](User-Acceptance-testing) against a set of Aeternity nodes configured for this purpose. The tests mimic user behaviour via the external HTTP API. In addition we introduce [**System Tests**](System-Testing) that run each four hours to see if a cleanly build system behaves correctly.
 
-We validate the architecture as well as the design in the same way, by running [**integration tests**](Integration-Testing) on a small set of nodes. (Typically this is what Travis CI is running for us.)
+We validate the architecture as well as the design in the same way, by running [**integration tests**](Integration-Testing) on a small set of nodes. (Typically this is what Circle CI is running for us.)
 
 We validate basic code blocks by [**unit testing**](Unit-Testing). In Erlang one can consider a software unit as a piece of software than runs in separation: without links to external software parts nor communicating to other processes or disk. In other words, a piece of software in which all side-effects are contained. Controlling side-effects may be done by mocking the behaviour of these external interactions. Think of it like this: When a unit test fails, it is absolutely sure that it needs to be fixed within the unit. If the fix requires some change in a different part of the code, then you did not run a unit test.
 
