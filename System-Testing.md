@@ -8,11 +8,6 @@ $ docker build . -t aeternity/epoch:local
 
 The API used in these tests (apart from building and starting) is purely the web interface. We use a mining algorithm that can mine very fast, such as lean16 or so. In the [User Acceptance Test](User-Acceptance-testing) the real miner will be tested.
 
-How to download and prepare dependencies of the system tests:
-```shell
-$ make system-test-deps
-```
-
 How to run the system tests:
 
 ```shell
