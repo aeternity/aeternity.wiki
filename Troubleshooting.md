@@ -208,7 +208,7 @@ This section is applicable to [v0.21](https://github.com/aeternity/epoch/release
 
 ### Diagnosis
 
-[Get block by hash](https://github.com/aeternity/protocol/blob/fix-ws-api/epoch/api/chain_ws_api.md#get-block-by-hash)
+[Get block by hash](https://github.com/aeternity/protocol/blob/epoch-v0.21.0/epoch/api/chain_ws_api.md#get-block-by-hash)
 doesn't return the list of transactions for micro blocks.
 
 ### Resolution
