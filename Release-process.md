@@ -64,7 +64,7 @@ The following describes the steps of the release process in the normal case that
   * Review note on changes in chain format, and backward compatibility ([example](https://github.com/aeternity/epoch/commit/ff53d73634a37c1efaf915ddd6714b16c0fc317c#diff-76a394b47b8315f130bd150f6b8ad309R9));
   * Review note on reuse of persisted chain produced by previous release ([example](https://github.com/aeternity/epoch/commit/ff53d73634a37c1efaf915ddd6714b16c0fc317c#diff-76a394b47b8315f130bd150f6b8ad309R9)).
 * Test locally the user documentation (including the changes in the release pull request) re using release binary as user would do:
-  * [Build release binary from source](https://github.com/aeternity/epoch/blob/3e5e28a1452e8b7e17af9f940381c72b8d690d4d/.circleci/config.yml#L122) - so to simulate preview of binary user would download from GitHub after tag;
+  * [Build release binary from source](https://github.com/aeternity/epoch/blob/v0.20.0/.circleci/config.yml#L111) - so to simulate preview of binary user would download from GitHub after tag;
   * Follow release notes:
     * [Install node](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#install-node);
     * [Configure your node](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#setup-your-node);
