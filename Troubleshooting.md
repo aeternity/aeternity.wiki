@@ -202,7 +202,18 @@ So that the peers entries points to your machine's host name instead of localhos
      {peers, [<<"aenode://pp$23YdvfRPQ1b1AMWmkKZUGk2cQLqygQp55FzDWZSEUicPjhxtp5@myhostname:3025">>,
               <<"aenode://pp$2M9oPohzsWgJrBBCFeYi3PVT4YF7F2botBtq6J1EGcVkiutx3R@myhostname:3035">>]},
 ```
+## Chain WS API does not work as expected (get block by hash)
 
+This section is applicable to [v0.21](https://github.com/aeternity/epoch/releases).
+
+### Diagnosis
+
+[Get block by hash](https://github.com/aeternity/protocol/blob/fix-ws-api/epoch/api/chain_ws_api.md#get-block-by-hash)
+doesn't return the list of transactions for micro blocks.
+
+### Resolution
+
+Instead of the WS API, it's possible to use the HTTP API. The `/micro-blocks/hash/{hash}/transactions` endpoint can be used to retrieve the list of transactions.
 
 
 
