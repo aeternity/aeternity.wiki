@@ -6,7 +6,7 @@ The portion of the release notes in this page is the one that changes most often
 
 [This release][this-release] is focused on TODOFILLMEIN.
 It:
-* Does this. This impacts consensus.
+* Adds on-chain forcing of progress for channel off-chain contracts. This impacts consensus. ([ref](https://github.com/aeternity/epoch/pull/1469))
 * Does that. This impacts the persisted DB.
 * Does that.
 * ...
