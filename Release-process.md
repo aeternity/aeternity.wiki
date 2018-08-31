@@ -105,5 +105,5 @@ The following describes the steps of the release process in the normal case that
 ### Finally
 
 * Wait for a couple of hours before lifting code freeze on `master` branch, in order to ease tagging a new bug-fix release if needed;
-* Propose pull request with skeleton of release notes for next release ([example](https://github.com/aeternity/epoch/pull/863));
+* Propose pull request with skeleton of release notes for next release ([example](https://github.com/aeternity/epoch/pull/1513/files));
 * Announce to developers lift of code freeze from `master` branch.
