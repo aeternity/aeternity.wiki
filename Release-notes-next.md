@@ -9,6 +9,7 @@ It:
 * Adds on-chain forcing of progress for channel off-chain contracts. This impacts consensus. ([ref](https://github.com/aeternity/epoch/pull/1469))
 * Enriches HTTP API for fetching contract proof of inclusion with including contract's account as well. ([ref](https://github.com/aeternity/epoch/pull/1503))
 * Improves stability of HTTP API ([ref](https://github.com/aeternity/epoch/pull/1505))
+* Fixes coinbase instruction in aevm. This impacts consensus. ([ref](https://github.com/aeternity/epoch/pull/1502))
 * Does that. This impacts the persisted DB.
 * Does that.
 * ...
