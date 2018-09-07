@@ -12,6 +12,7 @@ It:
 * Fixes coinbase instruction in aevm. This impacts consensus. ([ref](https://github.com/aeternity/epoch/pull/1502))
 * Makes it possible to use absolute TTLs in the Sophia oracle API. ([ref](https://github.com/aeternity/epoch/pull/1493))
 * Improves channels' WebSocket client stability ([ref](https://github.com/aeternity/epoch/pull/1520))
+* Enriches channel WebSocket client opening with the functionality of the `initator` giving the `responder` a certain amount of tokens in the initial channel state. This is an act of a good will and can as well be 0. ([ref](https://github.com/aeternity/epoch/pull/1531))
 * Does that. This impacts the persisted DB.
 * Does that.
 * ...
