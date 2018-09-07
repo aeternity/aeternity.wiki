@@ -11,6 +11,7 @@ It:
 * Improves stability of HTTP API ([ref](https://github.com/aeternity/epoch/pull/1505))
 * Fixes coinbase instruction in aevm. This impacts consensus. ([ref](https://github.com/aeternity/epoch/pull/1502))
 * Makes it possible to use absolute TTLs in the Sophia oracle API. ([ref](https://github.com/aeternity/epoch/pull/1493))
+* Improves channels' WebSocket client stability ([ref](https://github.com/aeternity/epoch/pull/1520))
 * Does that. This impacts the persisted DB.
 * Does that.
 * ...
