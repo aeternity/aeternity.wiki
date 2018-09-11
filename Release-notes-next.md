@@ -8,7 +8,7 @@ The portion of the release notes in this page is the one that changes most often
 It:
 * Adds on-chain forcing of progress for channel off-chain contracts. This impacts consensus. ([ref](https://github.com/aeternity/epoch/pull/1469), [ref](https://github.com/aeternity/epoch/pull/1528))
 * Enriches HTTP API for fetching contract proof of inclusion with including contract's account as well. ([ref](https://github.com/aeternity/epoch/pull/1503))
-* Improves stability of HTTP API ([ref](https://github.com/aeternity/epoch/pull/1505))
+* Improves stability of HTTP API ([ref](https://github.com/aeternity/epoch/pull/1505), [ref](https://github.com/aeternity/epoch/pull/1546))
 * Fixes coinbase instruction in aevm. This impacts consensus. ([ref](https://github.com/aeternity/epoch/pull/1502))
 * Makes it possible to use absolute TTLs in the Sophia oracle API. ([ref](https://github.com/aeternity/epoch/pull/1493))
 * Improves channels' WebSocket client stability ([ref](https://github.com/aeternity/epoch/pull/1520))
