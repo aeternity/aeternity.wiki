@@ -14,5 +14,7 @@ It:
 * Improves channels' WebSocket client stability ([ref](https://github.com/aeternity/epoch/pull/1520))
 * Enriches channel WebSocket client opening with the functionality of the `initator` giving the `responder` a certain amount of tokens in the initial channel state. This is an act of a good will and can as well be 0. ([ref](https://github.com/aeternity/epoch/pull/1531))
 * Clarifies in the user HTTP API that the oracle extension TTL must be relative. ([ref](https://github.com/aeternity/epoch/pull/1537))
+* Replaces '$' with '_' in addresses ([ref](https://github.com/aeternity/epoch/pull/1544))
+* Improves checking and validation of gossiped light micro blocks([ref](https://github.com/aeternity/epoch/pull/1541))
 
 [this-release]: https://github.com/aeternity/epoch/releases/tag/v0.22.0
