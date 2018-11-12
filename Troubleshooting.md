@@ -4,7 +4,7 @@ This page describes how to identify and address common issues running the `epoch
 
 ## Node failing mining attempts
 
-This section is applicable to [version v0.4.1 or greater](https://github.com/aeternity/epoch/releases) (*Note:* the names of the miner executable were updated in v1.0.0-rc2).
+This section is applicable to [version v0.4.1 or greater](https://github.com/aeternity/epoch/releases) (*Note:* the name of the miner executable were updated in v1.0.0-rc2).
 
 The following assumes that the node is deployed in directory `/tmp/node`.
 
