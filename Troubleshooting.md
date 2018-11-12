@@ -4,7 +4,7 @@ This page describes how to identify and address common issues running the `epoch
 
 ## Node failing mining attempts
 
-This section is applicable to [version v0.4.1 or greater](https://github.com/aeternity/epoch/releases).
+This section is applicable to [version v0.4.1 or greater](https://github.com/aeternity/epoch/releases) (*Note:* the names of the miner executable were updated in v1.0.0-rc2).
 
 The following assumes that the node is deployed in directory `/tmp/node`.
 
@@ -67,12 +67,19 @@ mining:
     autostart: true
     cuckoo:
         miner:
+            executable: lean29-generic
+            extra_args: ""
+            edge_bits: 29
+```
+... then stop and start the node (`( cd /tmp/node; bin/epoch stop; bin/epoch start; )`).
+
+*Note:* until v1.0.0-rc2 the arguments would be:
+```yaml
+...
             executable: lean30
             extra_args: ""
             node_bits: 30
 ```
-... then stop and start the node (`( cd /tmp/node; bin/epoch stop; bin/epoch start; )`).
-
 
 ## Node won't start with privileged user
 
