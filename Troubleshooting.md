@@ -222,5 +222,17 @@ doesn't return the list of transactions for micro blocks.
 
 Instead of the WS API, it's possible to use the HTTP API. The `/micro-blocks/hash/{hash}/transactions` endpoint can be used to retrieve the list of transactions.
 
+## Node failing compilation of Sophia contract using maps
 
+This section is applicable to v0.25.0.
 
+### Diagnosis
+
+Compilation of contract fails with:
+```
+{undefined_function,{builtin,{map_get,{map,word,word}}}}`
+```
+
+### Resolution
+
+Work around it by adding some unused code that does a map lookup (`m[0]` or similar). 
