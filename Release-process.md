@@ -107,3 +107,16 @@ The following describes the steps of the release process in the normal case that
 * Wait for a couple of hours before lifting code freeze on `master` branch, in order to ease tagging a new bug-fix release if needed;
 * Propose pull request with skeleton of release notes for next release ([example](https://github.com/aeternity/epoch/pull/1513/files));
 * Announce to developers lift of code freeze from `master` branch.
+
+# Notes on future release process
+
+The following describes the release process planned to be used after tag v1.0.0 (end Nov 2018).
+
+* Branch `master` is meant to continue from tag `v1.0.0`.
+* Branch `master` is meant to contain the developments _during_ the (2-week?) iteration. The release at the end of each iteration is meant to be tagged off the `master` branch. Non-consensus breaking releases are meant to be named bumping the third digit e.g. `v1.0.1`, `v1.0.2`, `v1.0.3`. The release at the end of an iteration may (exceptionally) be consensus breaking: such releases are meant to bump the second digit e.g. `v1.1.0`.
+* Non-consensus breaking hotfix releases that cannot be tagged directly from `master`, because of unwanted commits in the `master` branch, are meant to be branched off the latest tag (e.g. `v1.0.3`), then tagged (e.g. `v1.0.4`), then merged back to `master` branch as soon as possible.
+* Developments for the next major protocol change are meant to be tracked in a separate branch `<NEXT>` (placeholder). Such branch is meant to be periodically tagged (pattern for tag name to-be-decided). Branch `master` should be merged back to branch `<NEXT>` as often as suitable for development.
+* Once the time of the next major protocol change arrives, branch `<NEXT>` is meant to be merged to branch `master` then deleted. Tag of `master` with such change is meant to bump the first digit e.g. `v2.0.0`.
+* Users accessing the default GitHub branch will see branch `master`.
+
+The actual name for the `<NEXT>` branch is TBD.
