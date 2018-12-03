@@ -75,3 +75,6 @@ On branch `master`:
 
 On "normal" branches (i.e. not `env/*`):
 * System *smoke* tests are run (`make smoke-test-run`).
+
+On tags:
+* No system tests are run.
