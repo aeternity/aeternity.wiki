@@ -67,4 +67,11 @@ $ make local-system-test
 
 7. A node that sends invalid data to other nodes is black-listed.
 
-   
+# System Testing on Continuous Integration Infrastructure
+
+On branch `master`:
+* System tests (`make system-test`) are run twice a day.
+* No system tests are run whenever a pull request is merged.
+
+On "normal" branches (i.e. not `env/*`):
+* System *smoke* tests are run (`make smoke-test-run`).
