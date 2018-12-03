@@ -73,8 +73,11 @@ On branch `master`:
 * System tests (`make system-test`) are run twice a day.
 * No system tests are run whenever a pull request is merged.
 
-On "normal" branches (i.e. not `env/*`):
+On "normal" branches (i.e. not `env/*`, not `system-tests`):
 * System *smoke* tests are run (`make smoke-test-run`).
+
+On branch `system-tests`:
+* System tests (`make system-test`) are run.
 
 On tags:
 * No system tests are run.
