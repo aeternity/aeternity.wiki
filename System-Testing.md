@@ -32,6 +32,18 @@ $ make system-test SUITE=aest_sync TEST=new_node_joins_network
 
 The environment variables can be combined to narrow the scope of which tests to run, however `SUITE` must always be used when `GROUP` and/or `TEST` is used. The prefix `_SUITE` is automatically added to the specified suite name.
 
+# Running Special Groups of Test Suites
+
+How to run a fast subset of the system tests:
+```
+$ make smoke-test-run
+```
+
+How to run the system tests meant to be run only locally i.e. not run by CI:
+```
+$ make local-system-test
+```
+
 # Typical Requirements to Test
 
 1. The nodes in the system should be able to connect to its peers.
