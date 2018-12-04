@@ -112,11 +112,25 @@ The following describes the steps of the release process in the normal case that
 
 The following describes the release process planned to be used after tag v1.0.0 (end Nov 2018).
 
+* The package versioning scheme follows [Semantic Versioning](https://semver.org).
+  The public API is the ["User API" (HTTP and WebSocket)](https://github.com/aeternity/protocol/blob/master/epoch/api/README.md).
+  * The `info > version` field of the Swagger schema is meant to be equal to the package version.
+  * The package version may (though not necessarily does, and in general does not) increase because of changes in any of the following items:
+    * Packaged operator utilities (e.g. `bin/epoch`, miner executables).
+     * Schema (i.e. `epoch_config_schema.json`) and default values of user configuration.
+     * Content and format of log files.
+     * Consensus protocol.
+     * Peer-to-peer network protocol.
 * Branch `master` is meant to continue from tag `v1.0.0`.
-* Branch `master` is meant to contain the developments _during_ the (2-week?) iteration. The release at the end of each iteration is meant to be tagged off the `master` branch. Non-consensus breaking releases are meant to be named bumping the third digit e.g. `v1.0.1`, `v1.0.2`, `v1.0.3`. The release at the end of an iteration may (exceptionally) be consensus breaking: such releases are meant to bump the second digit e.g. `v1.1.0`.
-* Hotfix releases (usually non-consensus breaking) that cannot be branched directly from the latest commit on `master`, because of unwanted commits in the `master` branch, are meant to be branched starting from the latest tag (e.g. `v1.0.3`), then tagged (e.g. `v1.0.4`), then merged back to `master` branch as soon as possible.
-* Developments for the next major protocol change are meant to be tracked in a separate branch `<NEXT>` (placeholder). Such branch is meant to be periodically tagged (pattern for tag name to-be-decided). Branch `master` should be merged back to branch `<NEXT>` as often as suitable for development.
-* Once the time of the next major protocol change arrives, branch `<NEXT>` is meant to be merged to branch `master` then deleted. Tag of `master` with such change is meant to bump the first digit e.g. `v2.0.0`.
+* Branch `master` is meant to contain the developments _during_ the (2-week?) iteration.
+  The release at the end of each iteration is meant to be tagged off the `master` branch.
+  The release at the end of an iteration may (exceptionally) be consensus breaking.
+* Hotfix releases (usually non-consensus breaking) that cannot be branched directly from the latest commit on `master`, because of unwanted commits in the `master` branch, are meant to be branched starting from the latest tag, then tagged, then merged back to `master` branch as soon as possible.
+* Developments for the next major protocol change are meant to be tracked in a separate branch `<NEXT>` (placeholder).
+  Such branch is meant to be periodically tagged (pattern for tag name to-be-decided).
+  Branch `master` should be merged back to branch `<NEXT>` as often as suitable for development.
+* Once the time of the next major protocol change arrives, branch `<NEXT>` is meant to be merged to branch `master` then deleted.
+  Even if such change does not necessarily change the public API, the tag of `master` with such change should bump the major version (first digit).
 * Users accessing the default GitHub branch will see branch `master`.
 
 The actual name for the `<NEXT>` branch is TBD.
