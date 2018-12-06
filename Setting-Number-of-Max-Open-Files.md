@@ -1,13 +1,15 @@
 # Most Unix Systems
 
-1. Check your current limit.
+### Check your current limit
 
 ```
 ulimit -n
 > 10000
 ```
 
-2. Use adjusted limits in every session. Create the file `/etc/security/limits.d/epoch.conf` with the following content, but replace the placeholders.
+### Use adjusted limits in every session
+
+Create the file `/etc/security/limits.d/epoch.conf` with the following content, but replace the placeholders.
 
 ```
 <USERNAME_WHICH_IS_RUNNING_EPOCH>  soft nofile <SOFT_LIMIT>
@@ -18,7 +20,7 @@ These changes are effective after the next login.
 
 # macOS
 
-1. Check your current limit.
+### Check your current limit
 
 ```
 launchctl limit maxfiles
@@ -28,13 +30,15 @@ launchctl limit maxfiles
 
 The first number is the soft limit, the second number is the hard limit. Most likely you will need to adjust the soft limit.
 
-2. Adjust limit for your current session.
+### Adjust limit for your current session
 
 ```
 sudo launchctl limit maxfiles NEW_SOFT_LIMIT NEW_HARD_LIMIT
 ```
 
-3. Use adjusted limits in every session. Create the file `/Library/LaunchDaemons/limit.maxfiles.plist` with the following content, but replace the placeholders.
+### Use adjusted limits in every session
+
+Create the file `/Library/LaunchDaemons/limit.maxfiles.plist` with the following content, but replace the placeholders.
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
@@ -60,7 +64,11 @@ sudo launchctl limit maxfiles NEW_SOFT_LIMIT NEW_HARD_LIMIT
 </plist>
 ```
 
-Change file permission as required for macOS: `sudo chown root:wheel /Library/LaunchDaemons/limit.maxfiles.plist`
+Change file permission as required for macOS: 
 
-Then load this configuration file: `sudo launchctl load -w /Library/LaunchDaemons/limit.maxfiles.plist`
+`sudo chown root:wheel /Library/LaunchDaemons/limit.maxfiles.plist`
+
+Then load this configuration file: 
+
+`sudo launchctl load -w /Library/LaunchDaemons/limit.maxfiles.plist`
 
