@@ -134,4 +134,4 @@ The following describes the release process planned to be used after tag v1.0.0 
   Even if such change does not necessarily change the public API, the tag of `master` with such change should bump the major version (first digit).
 * Users accessing the default GitHub branch will see branch `master`.
 
-The actual name for the `<NEXT>` branch is TBD.
+The actual name for the `<NEXT>` branch is `minerva`.
