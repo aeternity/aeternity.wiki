@@ -241,7 +241,7 @@ Work around it by adding some unused code that does a map lookup (`m[0]` or simi
 
 ### Diagnosis
 
-Cuda29 miner was compiled user newer nvidia cuda driver than the one installed in the system running miner.
+Cuda29 miner was compiled with newer nvidia cuda driver than the one installed in the system running miner.
 It is possible with prebuild cuckoo miners
 
 ### Resolution
