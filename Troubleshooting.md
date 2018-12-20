@@ -236,3 +236,19 @@ Compilation of contract fails with:
 ### Resolution
 
 Work around it by adding some unused code that does a map lookup (`m[0]` or similar). 
+
+## Error 35 in logs for CUDA miner
+
+### Diagnosis
+
+Cuda29 miner was compiled user newer nvidia cuda driver than the one installed in the system running miner.
+It is possible with prebuild cuckoo miners
+
+### Resolution
+
+Install newer cuda drivers 
+
+OR
+
+Locally compile aecuckoo miner
+ 
