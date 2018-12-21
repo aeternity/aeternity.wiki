@@ -67,7 +67,7 @@ The following describes the steps of the release process in the normal case that
 * Test locally the user documentation (including the changes in the release pull request) using release binary as user would do:
   * [Build release binary from source](https://github.com/aeternity/epoch/blob/v0.20.0/.circleci/config.yml#L111) - so to simulate preview of binary user would download from GitHub after tag;
   * Follow release notes:
-    * [Install node](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#install-node);
+    * [Install node](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#install-node) - both quick install (install.sh) and manual install;
     * [Configure your node](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#setup-your-node);
     * [Start your node and verify it works as expected](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#setup-your-node) - consider that testnet would still be running the old release so in case of hard fork it may not sync.
 * Ensure release pull request is reviewed and merged;
