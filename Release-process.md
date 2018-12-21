@@ -135,7 +135,9 @@ The following describes the release process planned to be used after tag v1.0.0 
 
 * Developments for the next major protocol change are meant to be tracked in a separate branch `<NEXT>` (placeholder).
   Such branch is meant to be periodically tagged (please see below details for pattern for tag name).
-  Branch `master` should be merged back to branch `<NEXT>` as often as suitable for development.
+* Branch `master` should be merged back to branch `<NEXT>` as often as suitable for development.
+  Such merge should be proposed as a pull request from a branch obtained from merging the current `master` branch into the current `minerva` branch (e.g. replacing `XXX` in the following snippet: `git fetch origin && git checkout origin/minerva && git merge origin/master && git checkout -b PT-XXX-merge-master-to-minerva && git push origin PT-XXX-merge-master-to-minerva`).
+  Such pull request should pass the CI checks.
 * Once the time of the next major protocol change arrives, branch `<NEXT>` is meant to be merged to branch `master` then deleted.
   Even if such change does not necessarily change the public API, the tag of `master` with such change should bump the major version (first digit).
 
