@@ -113,6 +113,8 @@ The following describes the steps of the release process in the normal case that
 
 The following describes the release process planned to be used after tag v1.0.0 (end Nov 2018).
 
+## Stable releases
+
 * The package versioning scheme follows [Semantic Versioning](https://semver.org).
   The public API is the ["User API" (HTTP and WebSocket)](https://github.com/aeternity/protocol/blob/master/epoch/api/README.md).
   * The `info > version` field of the Swagger schema is meant to be equal to the package version.
@@ -127,11 +129,19 @@ The following describes the release process planned to be used after tag v1.0.0 
   The release at the end of each iteration is meant to be tagged off the `master` branch.
   The release at the end of an iteration may (exceptionally) be consensus breaking.
 * Hotfix releases (usually non-consensus breaking) that cannot be branched directly from the latest commit on `master`, because of unwanted commits in the `master` branch, are meant to be branched starting from the latest tag, then tagged, then merged back to `master` branch as soon as possible.
+* Users accessing the default GitHub branch will see branch `master`.
+
+## Unstable releases for the next major protocol change
+
 * Developments for the next major protocol change are meant to be tracked in a separate branch `<NEXT>` (placeholder).
-  Such branch is meant to be periodically tagged (pattern for tag name to-be-decided).
+  Such branch is meant to be periodically tagged (please see below details for pattern for tag name).
   Branch `master` should be merged back to branch `<NEXT>` as often as suitable for development.
 * Once the time of the next major protocol change arrives, branch `<NEXT>` is meant to be merged to branch `master` then deleted.
   Even if such change does not necessarily change the public API, the tag of `master` with such change should bump the major version (first digit).
-* Users accessing the default GitHub branch will see branch `master`.
 
 The actual name for the `<NEXT>` branch is `minerva`.
+
+* Tags taken from the `minerva` branch are meant to be [pre-releases](https://semver.org/#spec-item-9) in [increasing order](https://semver.org/#spec-item-11) with the following additional constraints:
+  * The pre-release suffix (i.e. the "hyphen and ... series of dot separated identifiers immediately following the patch version") starts with `minerva`. Sample pre-release suffixes are: `-minerva.0.1.0`, `-minerva.0.2.0`,  `-minerva.0.2.1`.
+  * The MAJOR.MINOR.PATCH is `2.0.0` - until the latest stable git tag the `minerva` branch has merged in it has MAJOR `1`. When/if the latest stable git tag the `minerva` branch has merged in it has MAJOR `2` then the MAJOR of the tag taken from the `minerva` branch will become `3`.
+  * The first tag taken from the `minerva` branch is meant to be `v2.0.0-minerva.0.1.0`.
