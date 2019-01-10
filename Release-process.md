@@ -59,7 +59,7 @@ The following describes the steps of the release process in the normal case that
   * Review notes on backward compatibilty (e.g. consensus, persisted chain).
   * Review OTP app versions (in `*.app.src` and in rebar3 extensions) are in line with `VERSION` ([ref](https://github.com/aeternity/epoch/pull/2008/files)). This excludes `aecuckooprebuilt` whose versioning is suboptimal ([context](https://www.pivotaltracker.com/story/show/162633121)). (This is meant to be automated - [context](https://www.pivotaltracker.com/story/show/162633121).)
 * Test locally the user documentation (including the changes in the release pull request) using release binary as user would do:
-  * [Build release binary from source](https://github.com/aeternity/epoch/blob/v0.20.0/.circleci/config.yml#L111) - so to simulate preview of binary user would download from GitHub after tag;
+  * [Build release binary from source](https://github.com/aeternity/epoch/blob/v1.1.0/.circleci/config.yml#L117) - so to simulate preview of binary user would download from GitHub after tag;
   * Follow release notes:
     * [Install node](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#install-node);
     * [Configure your node](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#setup-your-node);
