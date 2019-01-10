@@ -39,7 +39,7 @@ The following describes the steps of the release process in the normal case that
   * "Adapt hardcoded height for protocol switch";
   * "Support hard forking with <feature/fix>".
 
-### Shortly before tagging the release (preferably during standup in the morning)
+### Shortly before tagging the release
 
 * Announce to developers code freeze on `master` branch, i.e. no changes allowed in the `master` branch unless needed by the release;
 * Ensure needed pull requests are (reviewed and) merged;
