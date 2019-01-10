@@ -56,8 +56,7 @@ The following describes the steps of the release process in the normal case that
   * Ensure the dynamic release package version in file `VERSION` ([example](https://github.com/aeternity/epoch/blob/v0.4.1/VERSION)) is bumped;
   * Ensure the API version in `swagger.yaml` (and `swagger.json` - see `make swagger`) is bumped to match the epoch version ([example](https://github.com/aeternity/epoch/commit/18bbde8be8bf014a719cbc1cabb8f83e32c8b64f));
   * Ensure any hardcoded package version numbers in release notes document `RELEASE-NOTES-*.md` are adapted - both version to-be-released and previous versions;
-  * Review note on changes in chain format, and backward compatibility ([example](https://github.com/aeternity/epoch/commit/ff53d73634a37c1efaf915ddd6714b16c0fc317c#diff-76a394b47b8315f130bd150f6b8ad309R9));
-  * Review note on reuse of persisted chain produced by previous release ([example](https://github.com/aeternity/epoch/commit/ff53d73634a37c1efaf915ddd6714b16c0fc317c#diff-76a394b47b8315f130bd150f6b8ad309R9)).
+  * Review notes on backward compatibilty (e.g. consensus, persisted chain).
 * Test locally the user documentation (including the changes in the release pull request) using release binary as user would do:
   * [Build release binary from source](https://github.com/aeternity/epoch/blob/v0.20.0/.circleci/config.yml#L111) - so to simulate preview of binary user would download from GitHub after tag;
   * Follow release notes:
