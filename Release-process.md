@@ -1,7 +1,6 @@
 # Release process
 
-The following describes the release process planned to be used for tag v0.23.0 (end Sep 2018).
-It is being updated to the process planned to be used for tag v1.2.0 (first half Jan 2019).
+The following describes the release process planned to be used for tag v1.2.0 (first half Jan 2019).
 
 ## Concepts
 
