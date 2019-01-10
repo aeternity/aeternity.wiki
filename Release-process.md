@@ -57,7 +57,7 @@ The following describes the steps of the release process in the normal case that
   * Ensure the API version in `swagger.yaml` (and `swagger.json` - see `make swagger`) is bumped to match the epoch version ([example](https://github.com/aeternity/epoch/commit/18bbde8be8bf014a719cbc1cabb8f83e32c8b64f));
   * Ensure any hardcoded package version numbers in release notes document `RELEASE-NOTES-*.md` are adapted - both version to-be-released and previous versions;
   * Review notes on backward compatibilty (e.g. consensus, persisted chain).
-  * Review OTP app versions (in `*.app.src` and in rebar3 extensions) are in line with `VERSION` ([ref](https://github.com/aeternity/epoch/pull/2008/files)). This excludes `aecuckooprebuilt` whose versioning is suboptimal ([context](https://www.pivotaltracker.com/story/show/162633121). (This is meant to be automated - [context](https://www.pivotaltracker.com/story/show/162633121).)
+  * Review OTP app versions (in `*.app.src` and in rebar3 extensions) are in line with `VERSION` ([ref](https://github.com/aeternity/epoch/pull/2008/files)). This excludes `aecuckooprebuilt` whose versioning is suboptimal ([context](https://www.pivotaltracker.com/story/show/162633121)). (This is meant to be automated - [context](https://www.pivotaltracker.com/story/show/162633121).)
 * Test locally the user documentation (including the changes in the release pull request) using release binary as user would do:
   * [Build release binary from source](https://github.com/aeternity/epoch/blob/v0.20.0/.circleci/config.yml#L111) - so to simulate preview of binary user would download from GitHub after tag;
   * Follow release notes:
