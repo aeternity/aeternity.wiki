@@ -1,6 +1,7 @@
 # Release process
 
 The following describes the release process planned to be used for tag v0.23.0 (end Sep 2018).
+It is being updated to the process planned to be used for tag v1.2.0 (first half Jan 2019).
 
 ## Concepts
 
@@ -42,14 +43,7 @@ The following describes the steps of the release process in the normal case that
 
 * Announce to developers code freeze on `master` branch, i.e. no changes allowed in the `master` branch unless needed by the release;
 * Ensure needed pull requests are (reviewed and) merged;
-* Double check chain hard forking;
-  * Double check whether release is meant to continue from same testnet chain or restart chain from genesis;
-  * If restarting from genesis, double check genesis version is bumped and references to any other versions is removed from code, config validation, docs, tests;
-    * (This is not trivial, this is better planned as part of the iteration.)
-  * If continuing from same genesis, double check whether any of the changes require a hard fork;
-    * If required but not taken into account do so;
-    * (This is not trivial, this is better planned as part of the iteration.)
-* Double check whether the persisted chain shall be discarded (e.g. for chain hard forks). If required:
+* Double check whether the persisted chain shall be discarded (e.g. for DB format change). If required:
   * Bump in the deployment script the folder used by the core set of nodes ([example](https://github.com/aeternity/epoch/commit/6d0837dc287ffd2ec2d583fb4389d6052e2b38b7#diff-2ad1947fe9b869ffd23a6a86872e65e0R14));
   * Keep track that the release notes have to mention not to reuse persisted chain produced by previous release.
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
