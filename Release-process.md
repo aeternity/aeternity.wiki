@@ -94,9 +94,12 @@ The following describes the steps of the release process in the normal case that
   * Check that a couple of testnet nodes respond to the public API in a meaningful manner;
   * Check that the testnet seed nodes (also linked in release notes) respond to the public API in a meaningful manner.
 * Test on a supported version of macOS:
-  * Syncing with mainnet.
+  * Ensure configuration syncs from mainnet.
+  * Inspection of node top via user HTTP API.
 * Test on the Docker image:
-  * Syncing with mainnet.
+  * Ensure configuration syncs from mainnet.
+  * Inspection of node top via user HTTP API.
+* Check that mainnet nodes are in sync.
 
 ### Shortly after tagging the release
 
