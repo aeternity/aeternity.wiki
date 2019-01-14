@@ -113,7 +113,6 @@ The following describes the steps of the release process in the normal case that
 * Wait for a couple of hours before lifting code freeze on `master` branch, in order to ease tagging a new bug-fix release if needed;
 * Propose pull request with skeleton of release notes for next release ([example](https://github.com/aeternity/epoch/pull/1513/files));
 * Announce to developers lift of code freeze from `master` branch.
-* Ensure that infrastructure configuration scripts are up-to-date e.g. [package URL in master](https://github.com/aeternity/infrastructure/blob/master/terraform/main.tf#L60).
 
 # Notes on future release process
 
