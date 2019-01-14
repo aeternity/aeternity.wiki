@@ -88,9 +88,8 @@ The following describes the steps of the release process in the normal case that
 * Test on a supported version of macOS:
   * Installation using just tagged `install.sh` **following the just tagged installation user documentation**.
   * Inspection of node top via user HTTP API.
-  * Syncing with core testnet nodes.
 * Test on the Docker image:
-  * Syncing with core testnet nodes.
+  * Inspection of node top via user HTTP API.
 * Perform basic health check on core testnet nodes (post-tag) e.g.:
   * Check that a couple of testnet nodes respond to the public API in a meaningful manner;
   * Check that the testnet seed nodes (also linked in release notes) respond to the public API in a meaningful manner.
