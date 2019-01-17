@@ -1,3 +1,9 @@
+**The wiki moved to https://github.com/aeternity/aeternity/wiki**
+
+Please do not perform updates to this wiki as they will be lost.
+
+----
+
 # Whitepapers
 
 * [Aeternity Reimagined](Aeternity-Reimagined)
