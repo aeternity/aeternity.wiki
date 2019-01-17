@@ -4,7 +4,10 @@ This page describes how to identify and address common issues running the Aetern
 
 ## Node failing mining attempts
 
-This section is applicable to [version v0.4.1 or greater](https://github.com/aeternity/epoch/releases) (*Note:* the name of the miner executable were updated in v1.0.0-rc2).
+This section is applicable to [version v0.4.1 or greater](https://github.com/aeternity/epoch/releases).
+It may apply to version v1.3.0 or greater accommodating for deviations.
+
+(*Note:* the name of the miner executable were updated in v1.0.0-rc2)
 
 The following assumes that the node is deployed in directory `/tmp/node`.
 
@@ -84,6 +87,7 @@ mining:
 ## Node won't start with privileged user
 
 This section is applicable to [all versions](https://github.com/aeternity/epoch/releases).
+It may apply to version v1.3.0 or greater accommodating for deviations.
 
 The following assumes that the node is deployed in directory `/tmp/node`.
 
@@ -138,6 +142,7 @@ uid=1001(epoch) gid=1001(epoch) groups=1001(epoch)
 ## Node won't start after release update
 
 This section is applicable to [v 0.10 or later](https://github.com/aeternity/epoch/releases).
+It may apply to version v1.3.0 or greater accommodating for deviations.
 
 The following assumes that the node is deployed in directory `/tmp/node`.
 
