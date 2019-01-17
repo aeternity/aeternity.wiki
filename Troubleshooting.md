@@ -1,6 +1,6 @@
 # Troubleshooting
 
-This page describes how to identify and address common issues running the `epoch` node.
+This page describes how to identify and address common issues running the Aeternity node.
 
 ## Node failing mining attempts
 
