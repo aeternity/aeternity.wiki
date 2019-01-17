@@ -1,3 +1,9 @@
+This page moved to https://github.com/aeternity/aeternity/wiki/Troubleshooting
+
+Please do not perform updates to this page as they will be lost.
+
+----
+
 # Troubleshooting
 
 This page describes how to identify and address common issues running the `epoch` node.
