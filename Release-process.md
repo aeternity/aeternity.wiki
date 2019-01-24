@@ -69,7 +69,7 @@ The following describes the steps of the release process in the normal case that
 
 ### When actually tagging the release
 
-* Tag `aeternity/protocol` repo (e.g. `git tag epoch-v0.9.0` then `git push origin epoch-v0.9.0` - assuming the remote `origin` tracks the `aeternity/protocol` repo);
+* Tag `aeternity/protocol` repo (e.g. - to-be-tagged at the time of writing - `git tag aeternity-node-v1.3.0` then `git push origin aeternity-node-v1.3.0` - assuming the remote `origin` tracks the `aeternity/protocol` repo);
 * Check links in release notes pointing to `aeternity/protocol` repo;
 * Perform basic health check on core testnet nodes (pre-tag) e.g.:
   * Check that a couple of testnet nodes respond to the public API in a meaningful manner;
