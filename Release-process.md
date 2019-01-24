@@ -5,9 +5,9 @@ The following describes the release process planned to be used for tag v1.2.0 (f
 ## Concepts
 
 A release consists of:
-* A tag of the `aeternity/epoch` git repository ([example](https://github.com/aeternity/epoch/tree/v0.5.0));
-* A tag of the `aeternity/protocol` git repository ([example](https://github.com/aeternity/protocol/tree/epoch-v0.5.0));
-* A GitHub release associated to the `aeternity/epoch` tag ([example](https://github.com/aeternity/epoch/releases/tag/v0.4.1)), consisting of:
+* A tag of the `aeternity/aeternity` git repository ([example](https://github.com/aeternity/aeternity/tree/v1.2.0));
+* A tag of the `aeternity/protocol` git repository ([example (to-be-tagged at the time of writing)](https://github.com/aeternity/protocol/tree/aeternity-node-v1.3.0/));
+* A GitHub release associated to the `aeternity/epoch` tag ([example](https://github.com/aeternity/aeternity/releases/tag/v1.2.0)), consisting of:
   * Ubuntu binary package - [automatically built and uploaded to GitHub by CircleCI on tag](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L404-L412) ([but needs manual approval](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L407)) using `GITHUB_API_TOKEN` configured in CircleCI environment variables;
   * macOS binary package - automatically built and [uploaded to GitHub by CircleCI on tag](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L414-L422) ([but needs manual approval](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L417)) as well;
   * Description pointing to the release notes document. The release notes document [and the documents linked by it regarding the binary packages](https://github.com/aeternity/epoch/blob/0324040c7934a49ebf111432b4b025372f9d37e6/rebar.config#L66-L69) are also included in the released binary package.
