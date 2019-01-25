@@ -18,8 +18,8 @@ If all above checks fail, no user configuration is applied.
 `${sname}` represents the name part of the Erlang node name (the part before `'@'`).
 
 ### Validation
-The contents of the config file will be validated against a [JSON-Schema](https://github.com/aeternity/epoch/blob/v1.2.0/apps/aeutils/priv/epoch_config_schema.json). If any parameters violate the schema, the node will fail to start.
+The contents of the config file will be validated against a [JSON-Schema](https://github.com/aeternity/epoch/blob/v1.3.0/apps/aeutils/priv/epoch_config_schema.json). If any parameters violate the schema, the node will fail to start.
 
 ### Configuration Examples
-- [Full reference](https://github.com/aeternity/epoch/blob/v1.2.0/apps/aeutils/test/data/epoch_full.yaml)
-- [Minimal testnet config](https://github.com/aeternity/epoch/blob/v1.2.0/apps/aeutils/test/data/epoch_testnet.yaml)
+- [Full reference](https://github.com/aeternity/epoch/blob/v1.3.0/apps/aeutils/test/data/epoch_full.yaml)
+- [Minimal testnet config](https://github.com/aeternity/epoch/blob/v1.3.0/apps/aeutils/test/data/epoch_testnet.yaml)
