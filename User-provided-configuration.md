@@ -1,3 +1,5 @@
+**NOTE: This wiki page will be removed after `1.4.0` release.**
+
 ## User-provided configuration
 
 The `epoch` system supports user-provided parameters via a JSON- or YAML-formatted config file.
