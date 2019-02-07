@@ -9,6 +9,8 @@ It may apply to version v1.3.0 or greater accommodating for deviations.
 
 (*Note:* the name of the miner executable were updated in v1.0.0-rc2)
 
+(*Note:* the name of the log files changed in v2.0.0-rc.1)
+
 The following assumes that the node is deployed in directory `/tmp/node`.
 
 ### Diagnosis
