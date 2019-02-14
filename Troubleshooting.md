@@ -166,7 +166,7 @@ This is a symptom of running the node with an old persisted DB while there had b
 You must start the node with a clean DB directory. This can be achieved by:
 * Deleting the contents of your current DB directory
 
-* Setting a new directory in your [epoch.yaml](https://github.com/aeternity/epoch/wiki/User-provided-configuration) file
+* Setting a new directory in your user configuration file
 
 ## Node does not sync with other nodes
 
