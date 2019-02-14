@@ -61,7 +61,7 @@ These are symptoms of memory allocation issues.
 ### Resolution
 
 In presence of memory constrains, you can configure a less memory-intensive (though usually slower) algorithm than the default one.
-Amend the `mining` section in file `/tmp/node/epoch.yaml` from:
+Amend the `mining` section in the user configuration file from:
 ```yaml
 mining:
     autostart: true
