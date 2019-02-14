@@ -3,7 +3,7 @@ The purpose of system testing is to make sure the system as a whole works. That 
 We establish this using docker. First read the information on [how to work with our docker images](https://github.com/aeternity/epoch/blob/master/docs/docker.md).
 
 ```shell
-$ docker build . -t aeternity/epoch:local
+$ make system-test-deps
 ```
 
 The API used in these tests (apart from building and starting) is purely the web interface. We use a mining algorithm that can mine very fast, such as lean16 or so. In the [User Acceptance Test](User-Acceptance-testing) the real miner will be tested.
@@ -36,6 +36,7 @@ The environment variables can be combined to narrow the scope of which tests to 
 
 How to run a fast subset of the system tests:
 ```
+$ make system-smoke-test-deps
 $ make smoke-test-run
 ```
 
