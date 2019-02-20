@@ -65,7 +65,7 @@ The following describes the steps of the release process in the normal case that
     * [Configure your node](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#setup-your-node);
     * [Start your node and verify it works as expected](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#setup-your-node).
 * Ensure release pull request is reviewed and merged;
-* Ensure Swagger UI for [master Swagger schema](https://aeternity.github.io/epoch-api-docs/?config=https://raw.githubusercontent.com/aeternity/epoch/master/apps/aehttp/priv/swagger.json) displays no errors.
+* Ensure Swagger UI for [master Swagger schema](https://aeternity.github.io/api-docs/?config=https://raw.githubusercontent.com/aeternity/epoch/master/apps/aehttp/priv/swagger.json) displays no errors.
 * Communicate commit candidate for tagging to teams responsible for clients of API.
 
 ### When actually tagging the release
@@ -107,7 +107,7 @@ The following describes the steps of the release process in the normal case that
 * Publish GitHub release `aeternity/protocol` as latest release;
 * Amend GitHub release `aeternity/epoch` description to point to the release notes;
 * Publish GitHub release `aeternity/epoch` as latest release;
-* Verify that the swagger.json was uploaded to https://github.com/aeternity/epoch-api-docs ;
+* Verify that the swagger.json was uploaded to https://github.com/aeternity/api-docs ;
 * Update Pivotal;
 * Notify management of completion of technical release.
 
