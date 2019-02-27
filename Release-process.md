@@ -34,10 +34,7 @@ The following describes the steps of the release process in the normal case that
 
 ### At the beginning of the iteration that is meant to produce the release
 
-* Create a Pivotal story of type “release” in the “current iteration”;
-* Plan whether to support chain hard forking from same genesis and track as Pivotal ticket with non-trivial estimate before release ticket. Sample tickets:
-  * "Adapt hardcoded height for protocol switch";
-  * "Support hard forking with <feature/fix>".
+* Create a Pivotal story of type “release” in the “current iteration”.
 
 ### Shortly before tagging the release
 
