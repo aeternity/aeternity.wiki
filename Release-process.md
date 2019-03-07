@@ -78,7 +78,7 @@ The following describes the steps of the release process in the normal case that
 * Verify that CI uploads Ubuntu binary package;
 * Verify that CI uploads macOS binary package;
 * Verify that Docker image with corresponding tag is [published](https://hub.docker.com/r/aeternity/epoch/tags/);
-* Manually upload Windows package on Github. (Pick the package with the same OTP version as in the Linux and macOS ones.)
+* Manually upload Windows package on Github [from Appveyor](https://ci.appveyor.com/project/aeternity/aeternity/history). (Pick the package with the same OTP version as in the Linux and macOS ones.)
 * Verify that CI deploys just released software on core testnet nodes;
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (post-tag);
 * Test on a supported version of Ubuntu:
