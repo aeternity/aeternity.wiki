@@ -142,16 +142,6 @@ The following describes the release process planned to be used after tag v1.0.0 
 * Hotfix releases (usually non-consensus breaking) that cannot be branched directly from the latest commit on `master`, because of unwanted commits in the `master` branch, are meant to be branched starting from the latest tag, then tagged, then merged back to `master` branch as soon as possible.
 * Users accessing the default GitHub branch will see branch `master`.
 
-## Unstable releases for the next major protocol change
+## Developments for the next major protocol change
 
-* Developments for the next major protocol change are meant to be tracked in a separate branch `minerva` (placeholder).
-  Such branch is meant to be periodically tagged (please see below details for pattern for tag name).
-* Branch `master` should be merged back to branch `minerva` as often as suitable for development.
-  Such merge should be proposed as a pull request from a branch obtained from merging the current `master` branch into the current `minerva` branch (e.g. replacing `XXX` in the following snippet: `git fetch origin && git checkout origin/minerva && git merge origin/master && git checkout -b PT-XXX-merge-master-to-minerva && git push origin PT-XXX-merge-master-to-minerva`).
-  Such pull request should pass the CI checks.
-* Once the time of the next major protocol change arrives, branch `minerva` is meant to be merged to branch `master` then deleted.
-  Even if such change does not necessarily change the public API, the tag of `master` with such change should bump the major version (first digit).
-* Tags taken from the `minerva` branch are meant to be [pre-releases](https://semver.org/#spec-item-9) in [increasing order](https://semver.org/#spec-item-11) with the following additional constraints:
-  * The pre-release suffix (i.e. the "hyphen and ... series of dot separated identifiers immediately following the patch version") starts with `minerva`. Sample pre-release suffixes are: `-minerva.0.1.0`, `-minerva.0.2.0`,  `-minerva.0.2.1`.
-  * The MAJOR.MINOR.PATCH is `2.0.0` - until the latest stable git tag the `minerva` branch has merged in it has MAJOR `1`. When/if the latest stable git tag the `minerva` branch has merged in it has MAJOR `2` then the MAJOR of the tag taken from the `minerva` branch will become `3`.
-  * The first tag taken from the `minerva` branch is meant to be `v2.0.0-minerva.0.1.0`.
+* Developments for the next major protocol change are meant to be tracked in branch `master` i.e. the same branch of stable releases.
