@@ -119,7 +119,7 @@ The following describes the steps of the release process in the normal case that
 * Propose pull request with skeleton of release notes for next release ([example](https://github.com/aeternity/aeternity/pull/2231/files));
 * Announce to developers lift of code freeze from `master` branch.
 
-# Notes on future release process
+# Notes on release process
 
 The following describes the release process planned to be used after tag v1.0.0 (end Nov 2018).
 
