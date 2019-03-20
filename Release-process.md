@@ -125,8 +125,9 @@ The following describes the steps of the release process in the normal case that
 
 The following describes the repo branch management and the software versioning used from tag v1.0.0 (end Nov 2018).
 
-* The package versioning scheme follows [Semantic Versioning](https://semver.org).
+* The package versioning scheme follows [Semantic Versioning](https://semver.org) with the exceptions mentioned in the following.
   The public API is the ["User API" (HTTP and WebSocket)](https://github.com/aeternity/protocol/blob/master/node/api/README.md).
+  The exceptions to Semantic Versioning are: any minor version Y (`x.Y.z | x > 0`) can include backward incompatible changes in public API functionality if such changes consist of removal of functionality marked as deprecated in the previous major version X (`X.y.z | X > 0`).
   * The `info > version` field of the Swagger schema is meant to be equal to the package version.
   * The package version may (though not necessarily does, and in general does not) increase because of changes in any of the following items:
     * Packaged operator utilities (e.g. `bin/aeternity` formerly `bin/epoch`, miner executables).
