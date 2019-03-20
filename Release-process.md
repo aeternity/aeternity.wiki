@@ -129,9 +129,9 @@ The following describes the repo branch management and the software versioning u
   The public API is the ["User API" (HTTP and WebSocket)](https://github.com/aeternity/protocol/blob/master/node/api/README.md).
   * The `info > version` field of the Swagger schema is meant to be equal to the package version.
   * The package version may (though not necessarily does, and in general does not) increase because of changes in any of the following items:
-    * Packaged operator utilities (e.g. `bin/epoch`, miner executables).
+    * Packaged operator utilities (e.g. `bin/aeternity` formerly `bin/epoch`, miner executables).
     * Format of persisted database.
-    * Schema (i.e. `epoch_config_schema.json`) and default values of user configuration.
+    * Schema (i.e. `aeternity_config_schema.json` formerly `epoch_config_schema.json`) and default values of user configuration.
     * Content and format of log files.
     * Consensus protocol.
     * Peer-to-peer network protocol.
