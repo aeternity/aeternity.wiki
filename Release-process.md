@@ -13,7 +13,7 @@ A release consists of:
   * Windows standalone package - automatically built by AppVeyor, but must be manually renamed and uploaded to Github
   * Description pointing to the release notes document. The release notes document [and the documents linked by it regarding the binary packages](https://github.com/aeternity/aeternity/blob/v2.1.0/rebar.config#L103-L109) are also included in the released binary package.
 * A core set of nodes, accessible from the Internet, running the released software (testnet) - [automatically deployed by CircleCI on tag](https://github.com/aeternity/aeternity/blob/v2.1.0/.circleci/config.yml#L701-L715) (needs manual approvals - [blue](https://github.com/aeternity/aeternity/blob/v2.1.0/.circleci/config.yml#L1009) and [green](https://github.com/aeternity/aeternity/blob/v2.1.0/.circleci/config.yml#L1019));
-* Docker image - [automatically built and uploaded to Docker Hub by CircleCI](https://github.com/aeternity/epoch/blob/2c33db1e2f061cae41f0658c59e72ae00949f82c/.circleci/config.yml#L559).
+* Docker image - [automatically built and uploaded to Docker Hub by CircleCI](https://github.com/aeternity/aeternity/blob/v2.1.0/.circleci/config.yml#L605-L606) ([needs manual approval](https://github.com/aeternity/aeternity/blob/v2.1.0/.circleci/config.yml#L1060)).
 
 Releases are sequential.
 The tag (e.g. "v0.11.0") is preferably taken from the `master` branch - the same where the ordinary development happens.
