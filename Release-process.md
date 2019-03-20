@@ -37,6 +37,8 @@ The following describes the steps of the release process in the normal case that
 
 * Create a Pivotal story of type “release” in the “current iteration”.
 
+### In the second half of the iteration
+
 * Assuming each iteration is two weeks, do not allow merging in the second week of each iteration any user-and-operator-level backward incompatible changes in the Aeternity node (e.g. database changes, HTTP or WebSocket user API removal / change, user configuration removal / change) for usage of the node as stable release (i.e. breakages allowed for usages that are related only to the next major protocol change).
 
 ### Shortly before tagging the release
