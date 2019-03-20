@@ -17,8 +17,8 @@ A release consists of:
 * The seed nodes of the mainnet, running the released software - [manually deployed](https://github.com/aeternity/infrastructure/tree/3848158f26560a60c0703e1ae363ca2b07ca1c91#deploy-to-mainnet).
 
 Releases are sequential.
-The tag (e.g. "v0.11.0") is preferably taken from the `master` branch - the same where the ordinary development happens.
-If a non-sequential release is needed, e.g. the last release had a bug requiring an urgent fix but unrelated changes already entered master, a branch from the tag can be created (e.g. "0.11.1") and a new tag (e.g. "v0.11.1") can be taken from there.
+The tag (e.g. "v2.0.0") is preferably taken from the `master` branch - the same where the ordinary development happens.
+If a non-sequential release is needed, e.g. the last release had a bug requiring an urgent fix but unrelated changes already entered master, a branch from the tag can be created (e.g. "2.0.1") and a new tag (e.g. "v2.0.1") can be taken from there.
 
 The release activity is also mapped on Pivotal Tracker for planning and management.
 As Pivotal’s workflow is sequential, releases need to be sequential in order for each release to be mapped meaningfully on Pivotal.
@@ -27,7 +27,7 @@ Fail fast.
 Nodes are deployed with 25% fail tolerance and the deploy stops if the threshold is reached.
 
 Blue/Green deployments.
-Node deploys are split in two phases - Blue and Green, both are protected by manual approves. The blue set of nodes is deployed first after manual approve, once the deployment completes the second (green) set of nodes could be approved for deploy. In case of failed deployments if it looks temporary (e.g. connectivity issues) the jobs could be restarted to retry, otherwise the issue must be fixed before a retry.
+Testnet node deploys are split in two phases - Blue and Green, both are protected by manual approves. The blue set of nodes is deployed first after manual approve, once the deployment completes the second (green) set of nodes could be approved for deploy. In case of failed deployments if it looks temporary (e.g. connectivity issues) the jobs could be restarted to retry, otherwise the issue must be fixed before a retry.
 
 ## Steps
 
