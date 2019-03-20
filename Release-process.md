@@ -130,6 +130,7 @@ The following describes the release process planned to be used after tag v1.0.0 
   * The `info > version` field of the Swagger schema is meant to be equal to the package version.
   * The package version may (though not necessarily does, and in general does not) increase because of changes in any of the following items:
     * Packaged operator utilities (e.g. `bin/epoch`, miner executables).
+    * Format of persisted database.
     * Schema (i.e. `epoch_config_schema.json`) and default values of user configuration.
     * Content and format of log files.
     * Consensus protocol.
