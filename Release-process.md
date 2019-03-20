@@ -49,7 +49,7 @@ The following describes the steps of the release process in the normal case that
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
 * (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged.
 * Ensure release notes document e.g. `RELEASE-NOTES-2.2.0.md` is up-to-date. It MUST be kept in sync during the development e.g. outline, focus, backwards incompatibilities, content;
-* (Optional) Ensure documents relating to the release notes are up-to-date e.g. [where file names are mentioned](https://github.com/aeternity/epoch/blob/a23db25d934491779ca5d1cf5a878c5aada2dd92/docs/installation.md#deploy-node);
+* (Optional) Ensure documents relating to the release notes are up-to-date e.g. [where file names are mentioned](https://github.com/aeternity/aeternity/blob/v2.1.0/docs/installation.md#deploy-node);
 * Propose **release pull request** e.g.:
   * Move release notes to the release notes file [from the `/docs/release-notes/next/PT-*.md` files](https://github.com/aeternity/epoch/pull/1552).
   * Ensure the dynamic release package version in file `VERSION` ([example](https://github.com/aeternity/epoch/blob/v0.4.1/VERSION)) is bumped;
