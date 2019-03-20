@@ -51,18 +51,18 @@ The following describes the steps of the release process in the normal case that
 * Ensure release notes document e.g. `RELEASE-NOTES-2.2.0.md` is up-to-date. It MUST be kept in sync during the development e.g. outline, focus, backwards incompatibilities, content;
 * (Optional) Ensure documents relating to the release notes are up-to-date e.g. [where file names are mentioned](https://github.com/aeternity/aeternity/blob/v2.1.0/docs/installation.md#deploy-node);
 * Propose **release pull request** e.g.:
-  * Move release notes to the release notes file [from the `/docs/release-notes/next/PT-*.md` files](https://github.com/aeternity/epoch/pull/1552).
-  * Ensure the dynamic release package version in file `VERSION` ([example](https://github.com/aeternity/epoch/blob/v0.4.1/VERSION)) is bumped;
-  * Ensure the API version in `swagger.yaml` (and `swagger.json` - see `make swagger`) is bumped to match the epoch version ([example](https://github.com/aeternity/epoch/commit/18bbde8be8bf014a719cbc1cabb8f83e32c8b64f));
+  * Move release notes to the release notes file [from the `/docs/release-notes/next/PT-*.md` files](https://github.com/aeternity/aeternity/pull/2256/files).
+  * Ensure the dynamic release package version in file `VERSION` is bumped;
+  * Ensure the API version in `swagger.yaml` (and `swagger.json` - see `make swagger`) is bumped to match the package version ([example](https://github.com/aeternity/aeternity/pull/2231/files));
   * Ensure any hardcoded package version numbers in release notes document `RELEASE-NOTES-*.md` are adapted - both version to-be-released and previous versions;
   * Review notes on backward compatibilty (e.g. consensus, persisted chain).
-  * Review [hardcoded package version number in Windows CI](https://github.com/aeternity/aeternity/blob/v1.4.0/ci/appveyor/package.cfg#L11).
+  * Review [hardcoded package version number in Windows CI](https://github.com/aeternity/aeternity/blob/v2.1.0/ci/appveyor/package.cfg#L11).
 * Test locally the user documentation (including the changes in the release pull request) using release binary as user would do:
-  * [Build release binary from source](https://github.com/aeternity/epoch/blob/v1.1.0/.circleci/config.yml#L117) - so to simulate preview of binary user would download from GitHub after tag;
+  * [Build release binary from source](https://github.com/aeternity/aeternity/blob/v2.1.0/.circleci/config.yml#L137) - so to simulate preview of binary user would download from GitHub after tag;
   * Follow release notes:
-    * [Install node](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#install-node);
-    * [Configure your node](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#setup-your-node);
-    * [Start your node and verify it works as expected](https://github.com/aeternity/epoch/blob/252ddceb41792e022094b813922ceca65d9af7e0/docs/release-notes/RELEASE-NOTES-0.15.0.md#setup-your-node).
+    * [Install node](https://github.com/aeternity/aeternity/blob/v2.1.0/docs/release-notes/RELEASE-NOTES-2.1.0.md#install-node);
+    * [Configure your node](https://github.com/aeternity/aeternity/blob/v2.1.0/docs/release-notes/RELEASE-NOTES-2.1.0.md#setup-your-node);
+    * [Start your node and verify it works as expected](https://github.com/aeternity/aeternity/blob/v2.1.0/docs/release-notes/RELEASE-NOTES-2.1.0.md#setup-your-node).
 * Ensure release pull request is reviewed and merged;
 * Ensure Swagger UI for [master Swagger schema](https://aeternity.github.io/api-docs/?config=https://raw.githubusercontent.com/aeternity/epoch/master/apps/aehttp/priv/swagger.json) displays no errors.
 * Communicate commit candidate for tagging to teams responsible for clients of API.
