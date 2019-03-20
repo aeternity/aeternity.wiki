@@ -78,7 +78,7 @@ The following describes the steps of the release process in the normal case that
 * Verify that Circle CI workflow for tag is [triggered](https://circleci.com/gh/aeternity/workflows/aeternity);
 * Verify that CI uploads Ubuntu binary package;
 * Verify that CI uploads macOS binary package;
-* Verify that Docker image with corresponding tag is [published](https://hub.docker.com/r/aeternity/epoch/tags/);
+* Verify that Docker image with corresponding tag is [published](https://hub.docker.com/r/aeternity/aeternity/tags/);
 * For Windows
   * Manually download the `.zip` file from the tagged build [from Appveyor](https://ci.appveyor.com/project/aeternity/aeternity/history). Select the version using OTP 20.3;
   * Rename the file to `aeternity-VERSION-windows-x86_64-experimental.zip`
