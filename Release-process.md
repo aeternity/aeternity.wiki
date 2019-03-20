@@ -74,7 +74,7 @@ The following describes the steps of the release process in the normal case that
   * Check that a couple of testnet nodes respond to the public API in a meaningful manner;
   * Check that the testnet seed nodes (also linked in release notes) respond to the public API in a meaningful manner.
 * Tag `aeternity/epoch` repo (e.g. `git tag v0.9.0` then `git push origin v0.9.0` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
-* Mark the [GitHub release](https://github.com/aeternity/epoch/releases) as pre-release (draft won't work);
+* Mark the [GitHub release](https://github.com/aeternity/aeternity/releases) as pre-release (draft won't work);
 * Verify that Circle CI workflow for tag is [triggered](https://circleci.com/gh/aeternity/workflows/aeternity);
 * Verify that CI uploads Ubuntu binary package;
 * Verify that CI uploads macOS binary package;
@@ -107,8 +107,8 @@ The following describes the steps of the release process in the normal case that
 ### Shortly after tagging the release
 
 * Publish GitHub release `aeternity/protocol` as latest release;
-* Amend GitHub release `aeternity/epoch` description to point to the release notes;
-* Publish GitHub release `aeternity/epoch` as latest release;
+* Ensure that GitHub release `aeternity/aeternity` description points to the release notes;
+* Publish GitHub release `aeternity/aeternity` as latest release;
 * Verify that the swagger.json was uploaded to https://github.com/aeternity/api-docs ;
 * Update Pivotal;
 * Notify management of completion of technical release.
