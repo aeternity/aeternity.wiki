@@ -126,7 +126,7 @@ The following describes the release process planned to be used after tag v1.0.0 
 ## Stable releases
 
 * The package versioning scheme follows [Semantic Versioning](https://semver.org).
-  The public API is the ["User API" (HTTP and WebSocket)](https://github.com/aeternity/protocol/blob/master/epoch/api/README.md).
+  The public API is the ["User API" (HTTP and WebSocket)](https://github.com/aeternity/protocol/blob/master/node/api/README.md).
   * The `info > version` field of the Swagger schema is meant to be equal to the package version.
   * The package version may (though not necessarily does, and in general does not) increase because of changes in any of the following items:
     * Packaged operator utilities (e.g. `bin/epoch`, miner executables).
