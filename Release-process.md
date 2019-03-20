@@ -119,11 +119,11 @@ The following describes the steps of the release process in the normal case that
 * Propose pull request with skeleton of release notes for next release ([example](https://github.com/aeternity/aeternity/pull/2231/files));
 * Announce to developers lift of code freeze from `master` branch.
 
-# Notes on release process
-
-The following describes the release process planned to be used after tag v1.0.0 (end Nov 2018).
+# Notes on repo branch management and versioning
 
 ## Stable releases
+
+The following describes the repo branch management and the software versioning used from tag v1.0.0 (end Nov 2018).
 
 * The package versioning scheme follows [Semantic Versioning](https://semver.org).
   The public API is the ["User API" (HTTP and WebSocket)](https://github.com/aeternity/protocol/blob/master/node/api/README.md).
@@ -140,8 +140,10 @@ The following describes the release process planned to be used after tag v1.0.0 
   The release at the end of each iteration is meant to be tagged off the `master` branch.
   The release at the end of an iteration may (exceptionally) be consensus breaking.
 * Hotfix releases (usually non-consensus breaking) that cannot be branched directly from the latest commit on `master`, because of unwanted commits in the `master` branch, are meant to be branched starting from the latest tag, then tagged, then merged back to `master` branch as soon as possible.
-* Users accessing the default GitHub branch will see branch `master`.
+* Users accessing the default GitHub branch see branch `master`.
 
 ## Developments for the next major protocol change
+
+The following describes the repo branch management used for the next major protocol change from tag v2.0.0 (end Feb 2019).
 
 * Developments for the next major protocol change are meant to be tracked in branch `master` i.e. the same branch of stable releases.
