@@ -68,12 +68,12 @@ The following describes the steps of the release process in the normal case that
 
 ### When actually tagging the release
 
-* Tag `aeternity/protocol` repo (e.g. - to-be-tagged at the time of writing - `git tag aeternity-node-v1.3.0` then `git push origin aeternity-node-v1.3.0` - assuming the remote `origin` tracks the `aeternity/protocol` repo);
+* Tag `aeternity/protocol` repo (e.g. - to-be-tagged at the time of writing - `git tag aeternity-node-v2.2.0` then `git push origin aeternity-node-v2.2.0` - assuming the remote `origin` tracks the `aeternity/protocol` repo);
 * Check links in release notes pointing to `aeternity/protocol` repo;
 * Perform basic health check on core testnet nodes (pre-tag) e.g.:
   * Check that a couple of testnet nodes respond to the public API in a meaningful manner;
   * Check that the testnet seed nodes (also linked in release notes) respond to the public API in a meaningful manner.
-* Tag `aeternity/epoch` repo (e.g. `git tag v0.9.0` then `git push origin v0.9.0` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
+* Tag `aeternity/aeternity` repo (e.g. `git tag v2.2.0` then `git push origin v2.2.0` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
 * Mark the [GitHub release](https://github.com/aeternity/aeternity/releases) as pre-release (draft won't work);
 * Verify that Circle CI workflow for tag is [triggered](https://circleci.com/gh/aeternity/workflows/aeternity);
 * Verify that CI uploads Ubuntu binary package;
