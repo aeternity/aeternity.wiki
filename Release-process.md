@@ -43,9 +43,7 @@ The following describes the steps of the release process in the normal case that
 
 * Announce to developers code freeze on `master` branch, i.e. no changes allowed in the `master` branch unless needed by the release;
 * Ensure needed pull requests are (reviewed and) merged;
-* Double check whether the persisted chain shall be discarded (e.g. for DB format change). If required:
-  * Bump in the deployment script the folder used by the core set of nodes ([example](https://github.com/aeternity/epoch/commit/6d0837dc287ffd2ec2d583fb4389d6052e2b38b7#diff-2ad1947fe9b869ffd23a6a86872e65e0R14));
-  * Keep track that the release notes have to mention not to reuse persisted chain produced by previous release.
+* Double check ability to start from persisted database. persisted chain shall be discarded (e.g. for DB format change). If required, review the [`deployment/DB_VERSION` file](https://github.com/aeternity/aeternity/blob/v2.1.0/deployment/DB_VERSION), the deployment scripts, the release notes.
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
 * (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged.
