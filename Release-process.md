@@ -5,7 +5,7 @@ The following describes the release process planned to be used for tag v2.2.0 (m
 ## Concepts
 
 A release consists of:
-* A tag of the `aeternity/aeternity` git repository ([example](https://github.com/aeternity/aeternity/tree/v1.2.0));
+* A tag of the `aeternity/aeternity` git repository ([example](https://github.com/aeternity/aeternity/tree/v2.1.0));
 * A tag of the `aeternity/protocol` git repository ([example (to-be-tagged at the time of writing)](https://github.com/aeternity/protocol/tree/aeternity-node-v1.3.0/));
 * A GitHub release associated to the `aeternity/aeternity` tag ([example](https://github.com/aeternity/aeternity/releases/tag/v1.2.0)), consisting of:
   * Ubuntu binary package - [automatically built and uploaded to GitHub by CircleCI on tag](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L404-L412) ([but needs manual approval](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L407)) using `GITHUB_API_TOKEN` configured in CircleCI environment variables;
