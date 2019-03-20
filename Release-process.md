@@ -42,7 +42,8 @@ The following describes the steps of the release process in the normal case that
 ### Shortly before tagging the release
 
 * Announce to developers code freeze on `master` branch, i.e. no changes allowed in the `master` branch unless needed by the release;
-* Ensure needed pull requests are (reviewed and) merged;
+* Ensure needed pull requests are (reviewed and) merged. This includes not only code but also documentation and deployment scripts.
+* Ensure that the deployment scripts for deployment of testnet by CI are up-to-date. ([These are in the `stable` (not `latest`) tag of the related Docker image](https://github.com/aeternity/aeternity/blob/971dc800b1abd9540e140d0474516afcf1b15fa8/.circleci/config.yml#L8).)
 * Double check ability to start from persisted database. Review the [`deployment/DB_VERSION` file](https://github.com/aeternity/aeternity/blob/v2.1.0/deployment/DB_VERSION), the deployment scripts, the release notes. They MUST be kept in sync during the development.
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
