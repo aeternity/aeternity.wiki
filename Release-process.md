@@ -35,16 +35,20 @@ The following describes the steps of the release process in the normal case that
 
 ### At the beginning of the iteration that is meant to produce the release
 
-* Create a Pivotal story of type “release” in the “current iteration”.
+* Ensure there is a Pivotal story of type “release” in the “current iteration”.
+* Propose pull request with skeleton of release notes ([example](https://github.com/aeternity/aeternity/pull/2231/files)).
 
-* Assuming each iteration is two weeks, do not allow merging in the second week of each iteration any user-and-operator-level backward incompatible changes in the Aeternity node (e.g. database changes, HTTP or WebSocket user API removal / change, user configuration removal / change) for usage of the node as stable release (i.e. breakages allowed for usages that are related only to the next major protocol change).
+### A couple of days before tagging the release
 
-### Shortly before tagging the release
-
-* Announce to developers code freeze on `master` branch, i.e. no changes allowed in the `master` branch unless needed by the release;
+* Clarify scope of release.
 * Ensure needed pull requests are (reviewed and) merged. This includes not only code but also documentation and deployment scripts.
+
+### 24 hours before tagging the release
+
+* Announce to developers code freeze on `master` branch, i.e. no changes allowed in the `master` branch unless strictly needed by the release;
 * Ensure that the deployment scripts for deployment of testnet by CI are up-to-date. ([These are in the `stable` (not `latest`) tag of the related Docker image](https://github.com/aeternity/aeternity/blob/971dc800b1abd9540e140d0474516afcf1b15fa8/.circleci/config.yml#L8).)
 * Double check ability to start from persisted database. Review the [`deployment/DB_VERSION` file](https://github.com/aeternity/aeternity/blob/v2.1.0/deployment/DB_VERSION), the deployment scripts, the release notes. They MUST be kept in sync during the development.
+* Double check no unintended backward incompatibilities in user API.
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
 * (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged.
@@ -65,7 +69,6 @@ The following describes the steps of the release process in the normal case that
     * [Start your node and verify it works as expected](https://github.com/aeternity/aeternity/blob/v2.1.0/docs/release-notes/RELEASE-NOTES-2.1.0.md#setup-your-node).
 * Ensure release pull request is reviewed and merged;
 * Ensure Swagger UI for [master Swagger schema](https://aeternity.github.io/api-docs/?config=https://raw.githubusercontent.com/aeternity/epoch/master/apps/aehttp/priv/swagger.json) displays no errors.
-* Communicate commit candidate for tagging to teams responsible for clients of API.
 
 ### When actually tagging the release
 
@@ -117,7 +120,6 @@ The following describes the steps of the release process in the normal case that
 ### Finally
 
 * Wait for a couple of hours before lifting code freeze on `master` branch, in order to ease tagging a new bug-fix release if needed;
-* Propose pull request with skeleton of release notes for next release ([example](https://github.com/aeternity/aeternity/pull/2231/files));
 * Announce to developers lift of code freeze from `master` branch.
 
 # Notes on repo branch management and versioning
@@ -126,9 +128,8 @@ The following describes the steps of the release process in the normal case that
 
 The following describes the repo branch management and the software versioning used from tag v1.0.0 (end Nov 2018).
 
-* The package versioning scheme follows [Semantic Versioning](https://semver.org) with the exceptions mentioned in the following.
+* The package versioning scheme follows [Semantic Versioning](https://semver.org).
   The public API is the ["User API" (HTTP and WebSocket)](https://github.com/aeternity/protocol/blob/master/node/api/README.md).
-  The exceptions to Semantic Versioning are: any minor version Y (`x.Y.z | x > 0`) can include backward incompatible changes in public API functionality if such changes consist of removal of functionality marked as deprecated in the previous major version X (`X.y.z | X > 0`).
   * The `info > version` field of the Swagger schema is meant to be equal to the package version.
   * The package version may (though not necessarily does, and in general does not) increase because of changes in any of the following items:
     * Packaged operator utilities (e.g. `bin/aeternity` formerly `bin/epoch`, miner executables).
