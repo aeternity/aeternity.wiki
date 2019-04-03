@@ -31,3 +31,4 @@ The levels and test ideas are further explained in the following parts:
 
 * [Release Process](Release-process)
 * [Meeting Notes (Blockchain Dev)](meeting-notes)
+* [Custom Rebar3](Custom-Rebar3)
