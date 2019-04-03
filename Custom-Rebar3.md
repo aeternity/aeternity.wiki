@@ -18,5 +18,4 @@ none currently
 
 # Open Upstream PRs (relx)
 
-- https://github.com/erlware/relx/pull/695
 - https://github.com/erlware/relx/pull/690
