@@ -48,10 +48,8 @@ The following describes the steps of the release process in the normal case that
 * Announce to developers code freeze on `master` branch, i.e. no changes allowed in the `master` branch unless strictly needed by the release;
 * Ensure that the deployment scripts for deployment of testnet by CI are up-to-date. ([These are in the `stable` (not `latest`) tag of the related Docker image](https://github.com/aeternity/aeternity/blob/971dc800b1abd9540e140d0474516afcf1b15fa8/.circleci/config.yml#L8).)
 * Double check ability to start from persisted database. Review the [`deployment/DB_VERSION` file](https://github.com/aeternity/aeternity/blob/v2.1.0/deployment/DB_VERSION), the deployment scripts, the release notes. They MUST be kept in sync during the development.
+* Ensure Swagger UI for [master Swagger schema](https://aeternity.github.io/api-docs/?config=https://raw.githubusercontent.com/aeternity/epoch/master/apps/aehttp/priv/swagger.json) displays no errors.
 * Double check no unintended backward incompatibilities in user API.
-* Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
-* (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
-* (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged.
 * Ensure release notes document e.g. `RELEASE-NOTES-2.2.0.md` is up-to-date. It MUST be kept in sync during the development e.g. outline, focus, backwards incompatibilities, content;
 * (Optional) Ensure documents relating to the release notes are up-to-date e.g. [where file names are mentioned](https://github.com/aeternity/aeternity/blob/v2.1.0/docs/installation.md#deploy-node);
 * Propose **release pull request** e.g.:
@@ -68,7 +66,9 @@ The following describes the steps of the release process in the normal case that
     * [Configure your node](https://github.com/aeternity/aeternity/blob/v2.1.0/docs/release-notes/RELEASE-NOTES-2.1.0.md#setup-your-node);
     * [Start your node and verify it works as expected](https://github.com/aeternity/aeternity/blob/v2.1.0/docs/release-notes/RELEASE-NOTES-2.1.0.md#setup-your-node).
 * Ensure release pull request is reviewed and merged;
-* Ensure Swagger UI for [master Swagger schema](https://aeternity.github.io/api-docs/?config=https://raw.githubusercontent.com/aeternity/epoch/master/apps/aehttp/priv/swagger.json) displays no errors.
+* Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
+* (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
+* (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged.
 
 ### When actually tagging the release
 
