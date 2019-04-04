@@ -80,13 +80,13 @@ The following describes the steps of the release process in the normal case that
 * Tag `aeternity/aeternity` repo (e.g. `git tag v2.2.0` then `git push origin v2.2.0` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
 * Mark the [GitHub release](https://github.com/aeternity/aeternity/releases) as pre-release (draft won't work);
 * Verify that Circle CI workflow for tag is [triggered](https://circleci.com/gh/aeternity/workflows/aeternity);
-* Verify that CI uploads Ubuntu binary package;
-* Verify that CI uploads macOS binary package;
-* Verify that Docker image with corresponding tag is [published](https://hub.docker.com/r/aeternity/aeternity/tags/);
 * For Windows
   * Manually download the `.zip` file from the tagged build [from Appveyor](https://ci.appveyor.com/project/aeternity/aeternity/history). Select the version using OTP 20.3;
   * Rename the file to `aeternity-VERSION-windows-x86_64-experimental.zip`
   * Upload the file to the Github release
+* Verify that CI uploads Ubuntu binary package;
+* Verify that CI uploads macOS binary package;
+* Verify that Docker image with corresponding tag is [published](https://hub.docker.com/r/aeternity/aeternity/tags/);
 * Verify that CI deploys just released software on core testnet nodes;
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (post-tag);
 * Test on a supported version of Ubuntu:
