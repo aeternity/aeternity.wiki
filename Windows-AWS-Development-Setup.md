@@ -75,6 +75,6 @@ chain:
 
 This will ensure that the data is persisted in a separate directory, which can be re-used for later tests and new releases.
 
-3. Start the node and follow the sync progress
+3. Start the node by double-clicking the file `aeternity.exe` in the `RELEASE_DIR` and follow the sync progress
 4. Open a `Git Bash` window
 5. Call the API and inspect the output: `curl http://127.0.0.1:3013/v2/blocks/top`
