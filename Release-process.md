@@ -66,6 +66,7 @@ The following describes the steps of the release process in the normal case that
     * [Configure your node](https://github.com/aeternity/aeternity/blob/v2.1.0/docs/release-notes/RELEASE-NOTES-2.1.0.md#setup-your-node);
     * [Start your node and verify it works as expected](https://github.com/aeternity/aeternity/blob/v2.1.0/docs/release-notes/RELEASE-NOTES-2.1.0.md#setup-your-node).
 * Ensure release pull request is reviewed and merged;
+* Ensure that the quick install instructions - especially the tag of the installer - are the same across the docs e.g. [in `installation.md`](https://github.com/aeternity/aeternity/blob/v2.5.0/docs/installation.md#quick-install) and [in `README.md`](https://github.com/aeternity/aeternity/blob/v2.5.0/README.md#quick-start).
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
 
