@@ -68,7 +68,6 @@ The following describes the steps of the release process in the normal case that
 * Ensure release pull request is reviewed and merged;
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (pre-tag);
 * (Optional) Verify on at least one of the core testnet nodes that the folder of the persisted chain is the expected one;
-* (Optional) Perform health check on non-testnet environment running version of the software to-be-tagged.
 
 ### When actually tagging the release
 
