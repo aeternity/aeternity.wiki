@@ -85,9 +85,10 @@ The following describes the steps of the release process in the normal case that
   * Rename the file to `aeternity-VERSION-windows-x86_64-experimental.zip`
   * Upload the file to the Github release
   * (After [CI prints checksum of file](https://www.pivotaltracker.com/story/show/165595075), re-download the file from GitHub release and verify its checksum.)
+* Unhold `hodl_artefact_upload` in Circle CI workflow.
 * Verify that CI uploads Ubuntu binary package;
 * Verify that CI uploads macOS binary package;
-* Verify that Docker image with corresponding tag is [published](https://hub.docker.com/r/aeternity/aeternity/tags/);
+* Verify that CI [publishes](https://hub.docker.com/r/aeternity/aeternity/tags/) Docker image with corresponding tag.
 * Verify that CI deploys just released software on core testnet nodes;
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (post-tag);
 * Test on a supported version of Ubuntu:
