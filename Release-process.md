@@ -91,8 +91,8 @@ The following describes the steps of the release process in the normal case that
 * Verify that CI [publishes](https://hub.docker.com/r/aeternity/aeternity/tags/) Docker image with corresponding tag.
 * Unhold blue testnet `hodl_blue` in Circle CI workflow.
 * Verify that CI deploys just released software on core testnet nodes;
-* Unhold green testnet `hodl_green` in Circle CI workflow.
 * Verify on at least one of the core testnet nodes that the version of the software running is the expected one (post-tag);
+* Unhold green testnet `hodl_green` in Circle CI workflow.
 * Test on a supported version of Ubuntu:
   * Installation using just tagged `install.sh` **following the just tagged installation user documentation**.
   * Inspection of node top via user HTTP API.
