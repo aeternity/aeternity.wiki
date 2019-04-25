@@ -84,6 +84,7 @@ The following describes the steps of the release process in the normal case that
   * Manually download the `.zip` file from the tagged build [from Appveyor](https://ci.appveyor.com/project/aeternity/aeternity/history). Select the version using OTP 20.3;
   * Rename the file to `aeternity-VERSION-windows-x86_64-experimental.zip`
   * Upload the file to the Github release
+  * (After [CI prints checksum of file](https://www.pivotaltracker.com/story/show/165595075), re-download the file from GitHub release and verify its checksum.)
 * Verify that CI uploads Ubuntu binary package;
 * Verify that CI uploads macOS binary package;
 * Verify that Docker image with corresponding tag is [published](https://hub.docker.com/r/aeternity/aeternity/tags/);
