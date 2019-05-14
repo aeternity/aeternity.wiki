@@ -11,6 +11,8 @@ It may apply to version v1.3.0 or greater accommodating for deviations.
 
 (*Note:* the name of the log files changed in v2.0.0-rc.1)
 
+(*Note:* the name of the operational script `bin/epoch` changed to `bin/aeternity` v1.3.0)
+
 The following assumes that the node is deployed in directory `/tmp/node`.
 
 ### Diagnosis
