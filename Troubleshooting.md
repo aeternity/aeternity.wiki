@@ -288,11 +288,11 @@ State channel FSM does not yet support generalized accounts. When either one of 
 ```
 
 Note that this is an example message and a different message could contain a `channel_id`. Also the `message` could be:
-* `not_create_tx` when trying to sign a channel create transaction by an upgared account
-* `not_deposit_tx` when trying to sign a deposit transaction by an upgared account
-* `not_withdraw_tx` when trying to sign a withdrawal transaction by an upgared account
-* `not_offchain_tx` when trying to sign an off-chain transaction by an upgared account
-* `not_close_mutual_tx` when trying to sign a mutual closing transaction by an upgared account
+* `not_create_tx` when trying to sign a channel create transaction by an upgraded account
+* `not_deposit_tx` when trying to sign a deposit transaction by an upgraded account
+* `not_withdraw_tx` when trying to sign a withdrawal transaction by an upgraded account
+* `not_offchain_tx` when trying to sign an off-chain transaction by an upgraded account
+* `not_close_mutual_tx` when trying to sign a mutual closing transaction by an upgraded account
 
 
 ### Resolution
