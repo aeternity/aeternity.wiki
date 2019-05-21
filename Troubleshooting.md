@@ -271,7 +271,7 @@ This section is applicable to v3.0.0
 
 ### Diagnosis
 
-State channel FSM does not yet support generalized accounts. When either one or the two participants of a state channel have upgared their accounts to be using generalized accounts, their sign on-chain transactions attempts fail:
+State channel FSM does not yet support generalized accounts. When either one of the two participants of a state channel have upgraded their accounts to be using generalized accounts, their sign on-chain transactions attempts fail:
 
 ```
 {  
