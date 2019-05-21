@@ -260,4 +260,41 @@ Install newer cuda drivers
 OR
 
 Locally compile aecuckoo miner
- 
+
+
+
+
+
+## Node rejecting State Channel sign messages
+
+This section is applicable to v3.0.0
+
+### Diagnosis
+
+State channel FSM does not yet support generalized accounts. When either one or the two participants of a state channel have upgared their accounts to be using generalized accounts, their sign on-chain transactions attempts fail:
+
+```
+{  
+   "jsonrpc":"2.0",
+   "method":"channels.error",
+   "params":{  
+      "channel_id":null,
+      "data":{  
+         "message":"not_create_tx"
+      }
+   },
+   "version":1
+}
+```
+
+Note that this is an example message and a different message could contain a `channel_id`. Also the `message` could be:
+* `not_create_tx` when trying to sign a channel create transaction by an upgared account
+* `not_deposit_tx` when trying to sign a deposit transaction by an upgared account
+* `not_withdraw_tx` when trying to sign a withdrawal transaction by an upgared account
+* `not_offchain_tx` when trying to sign an off-chain transaction by an upgared account
+* `not_close_mutual_tx` when trying to sign a mutual closing transaction by an upgared account
+
+
+### Resolution
+
+On-chain protocol support is already present but support for GAs in FSM will be added in v 3.1.0. Until then participants can still use then new authentication methods but outside of the scope of the FSM.
