@@ -302,7 +302,7 @@ This section is applicable to v3.0.0
 
 ### Diagnosis
 
-State channel FSM does not yet support generalized accounts. When either one of the two participants of a state channel have upgraded their accounts to be using generalized accounts, the node will reject incomming WebSocket open requests. This is to protect users from using the not yet supported feature.
+State channel FSM does not yet support generalized accounts. When either one of the two participants of a state channel have upgraded their accounts to be using generalized accounts, the node will reject incoming WebSocket open requests. This is to protect users from using the not yet supported feature.
 
 ### Resolution
 
