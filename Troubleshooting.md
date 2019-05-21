@@ -262,9 +262,6 @@ OR
 Locally compile aecuckoo miner
 
 
-
-
-
 ## Node rejecting State Channel sign messages
 
 This section is applicable to v3.0.0
@@ -298,3 +295,15 @@ Note that this is an example message and a different message could contain a `ch
 ### Resolution
 
 On-chain protocol support is already present but support for GAs in FSM will be added in v 3.1.0. Until then participants can still use then new authentication methods but outside of the scope of the FSM.
+
+
+## Node rejecting State Channel WebSocket connections
+This section is applicable to v3.0.0
+
+### Diagnosis
+
+State channel FSM does not yet support generalized accounts. When either one of the two participants of a state channel have upgraded their accounts to be using generalized accounts, the node will reject incomming WebSocket open requests. This is to protect users from using the not yet supported feature.
+
+### Resolution
+
+Do not use state channels' WebSocket API and FSM with generalized accounts. Support there will be provided in v 3.1.0
