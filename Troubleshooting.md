@@ -172,17 +172,17 @@ You must start the node with a clean DB directory. This can be achieved by:
 
 ## Node does not sync with other nodes
 
-This section is applicable to [v 0.11](https://github.com/aeternity/epoch/releases).
+This section is applicable to [all versions](https://github.com/aeternity/epoch/releases).
 
 ### Diagnosis
 
-The node sticks at a different top height than the rest of the net and seems not to synchronize again.
+The node gets stuck at a different top height (most commonly close to the top of the chain) than the rest of the network and fail to synchronize.
 
-This is a symptom of bug: when synchronizing longer chains worker processes sometimes gets stuck (for a couple of different reasons) and sync progress is slowed down or even halted completely.
+In rare cases the node will end up in a steady state where it thinks it is fully synchronized, but it is not. Normally it will get out of this state by ping:ing another node but depending on network topology and timing this might fail.
 
 ### Resolution
 
-You must restart the node.
+Restarting the node will re-start the synchronization.
 
 ## Testing
 
