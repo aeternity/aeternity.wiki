@@ -5,7 +5,7 @@ For each application there might be some integration tests provided that focus o
 Integration tests are executed by common test and are therefore stored in files named `*_SUITE.erl`. Running all integration tests is done by
 
 ```
-make ct
+make ct-latest
 ```
 
 Since the complete collection of integration tests is run at each pull request of new software, the tests have to be able to run in a reasonably short time interval (aim for running the complete suite to completion in 15 minutes or less).
@@ -17,9 +17,9 @@ The API used in these tests are Erlang functions, typically the API of gen serve
 To run a specific suite, group or test case, you can use the environment variables `SUITE`, `GROUP` and `TEST`. Examples:
 
 ```shell
-$ make ct SUITE=apps/aecore/test/aecore_sync
-$ make ct SUITE=apps/aehttp/test/aehttp_integration GROUP=external_endpoints
-$ make ct SUITE=apps/aehttp/test/aehttp_integration GROUP=external_endpoints TEST=get_transaction
+$ make ct-latest SUITE=apps/aecore/test/aecore_sync
+$ make ct-latest SUITE=apps/aehttp/test/aehttp_integration GROUP=external_endpoints
+$ make ct-latest SUITE=apps/aehttp/test/aehttp_integration GROUP=external_endpoints TEST=get_transaction
 ```
 
 The environment variables can be combined to narrow the scope of which tests to run, however `SUITE` must always be used when `GROUP` and/or `TEST` is used. The prefix `_SUITE` is automatically added to the specified suite name. Note that we need to specify the full path to the suite, as the code is divided into apps in subfolders.
