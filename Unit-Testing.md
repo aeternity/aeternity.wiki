@@ -13,13 +13,13 @@ We place our unit tests in a directory called `test`, for example, unit tests fo
 
 Running all unit tests in the project can be done by
 ```
-make eunit
+make eunit-latest
 ```
 It will automatically search in all `apps/*/test` directories after files named `*_tests.erl` which are considered containing Eunit tests. Note that it is important to name the unit tests with the same name as the Erlang module in order to have the tool chain recognize them. Thus an Erlang module called M.erl in `apps/*/src/` shall have a module called M_tests.erl in `apps/*/test/`.
 
 Unit tests can be run per tests file, for example
 ```
-make eunit TEST=aec_peers
+make eunit-latest TEST=aec_peers
 ```
 will run the unit tests in [`apps/aecore/test/aec_peers_tests.erl`](../tree/master/apps/aecore/test/aec_peers_tests.erl).
 
