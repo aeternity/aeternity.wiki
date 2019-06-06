@@ -8,8 +8,8 @@ A release consists of:
 * A tag of the `aeternity/aeternity` git repository ([example](https://github.com/aeternity/aeternity/tree/v2.1.0)).
 * A tag of the `aeternity/protocol` git repository ([example](https://github.com/aeternity/protocol/tree/aeternity-node-v2.1.0)).
 * A GitHub release associated to the `aeternity/aeternity` tag ([example](https://github.com/aeternity/aeternity/releases/tag/v2.1.0), consisting of:
-  * Ubuntu binary package - [automatically built and uploaded to GitHub by CircleCI on tag](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L404-L412) ([but needs manual approval](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L407)) using `GITHUB_API_TOKEN` configured in CircleCI environment variables.
-  * macOS binary package - automatically built and [uploaded to GitHub by CircleCI on tag](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L414-L422) ([but needs manual approval](https://github.com/aeternity/epoch/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L417)) as well.
+  * Ubuntu binary package - [automatically built and uploaded to GitHub by CircleCI on tag](https://github.com/aeternity/aeternity/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L404-L412) ([but needs manual approval](https://github.com/aeternity/aeternity/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L407)) using `GITHUB_API_TOKEN` configured in CircleCI environment variables.
+  * macOS binary package - automatically built and [uploaded to GitHub by CircleCI on tag](https://github.com/aeternity/aeternity/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L414-L422) ([but needs manual approval](https://github.com/aeternity/aeternity/blob/c945faa5cf11e24ed14d1043ffb42eca3c7e49f6/.circleci/config.yml#L417)) as well.
   * Windows standalone package - automatically built by AppVeyor, but must be manually renamed and uploaded to Github.
   * Description pointing to the release notes document. The release notes document [and the documents linked by it regarding the binary packages](https://github.com/aeternity/aeternity/blob/v2.1.0/rebar.config#L103-L109) are also included in the released binary package.
 * Docker image - [automatically built and uploaded to Docker Hub by CircleCI](https://github.com/aeternity/aeternity/blob/v2.1.0/.circleci/config.yml#L605-L606) ([needs manual approval](https://github.com/aeternity/aeternity/blob/v2.1.0/.circleci/config.yml#L1060)).
@@ -48,7 +48,7 @@ The following describes the steps of the release process in the normal case that
 * Announce to developers code freeze on `master` branch, i.e. no changes allowed in the `master` branch unless strictly needed by the release;
 * Ensure that the deployment scripts for deployment of testnet by CI are up-to-date. ([These are in the `stable` (not `latest`) tag of the related Docker image](https://github.com/aeternity/aeternity/blob/971dc800b1abd9540e140d0474516afcf1b15fa8/.circleci/config.yml#L8).)
 * Double check ability to start from persisted database. Review the [`deployment/DB_VERSION` file](https://github.com/aeternity/aeternity/blob/v2.1.0/deployment/DB_VERSION), the deployment scripts, the release notes. They MUST be kept in sync during the development.
-* Ensure Swagger UI for [master Swagger schema](https://aeternity.github.io/api-docs/?config=https://raw.githubusercontent.com/aeternity/epoch/master/apps/aehttp/priv/swagger.json) displays no errors.
+* Ensure Swagger UI for [master Swagger schema](https://aeternity.github.io/api-docs/?config=https://raw.githubusercontent.com/aeternity/aeternity/master/apps/aehttp/priv/swagger.json) displays no errors.
 * Double check no unintended backward incompatibilities in user API.
 * Ensure release notes document e.g. `RELEASE-NOTES-2.2.0.md` is up-to-date. It MUST be kept in sync during the development e.g. outline, focus, backwards incompatibilities, content;
 * (Optional) Ensure documents relating to the release notes are up-to-date e.g. [where file names are mentioned](https://github.com/aeternity/aeternity/blob/v2.1.0/docs/installation.md#deploy-node);
@@ -77,7 +77,7 @@ The following describes the steps of the release process in the normal case that
 * Perform basic health check on core testnet nodes (pre-tag) e.g.:
   * Check that a couple of testnet nodes respond to the public API in a meaningful manner;
   * Check that the testnet seed nodes (also linked in release notes) respond to the public API in a meaningful manner.
-* Tag `aeternity/aeternity` repo (e.g. `git tag v2.2.0` then `git push origin v2.2.0` - assuming the remote `origin` tracks the `aeternity/epoch` repo);
+* Tag `aeternity/aeternity` repo (e.g. `git tag v2.2.0` then `git push origin v2.2.0` - assuming the remote `origin` tracks the `aeternity/aeternity` repo);
 * Mark the [GitHub release](https://github.com/aeternity/aeternity/releases) as pre-release (draft won't work);
 * Verify that Circle CI workflow for tag is [triggered](https://circleci.com/gh/aeternity/workflows/aeternity);
 * For Windows
