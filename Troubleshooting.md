@@ -2,7 +2,7 @@
 
 This page describes how to identify and address common issues running the Aeternity node.
 
-Sections at the bottom of the page deal with common issues in [running development tests](#testing).
+Sections at the bottom of the page deal with common issues in [building the node](#building) or [running development tests](#testing).
 
 ## Node failing mining attempts
 
@@ -275,6 +275,46 @@ State channel FSM does not yet support generalized accounts. When either one of 
 ### Resolution
 
 Do not use state channels' WebSocket API and FSM with generalized accounts. Support there will be provided in v 3.2.0
+
+## Building
+
+### Cannot build the node with build dependencies in non-default path
+
+This section is applicable to versions `v3.*` for (advanced) users building the node and having installed the [`libsodium`](https://github.com/aeternity/aeternity/blob/v3.1.0/docs/build.md#macos) build dependency in a non-default path.
+Such users export the enviroment variables `CFLAGS`/`LDFLAGS` before attempting to build the node e.g. like:
+```
+export CFLAGS="-I $(brew --prefix libsodium)/include"
+export LDFLAGS="-L$(brew --prefix libsodium)/lib" # No space - [ref](https://gcc.gnu.org/onlinedocs/gcc/Directory-Options.html#Directory-Options).
+```
+
+#### Diagnosis
+
+From a clean clone of the repo of the node, you ran `make prod-build` and you got an output like:
+```
+...
+===> Compiling rocksdb
+...
+checking whether we are cross compiling... configure: error: in `/Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/deps/snappy':
+configure: error: cannot run C compiled programs.
+If you meant to cross compile, use `--host'.
+See `config.log' for more details
+make[2]: *** [/Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/deps/snappy/.libs/libsnappy.a] Error 1
+make[2]: *** Waiting for unfinished jobs....
+...
+make[1]: [deps] Error 2 (ignored)
+...
+cc /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/refobjects.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/erocksdb_iter.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/erocksdb.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/erocksdb_db.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/erlang_merge.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/batch.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/erocksdb_snapshot.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/util.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/transactions.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/cache.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/rate_limiter.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/bitset_merge_operator.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/backup.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/erocksdb_column_family.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/counter_merge_operator.o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/c_src/env.o -L /Users/ae/dev/kerl/installations/OTP-20.3.8.20/lib/erl_interface-3.10.2.1/lib -lerl_interface -lei -lstdc++ /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/deps/rocksdb/librocksdb.a /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/deps/snappy/.libs/libsnappy.a /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/deps/lz4/lib/liblz4.a -L/Users/ae/homebrew/opt/libsodium/lib -shared  -o /Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/priv/rocksdb.so
+clang: error: no such file or directory: '/Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/deps/rocksdb/librocksdb.a'
+clang: error: no such file or directory: '/Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/deps/snappy/.libs/libsnappy.a'
+make[1]: *** [/Users/ae/dev/ae/aeternity/_build/default/lib/rocksdb/priv/rocksdb.so] Error 1
+===> Hook for compile failed!
+
+make: *** [internal-compile-deps] Error 1
+```
+
+#### Resolution
+
+Unset `CFLAGS` and `LDFLAGS` and run `make prod-build` so that `_build/default/lib/rocksdb` gets built, then set again `CFLAGS` and `LDFLAGS` and run again `make prod-build` if build not complete yet (e.g. for compilation error on `enacl` for `'sodium.h' file not found`).
 
 ## Testing
 
