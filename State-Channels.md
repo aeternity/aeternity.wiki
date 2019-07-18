@@ -2,7 +2,7 @@
 
 The design can be found in the [protocol repository][protocol_repo].
 
-[protocol_repo]: https://github.com/aeternity/protocol/tree/master/channels)
+[protocol_repo]: https://github.com/aeternity/protocol/tree/master/channels
 
 # Implementation
 
