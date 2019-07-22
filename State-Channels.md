@@ -14,9 +14,15 @@ NOTE: These notes concern the `Erlang` implementation of state channel which is 
 
 [aesc_fsm.erl][aesc_fsm] implements the following logic:
 
-TODO
-
 [aesc_fsm]: https://github.com/aeternity/aeternity/blob/master/apps/aechannel/src/aesc_fsm.erl
+
+### Responder
+
+![](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/aeternity/aeternity/PT-166471712-uml-docs/docs/state-channels/fsm_responder.puml)
+
+### Initiator
+
+![](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/aeternity/aeternity/PT-166471712-uml-docs/docs/state-channels/fsm_initiator.puml)
 
 # Reading Material
 
