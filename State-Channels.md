@@ -18,11 +18,11 @@ NOTE: These notes concern the `Erlang` implementation of state channel which is 
 
 ### Responder
 
-![](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/aeternity/aeternity/PT-166471712-uml-docs/docs/state-channels/fsm_responder.puml)
+![](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/aeternity/aeternity/master/docs/state-channels/fsm_responder.puml)
 
 ### Initiator
 
-![](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/aeternity/aeternity/PT-166471712-uml-docs/docs/state-channels/fsm_initiator.puml)
+![](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/aeternity/aeternity/master/docs/state-channels/fsm_initiator.puml)
 
 # Reading Material
 
