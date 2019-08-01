@@ -20,6 +20,11 @@ Testing
 * [Acceptance Testing](/aeternity/aeternity/wiki/User-Acceptance-Testing)
 * [Test Tips](/aeternity/aeternity/wiki/Test-tips)
 
+Usage
+* [Installation](/aeternity/aeternity/blob/master/docs/installation.md)
+* [Configuration](/aeternity/aeternity/blob/master/docs/configuration.md)
+* [Operation](/aeternity/aeternity/blob/master/docs/operation.md)
+
 Other
 * [Dev Meeting Notes](/aeternity/aeternity/wiki/meeting-notes)
 * [Blockchain Education](/aeternity/aeternity/wiki/blockchain-education)
