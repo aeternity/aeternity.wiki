@@ -18,7 +18,7 @@ NOTE: These notes concern the `Erlang` implementation of state channel which is 
 
 [**Download Image**](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/aeternity/aeternity/master/docs/state-channels/fsm.puml&fmt=svg)
 
-**NOTE:** If you believe the image is outdated you might have to purge the Github cache by running `curl -X PURGE https://camo.githubusercontent.com/TODO`
+**NOTE:** If you believe the image is outdated you might have to purge the Github cache by running `curl -X PURGE https://camo.githubusercontent.com/SOMELONGID`. You can get the link by right-clicking the preview image and copying the image address.
 
 [aesc_fsm]: https://github.com/aeternity/aeternity/blob/master/apps/aechannel/src/aesc_fsm.erl
 
