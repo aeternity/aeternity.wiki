@@ -14,15 +14,13 @@ NOTE: These notes concern the `Erlang` implementation of state channel which is 
 
 [aesc_fsm.erl][aesc_fsm] implements the following logic:
 
+![](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/aeternity/aeternity/master/docs/state-channels/fsm.puml)
+
+[**Download Image**](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/aeternity/aeternity/master/docs/state-channels/fsm.puml)
+
+**NOTE:** If you believe the image is outdated you might have to purge the Github cache by running `curl -X PURGE https://camo.githubusercontent.com/TODO`
+
 [aesc_fsm]: https://github.com/aeternity/aeternity/blob/master/apps/aechannel/src/aesc_fsm.erl
-
-### Responder
-
-![](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/aeternity/aeternity/master/docs/state-channels/fsm_responder.puml)
-
-### Initiator
-
-![](http://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/aeternity/aeternity/master/docs/state-channels/fsm_initiator.puml)
 
 # Reading Material
 
