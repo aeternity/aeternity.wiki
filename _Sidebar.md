@@ -9,6 +9,7 @@ Tech
 Development
 * [Continuous Integration](/aeternity/aeternity/wiki/Continuous-Integration)
 * [Custom Rebar3](/aeternity/aeternity/wiki/Custom-Rebar3)
+* [Release Process](/aeternity/aeternity/wiki/Release-process)
 
 Other
 * [Dev Meeting Notes](/aeternity/aeternity/wiki/meeting-notes)
