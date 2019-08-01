@@ -24,6 +24,7 @@ Usage
 * [Installation](/aeternity/aeternity/blob/master/docs/installation.md)
 * [Configuration](/aeternity/aeternity/blob/master/docs/configuration.md)
 * [Operation](/aeternity/aeternity/blob/master/docs/operation.md)
+* [Troubleshooting](/aeternity/aeternity/wiki/Troubleshooting)
 
 Other
 * [Dev Meeting Notes](/aeternity/aeternity/wiki/meeting-notes)
