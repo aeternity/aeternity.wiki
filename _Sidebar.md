@@ -4,6 +4,7 @@
 [Home](/aeternity/aeternity/wiki)
 
 Tech
+* [Protocol Design](https://github.com/aeternity/protocol)
 * [State Channels](/aeternity/aeternity/wiki/State-Channels)
 
 Development
