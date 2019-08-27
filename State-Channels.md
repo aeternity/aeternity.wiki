@@ -22,6 +22,12 @@ NOTE: These notes concern the `Erlang` implementation of state channel which is 
 
 [aesc_fsm]: https://github.com/aeternity/aeternity/blob/master/apps/aechannel/src/aesc_fsm.erl
 
+# Progress Reports
+
+[Late August 2019](https://forum.aeternity.com/t/state-channels-bi-weekly-development-update-late-august-2019/4445)
+
+[Early August 2019](https://forum.aeternity.com/t/state-channels-bi-weekly-development-update-early-august-2019/4280)
+
 # Reading Material
 
 [Miller, Andrew, et al. "Sprites and State Channels: Payment Networks that Go Faster than Lightning."](https://arxiv.org/abs/1702.05812v2)
