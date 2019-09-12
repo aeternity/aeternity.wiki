@@ -24,9 +24,7 @@ NOTE: These notes concern the `Erlang` implementation of state channel which is 
 
 # Progress Reports
 
-[Late August 2019](https://forum.aeternity.com/t/state-channels-bi-weekly-development-update-late-august-2019/4445)
-
-[Early August 2019](https://forum.aeternity.com/t/state-channels-bi-weekly-development-update-early-august-2019/4280)
+[List of Progress Reports](https://forum.aeternity.com/search?q=State%20Channels%20bi-weekly%20development%20update%20%23development%3Astate-channels%20in%3Atitle%20order%3Alatest)
 
 # Reading Material
 
