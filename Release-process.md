@@ -102,7 +102,6 @@ The following describes the steps of the release process in the normal case that
 * (If not pre-release.) Deploy mainnet.
 * (If not pre-release.) Check that mainnet nodes are in sync.
 * (If not pre-release.) Unhold `hodl_latest` in Circle CI workflow.
-* (If not pre-release.) Verify that CI [publishes](https://hub.docker.com/r/aeternity/aeternity/tags/) Docker image `latest` equal to the already pushed one for the tag.
 * (If not pre-release.) Test on a supported version of macOS or Ubuntu:
   * Quick installation **using the instructions in the just tagged `installation.md`** ([example](https://github.com/aeternity/aeternity/blob/v2.5.0/docs/installation.md#quick-install)).
   * Inspection of node top via user HTTP API.
