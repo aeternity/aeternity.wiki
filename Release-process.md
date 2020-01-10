@@ -80,14 +80,10 @@ The following describes the steps of the release process in the normal case that
 * Tag `aeternity/aeternity` repo (e.g. `git tag v2.2.0` then `git push origin v2.2.0` - assuming the remote `origin` tracks the `aeternity/aeternity` repo);
 * Mark the [GitHub release](https://github.com/aeternity/aeternity/releases) as pre-release (draft won't work);
 * Verify that Circle CI workflow for tag is [triggered](https://circleci.com/gh/aeternity/workflows/aeternity);
-* For Windows
-  * Manually download the `.zip` file from the tagged build [from Appveyor](https://ci.appveyor.com/project/aeternity/aeternity/history). Select the version using OTP 20.3;
-  * Rename the file to `aeternity-VERSION-windows-x86_64-experimental.zip`
-  * Upload the file to the Github release
-  * (After [CI prints checksum of file](https://www.pivotaltracker.com/story/show/165595075), re-download the file from GitHub release and verify its checksum.)
 * Unhold `hodl_artefact_upload` in Circle CI workflow.
 * Verify that CI uploads Ubuntu binary package;
 * Verify that CI uploads macOS binary package;
+* Verify that CI uploads Windows binary package;
 * Verify that CI [publishes](https://hub.docker.com/r/aeternity/aeternity/tags/) Docker image with corresponding tag.
 * Test on a supported version of macOS or Ubuntu:
   * Quick installation using the installer's tag referred to in the just tagged `installation.md` ([example](https://github.com/aeternity/aeternity/blob/v2.5.0/docs/installation.md#quick-install)) **though passing the version (as latest not uploaded yet)** - [example](https://github.com/aeternity/installer/blame/v2.0.0/README.md#L10).
@@ -118,8 +114,6 @@ The following describes the steps of the release process in the normal case that
 * Publish GitHub release `aeternity/protocol` as latest release;
 * Ensure that GitHub release `aeternity/aeternity` description points to the release notes;
 * Publish GitHub release `aeternity/aeternity` as latest release;
-* Verify that the swagger.json was uploaded to https://github.com/aeternity/api-docs ;
-* Update Pivotal;
 * Notify management of completion of technical release.
 
 ### Finally
