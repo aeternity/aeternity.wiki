@@ -81,9 +81,7 @@ The following describes the steps of the release process in the normal case that
 * Mark the [GitHub release](https://github.com/aeternity/aeternity/releases) as pre-release (draft won't work);
 * Verify that Circle CI workflow for tag is [triggered](https://circleci.com/gh/aeternity/workflows/aeternity);
 * Unhold `hodl_artefact_upload` in Circle CI workflow.
-* Verify that CI uploads Ubuntu binary package;
-* Verify that CI uploads macOS binary package;
-* Verify that CI uploads Windows binary package;
+* Verify that CI uploads Ubuntu, macOS and Windows binary packages;
 * Verify that CI [publishes](https://hub.docker.com/r/aeternity/aeternity/tags/) Docker image with corresponding tag.
 * Test on a supported version of macOS or Ubuntu:
   * Quick installation using the installer's tag referred to in the just tagged `installation.md` ([example](https://github.com/aeternity/aeternity/blob/v2.5.0/docs/installation.md#quick-install)) **though passing the version (as latest not uploaded yet)** - [example](https://github.com/aeternity/installer/blame/v2.0.0/README.md#L10).
