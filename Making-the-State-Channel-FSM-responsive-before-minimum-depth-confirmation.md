@@ -13,4 +13,12 @@ There are a few different ways to address this problem:
 
 For now, we will focus on option 3. The second option could perhaps be said to be covered by the published State Channel protocol and channel API (basically, you can already write your own client-side FSM, completely bypassing the built-in FSM).
 
+## Intermediate solutions
 
+### Setting `minimum_depth` to zero
+
+### Modifiable `minimum_depth` per transaction
+
+### Modifiable `minimum_depth` default
+
+### Asking the FSM to quit waiting for confirmation
