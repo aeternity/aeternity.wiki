@@ -17,8 +17,55 @@ For now, we will focus on option 3. The second option could perhaps be said to b
 
 ### Setting `minimum_depth` to zero
 
+It is already possible to configure the `minimum_depth` setting, and with `minimum_depth: 0`, the channel will become usable as soon as the tx is spotted on-chain (so-called microblock confirmation). However, this means that all subsequent on-chain interactions will be treated the same way, and there will always be a risk that an on-chain update is evicted and essentially reverted. Essentially, this becomes similar to option 2 above: allowing the possibility of time-travel.
+
 ### Modifiable `minimum_depth` per transaction
+
+One could imagine setting the default `minimum_depth` value to something low, allowing the channel to get started quickly, then passing a specific `minimum_depth` for each on-chain interaction that needs more conservative confirmation.
+
+There is some built-in support for this already, via the `minimum_depth_strategy` option (only currently supported option: `txfee`).
+This feature hasn't been officially documented, but works like this:
+
+If `minimum_depth_strategy: txfee` is given as an initial channel option, the `minimum_depth: MinDepthFactor` value will be interpreted as follows:
+
+* If 0 (zero), all on-chain interactions will have `minimum_depth == 1`
+* If >0, `minimum_depth = ceil( math:pow( (TxFee/MinimumGasPrice), 1/MinDepthFactor ))`
+
+As an example, assuming the default `MinimumGasPrice == 1 000 000 000`
+
+**With Factor == 1**
+|            Fee| Min-depth
+|---------------| ---------
+|     1000000000| 1
+|     1500000000| 2
+|     2000000000| 2
+|     3000000000| 3
+
+
+**With Factor == 2**
+|            Fee| Min-depth
+|---------------| ---------
+|     1000000000| 1
+|     6000000000| 3
+|     9000000000| 3
+|    30000000000| 6
+
+**With Factor == 3**
+|            Fee| Min-depth
+|---------------| ---------
+|     1000000000| 1
+|     6000000000| 2
+|     9000000000| 3
+|    30000000000| 4
+
+This would make it possible to adjust minimum-depth confirmation with the transaction fee. While not exactly addressing the problem under consideration, it does offer a bit more flexibility than the documented support (and yes, this feature will be documented).
 
 ### Modifiable `minimum_depth` default
 
+There is something to be said for being able to start out with a low value for `minimum_depth` and then increase it as the "investment" in the session grows. This could be done on a per-client basis by adding a request in the WebSocket API. This would modify the `minimum_depth` default locally, and should be coordinated e.g. via generic messages, so that both peers do it. Strictly speaking, the `minimum_depth` value doesn't have to be the same on both sides, but the most conservative side 'wins', since both FSMs wait for the peer to receive confirmation.
+
 ### Asking the FSM to quit waiting for confirmation
+
+Another idea is to allow the client to request the FSM to stop waiting for minimum-depth confirmation and get ready to process requests. The FSM should report on the minimum-depth confirmation once it arrives. As above, for this to be useful, both clients would need to do it, e.g. coordinated via generic messages. Otherwise, one FSM will remain blocked waiting for confirmation, and will not respond to any attempted on- or off-chain transactions.
+
+In this case, the client would accept the consequences should e.g. a deposit/withdrawal be evicted and the on-chain state revert back to the previous balances. In this case, the FSMs, as currently implemented, would not be able to proceed - at least not to eventually close, since the off-chain balances do not match the on-chain ones. Clients _could_ prepare for this by keeping an off-chain state from before the deposit/withdrawal, then leaving and reestablishing with the saved state.
