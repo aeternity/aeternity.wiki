@@ -69,3 +69,13 @@ There is something to be said for being able to start out with a low value for `
 Another idea is to allow the client to request the FSM to stop waiting for minimum-depth confirmation and get ready to process requests. The FSM should report on the minimum-depth confirmation once it arrives. As above, for this to be useful, both clients would need to do it, e.g. coordinated via generic messages. Otherwise, one FSM will remain blocked waiting for confirmation, and will not respond to any attempted on- or off-chain transactions.
 
 In this case, the client would accept the consequences should e.g. a deposit/withdrawal be evicted and the on-chain state revert back to the previous balances. In this case, the FSMs, as currently implemented, would not be able to proceed - at least not to eventually close, since the off-chain balances do not match the on-chain ones. Clients _could_ prepare for this by keeping an off-chain state from before the deposit/withdrawal, then leaving and reestablishing with the saved state.
+
+## Timers for State Channel FSMs
+
+The current FSM implementation uses `gen_statem` timers for different states. There are issues with this, especially as the implementation has evolved to become at least somewhat responsive in each state (generic messages are basically always allowed). In the current FSM implementation, each time an event is handled, the inactivity timer is reset. The timer support in `gen_statem` is actually quite advanced, and it's possible to set multiple concurrent named timers, which are only canceled explicitly. This could be one way of keeping track of "background waits", such as a minimum depth confirmation.
+
+### The notion of time in State Channel sessions
+
+A problem with using millisecond timers for minimum depth confirmation is that the blockchain progression is only loosely coupled to time. For example, even microblock confirmations may in rare cases take several minutes to arrive, e.g. if miners ignore the tx due to a large number of more profitable txs, or (perhaps more likely) that a leader is elected which doesn't produce any microblocks, leading to an empty generation.
+
+It might be more practical to be able to order inactivity timers from the chain watcher. For example, a timer could fire if an expected tx type does not appear on-chain within X number of keyblocks and/or Y number of microblocks. The FSM could use such timers internally, or they could be ordered by the client, via the FSM.
