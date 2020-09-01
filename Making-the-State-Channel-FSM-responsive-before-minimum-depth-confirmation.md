@@ -83,3 +83,5 @@ The current FSM implementation uses `gen_statem` timers for different states. Th
 A problem with using millisecond timers for minimum depth confirmation is that the blockchain progression is only loosely coupled to time. For example, even microblock confirmations may in rare cases take several minutes to arrive, e.g. if miners ignore the tx due to a large number of more profitable txs, or (perhaps more likely) that a leader is elected which doesn't produce any microblocks, leading to an empty generation.
 
 It might be more practical to be able to order inactivity timers from the chain watcher. For example, a timer could fire if an expected tx type does not appear on-chain within X number of keyblocks and/or Y number of microblocks. The FSM could use such timers internally, or they could be ordered by the client, via the FSM.
+
+[Issue](https://github.com/aeternity/aeternity/issues/3344)
