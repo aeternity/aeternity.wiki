@@ -64,11 +64,15 @@ This would make it possible to adjust minimum-depth confirmation with the transa
 
 There is something to be said for being able to start out with a low value for `minimum_depth` and then increase it as the "investment" in the session grows. This could be done on a per-client basis by adding a request in the WebSocket API. This would modify the `minimum_depth` default locally, and should be coordinated e.g. via generic messages, so that both peers do it. Strictly speaking, the `minimum_depth` value doesn't have to be the same on both sides, but the most conservative side 'wins', since both FSMs wait for the peer to receive confirmation.
 
+[Issue](https://github.com/aeternity/aeternity/issues/3342)
+
 ### Asking the FSM to quit waiting for confirmation
 
 Another idea is to allow the client to request the FSM to stop waiting for minimum-depth confirmation and get ready to process requests. The FSM should report on the minimum-depth confirmation once it arrives. As above, for this to be useful, both clients would need to do it, e.g. coordinated via generic messages. Otherwise, one FSM will remain blocked waiting for confirmation, and will not respond to any attempted on- or off-chain transactions.
 
 In this case, the client would accept the consequences should e.g. a deposit/withdrawal be evicted and the on-chain state revert back to the previous balances. In this case, the FSMs, as currently implemented, would not be able to proceed - at least not to eventually close, since the off-chain balances do not match the on-chain ones. Clients _could_ prepare for this by keeping an off-chain state from before the deposit/withdrawal, then leaving and reestablishing with the saved state.
+
+[Issue](https://github.com/aeternity/aeternity/issues/3343)
 
 ## Timers for State Channel FSMs
 
