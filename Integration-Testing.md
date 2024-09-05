@@ -28,7 +28,7 @@ The `DIR` environment variable can be used to run all the tests in a specific di
 
 ```shell
 $ make ct-latest DIR=apps/aehttp/test
-$ make ct-latest DIR=apps/aehttp/test,app/aecore/test
+$ make ct-latest DIR=apps/aehttp/test,apps/aecore/test
 ```
 
 # Typical Requirements to Test
