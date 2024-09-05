@@ -24,6 +24,13 @@ $ make ct-latest SUITE=apps/aehttp/test/aehttp_integration GROUP=external_endpoi
 
 The environment variables can be combined to narrow the scope of which tests to run, however `SUITE` must always be used when `GROUP` and/or `TEST` is used. The prefix `_SUITE` is automatically added to the specified suite name. Note that we need to specify the full path to the suite, as the code is divided into apps in subfolders.
 
+The `DIR` environment variable can be used to run all the tests in a specific directory (or directories - most of the test related flags above accept comma separated lists).
+
+```shell
+$ make ct-latest DIR=apps/aehttp/test
+$ make ct-latest DIR=apps/aehttp/test,app/aecore/test
+```
+
 # Typical Requirements to Test
 
 1. Each node should be able to mine a block and add it to the chain of the system.
