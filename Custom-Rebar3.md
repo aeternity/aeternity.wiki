@@ -1,3 +1,7 @@
+## The information on this page is obsolete. The custom Rebar3 has not been used in Aeternity since late 2019.
+
+***
+
 Because of changes to `rebar3` and `relx` we keep a custom version in [aeternity/rebar3](http://github.com/aeternity/rebar3).
 
 The branch out of which our custom releases are created is [integration](https://github.com/aeternity/rebar3/tree/integration).
