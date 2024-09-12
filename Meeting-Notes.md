@@ -1,1 +1,0 @@
-Various meeting minutes are posted in the [forums](https://forum.aeternity.com/). You should [search the forums](https://forum.aeternity.com/search?q=Week%20aeternity%20Developers%20Update%20Call%20order%3Alatest_topic) for such topics of interest.
