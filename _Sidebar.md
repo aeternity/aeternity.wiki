@@ -24,5 +24,4 @@ Usage
 * [Troubleshooting](/aeternity/aeternity/wiki/Troubleshooting)
 
 Other
-* [Meeting Notes](/aeternity/aeternity/wiki/meeting-notes)
 * [Blockchain Education](/aeternity/aeternity/wiki/blockchain-education)
