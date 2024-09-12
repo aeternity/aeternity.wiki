@@ -8,6 +8,8 @@ Use the sidebar to the right to navigate through the wiki.
 
 # Design
 
+* [Protocol Design](https://github.com/aeternity/protocol)
+* [State Channels](/aeternity/aeternity/wiki/State-Channels)
 * [Proof](Proof)
 * [Proof of Work](Proof-of-Work)
 * [Let it crash: function return guidelines](Let-it-crash)
