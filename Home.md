@@ -14,3 +14,4 @@ Use the sidebar to the right to navigate through the wiki.
 * [Proof of Work](Proof-of-Work)
 * [Let it crash: function return guidelines](Let-it-crash)
 * [Merkle Tree resources](merkle-trees)
+* [Merkle Tree Implementations](Merkle-tree-implementation-alternatives)
