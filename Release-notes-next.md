@@ -1,1 +1,0 @@
-***WARNING: Please do not use this page*** rather refer to [release notes skeleton in repo](https://github.com/aeternity/epoch/tree/master/docs/release-notes).
