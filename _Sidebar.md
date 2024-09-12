@@ -5,7 +5,6 @@
 
 Development
 * [Continuous Integration](/aeternity/aeternity/wiki/Continuous-Integration)
-* [Custom Rebar3](/aeternity/aeternity/wiki/Custom-Rebar3)
 * [Release Process](/aeternity/aeternity/wiki/Release-process)
 
 Testing
@@ -18,6 +17,3 @@ Testing
 
 Usage
 * [Troubleshooting](/aeternity/aeternity/wiki/Troubleshooting)
-
-Other
-* [Blockchain Education](/aeternity/aeternity/wiki/blockchain-education)
