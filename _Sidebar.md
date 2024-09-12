@@ -3,8 +3,6 @@
 
 [Home](/aeternity/aeternity/wiki)
 
-This wiki has become rather obsolete. Most of the information is now found under https://github.com/aeternity/aeternity/tree/master/docs which is also published to https://docs.aeternity.io
-
 Tech
 * [Protocol Design](https://github.com/aeternity/protocol)
 * [State Channels](/aeternity/aeternity/wiki/State-Channels)
