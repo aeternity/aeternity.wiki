@@ -1,1 +1,0 @@
-The whitepaper [has moved](https://github.com/aeternity/aeternity-reimagined/blob/master/README.md).
